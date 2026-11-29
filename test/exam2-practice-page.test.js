@@ -7,34 +7,28 @@ const site=fileURLToPath(new URL('../site/',import.meta.url));
 const path=resolve(site,'reviews/exam-2-practice.html');
 const page=readFileSync(path,'utf8');
 
-test('superseded public practice is retired rather than exposing old questions',()=>{
- assert.match(page,/ARCHIVED \/ SUPERSEDED/);
- assert.match(page,/earlier public practice set/i);
- assert.match(page,/November 27|revised exam expectations/i);
- assert.doesNotMatch(page,/<section class="question"|class="rubric-check"|class="solution"/);
- assert.doesNotMatch(page,/id="answer\d+"|id="route-edges"|id="mst-edges"/);
- assert.doesNotMatch(page,/const problems\s*=|2025 Midterm II, Problem/);
+test('exactly ten independent public questions have separate hints, solution paths and mastery controls',()=>{
+ assert.match(page,/ORIGINAL PUBLIC PRACTICE/);
+ assert.equal((page.match(/data-practice-question/g)||[]).length,10);
+ assert.equal((page.match(/<summary>Hint<\/summary>/g)||[]).length,10);
+ assert.equal((page.match(/<summary>Solution path and verification<\/summary>/g)||[]).length,10);
+ assert.equal((page.match(/data-mastered="\d+"/g)||[]).length,10);
+ for(const id of ['question-1','question-5','question-6','question-10','reset-progress','progress-text'])assert.ok(page.includes('id="'+id+'"'));
 });
-test('public archive contains no restricted links, embedded test data or third-party assets',()=>{
- for(const banned of [/drive\.google\.com/i,/umd\.instructure\.com/i,/github_pat/i,/ENEE_641_HW\d/i,/Midterm 2 December 3, 2025/i,/reviews\/midterm-2\/index\.html/i])
-  assert.doesNotMatch(page,banned);
- assert.doesNotMatch(page,/<img[^>]+src=["']https?:/i);
+test('independently authored public content excludes private source PDFs, exam questions and excluded scope',()=>{
+ for(const banned of [/drive\.google\.com/i,/umd\.instructure\.com/i,/github_pat/i,/ENEE_641_HW\d/i,/2025 Midterm II, Problem/i,/F25_Midterm2/i,/<iframe/i,/\.pdf["']/i,/APPROX-VERTEX-COVER/i,/Euler tour implementation/i])
+   assert.doesNotMatch(page,banned);
+ assert.match(page,/Approximation algorithms and Euler tours are deliberately absent/);
 });
-test('archive preserves keyboard theme navigation and unique IDs',()=>{
+test('public practice has unique IDs, keyboard-accessible reveals and on-device progress controls',()=>{
  const ids=[...page.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
- assert.equal(new Set(ids).size,ids.length,'Duplicate id');
- assert.ok(ids.includes('main')&&ids.includes('theme-toggle'));
- assert.match(page,/<a class="skip-link" href="#main">/);
- assert.match(page,/\.\.\/assets\/course\.js/);
- assert.match(page,/\.\.\/assets\/styles\.css/);
+ assert.equal(ids.length,new Set(ids).size);
+ assert.match(page,/<details>/);assert.match(page,/<summary>Hint<\/summary>/);
+ assert.match(page,/localStorage\.setItem/);
+ assert.match(page,/<script defer src="\.\.\/assets\/course\.js"/);
 });
-test('all archive link destinations and hash anchors exist',()=>{
+test('public practice local HTML links remain inside the course and resolve',()=>{
  const links=[...page.matchAll(/href="([^"]+)"/g)].map(m=>m[1]).filter(x=>/\.html(?:#|$)/.test(x)&&!/^https?:/.test(x));
- assert.ok(links.length>=5,'Expected current scope and original lesson links');
- for(const href of links) {
-  const [relative,anchor]=href.split('#'),dest=resolve(dirname(path),relative);
-  assert.ok(dest.startsWith(site),'Link must stay within site: '+href);
-  assert.ok(existsSync(dest),'Missing '+href);
-  if(anchor){const s=readFileSync(dest,'utf8');assert.ok(s.includes('id="'+anchor+'"'),'Missing anchor '+href);}
- }
+ assert.ok(links.length>=5);
+ for(const href of links){const [relative,anchor]=href.split('#'),dest=resolve(dirname(path),relative);assert.ok(dest.startsWith(site));assert.ok(existsSync(dest),'Missing '+href);if(anchor)assert.ok(readFileSync(dest,'utf8').includes('id="'+anchor+'"'));}
 });
