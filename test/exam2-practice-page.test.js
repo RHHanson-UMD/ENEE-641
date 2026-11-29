@@ -9,7 +9,7 @@ const page=readFileSync(path,'utf8');
 
 test('superseded public practice is retired rather than exposing old questions',()=>{
  assert.match(page,/ARCHIVED \/ SUPERSEDED/);
- assert.match(page,/older public practice set/i);
+ assert.match(page,/earlier public practice set/i);
  assert.match(page,/November 27|revised exam expectations/i);
  assert.doesNotMatch(page,/<section class="question"|class="rubric-check"|class="solution"/);
  assert.doesNotMatch(page,/id="answer\d+"|id="route-edges"|id="mst-edges"/);
