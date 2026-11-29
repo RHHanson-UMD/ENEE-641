@@ -13,11 +13,12 @@ test('public Midterm II site no longer promotes superseded exam coverage',()=>{
  assert.doesNotMatch(page,/17-question.*(solution|answer)\s*:/);
  assert.doesNotMatch(page,/localStorage|const problems\s*=/);
 });
-test('old mock is withdrawn from public content, not merely hidden',()=>{
- const mock=html('reviews/exam-2-practice.html');
- assert.match(mock,/ARCHIVED \/ SUPERSEDED/);
- assert.doesNotMatch(mock,/class="question"|const problems\s*=|2025 Midterm II, Problem/);
- assert.match(mock,/href="exam-2.html"/);
+test('public original practice is separate from protected seventeen-question Revision 2 package',()=>{
+ const practice=html('reviews/exam-2-practice.html');
+ assert.match(practice,/ORIGINAL PUBLIC PRACTICE/);
+ assert.equal((practice.match(/data-practice-question/g)||[]).length,10);
+ assert.doesNotMatch(practice,/2025 Midterm II, Problem|reviews\/midterm-2\/index\.html/);
+ assert.match(practice,/href="exam-2.html"/);
 });
 test('homepage points to current scope without exposing protected private route',()=>{
  const main=html('index.html');
