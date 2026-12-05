@@ -1,6 +1,6 @@
 /**
  * Original educational output-stationary systolic array simulation.
- * Source motivation: "GPUS and TPUs 24Nov2026.pptx", slides 5–7.
+ * Source motivation: ENEE 641 instructor slides, GPUs and TPUs (lecture of November 24, 2026), slides 5–7.
  * Exact cycle schedule below is an INDEPENDENT illustrative model, not an
  * instructor diagram or a claim about any specific Google TPU/NPU hardware.
  */

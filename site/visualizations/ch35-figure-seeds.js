@@ -1,13 +1,13 @@
 /**
- * Textbook data seeds inspected directly in the user's ENEE 641
- * Chapter35Nov17-2026.pptx lecture deck (slides 3, 6, 8, 14, 15).
+ * Textbook data seeds inspected directly in ENEE 641 instructor slides,
+ * Chapter 35 (lecture of November 17, 2026), slides 3, 6, 8, 14 and 15.
  * CLRS, Introduction to Algorithms, second edition.
  * Mathematical data only; no textbook illustrations reproduced.
  *
  * Positions used by renderers are original and need not trace source art.
  */
 export const SOURCE_BOOK = 'Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed.';
-export const SOURCE_DECK = 'Chapter35Nov17-2026.pptx';
+export const SOURCE_DECK = 'ENEE 641 instructor slides, Chapter 35 (lecture of November 17, 2026)';
 
 export const vertexCoverFigure351 = {
   id: 'clrs-35-1',

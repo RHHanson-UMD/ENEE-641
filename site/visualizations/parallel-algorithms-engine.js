@@ -1,7 +1,9 @@
 /**
  * Independent demonstrations for the ENEE 641 parallel-algorithms preview.
- * Source: "parallel algorithms first classes2026.ppt", slides 19, 28–45
- * (selected material from ENEE 651/CMSC 751; not confirmed taught in ENEE 641).
+ * Source: ENEE 641 instructor slides, parallel algorithms, introductory classes,
+ * slides 19, 28–45. The November 24 lecture names parallel algorithms as the next
+ * course topic, drawn selectively from this deck; these are advance-preparation
+ * examples, not a claim that every slide was taught or is on Exam 2.
  * All examples here are original. Arrays use JS 0-based positions while the
  * instructor's pseudocode uses 1-based PRAM indexing.
  */

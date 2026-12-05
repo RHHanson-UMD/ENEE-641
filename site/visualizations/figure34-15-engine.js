@@ -1,6 +1,6 @@
 /**
  * CLRS 2nd ed. Figure 34.15, verified visually in the owner's
- * ENEE 641 Chapter34Nov5-2026.pptx, slide 31.
+ * ENEE 641 instructor slides, Chapter 34 (lecture of November 5, 2026), slide 31.
  * Graph structures only; all SVG drawing is independently authored.
  */
 export const figureGraphs = {

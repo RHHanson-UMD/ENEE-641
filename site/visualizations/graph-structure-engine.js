@@ -1,5 +1,5 @@
 /** Original deterministic simple-undirected graph DFS and Euler engine.
- * Primary source: ENEE 641 Chapter22Oct15-2026, slides 9–19.
+ * Primary source: ENEE 641 instructor slides, Chapter 22 (lecture of October 15, 2026), slides 9–19.
  * Vertices 0..n-1; no self-loops or parallel edges; ties in ascending neighbor order.
  */
 export function analyzeUndirected(n,edges) {
