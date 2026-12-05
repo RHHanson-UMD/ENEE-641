@@ -1,5 +1,5 @@
 /**
- * Original mathematical reconstruction of lecture Chapter34Nov5-2026:
+ * Original mathematical reconstruction from ENEE 641 instructor slides, Chapter 34 (lecture of November 5, 2026):
  * CLRS 2nd-edition Figs 34.16 (slide 33), 34.17 (slide 34), 34.18 (slide 36).
  * No copyrighted original artwork; all drawing coordinates supplied by caller.
  */

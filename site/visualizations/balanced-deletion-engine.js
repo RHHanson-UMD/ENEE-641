@@ -2,7 +2,7 @@
  * Original deletion demonstrations for course-owned red-black and 2–3 trees.
  * Existing insert engines use strict distinct keys and black implicit NILs.
  * These functions mutate existing nodes and return invariant-checked roots.
- * Source themes: Chapter13Sept29-2026, Chapter18substituteOct1-2026.
+ * Source themes: ENEE 641 instructor slides, Chapter 13 (lecture of September 29, 2026) and Chapter 18 (lecture of October 1, 2026).
  * Initial examples are independent and not a claim of slide-figure fidelity.
  */
 import {contains as rbContains,verify as verifyRB} from './red-black-engine.js';

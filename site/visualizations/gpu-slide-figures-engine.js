@@ -1,6 +1,6 @@
 /**
  * Original interactive reconstructions of the mathematical concepts visible
- * in ENEE 641 "GPUS and TPUs 24Nov2026.pptx".
+ * in ENEE 641 instructor slides, GPUs and TPUs (lecture of November 24, 2026).
  *
  * Slide 3: four named output blocks and eight input-block products.
  * Slides 8–9: source's preloaded 2x3 weights and staggered 3-element input

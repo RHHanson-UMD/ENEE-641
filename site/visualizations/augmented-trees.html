@@ -17,7 +17,7 @@
 <output id="interval-output" aria-live="polite"></output><div class="steps" id="interval-steps"></div>
 <p>If the current interval does not overlap the query, search left when max[left] ≥ query.low; otherwise search right. The stored maximum lets us rule out a whole left subtree when every interval there ends before the query begins.</p></section>
 <section class="panel" id="proof"><h2>Augmentation versus rebalancing</h2><p>For size augmentation, <strong>size[x] = size[left[x]] + size[right[x]] + 1</strong>. For interval augmentation, <strong>max[x] = max(high[x],max[left[x]],max[right[x]])</strong>. A balanced tree has O(log n) height, so both queries take O(log n) time. A production red-black tree must maintain these fields during rotations, inserts, and deletes; this demonstration intentionally isolates query logic on fixed balanced trees.</p>
-<p><strong>Source:</strong> ENEE 641, <em>Chapter14Oct1b-2026.pptx</em>, dynamic order statistics, subtree sizes and ranks, interval overlap and interval-search branching rule. Tree layouts and intervals are independently created; not textbook artwork.</p></section></main>
+<p><strong>Source:</strong> ENEE 641 instructor slides, Chapter 14 (lecture of October 1, 2026), dynamic order statistics, subtree sizes and ranks, interval overlap and interval-search branching rule. Tree layouts and intervals are independently created; not textbook artwork.</p></section></main>
 <script type="module">
 import {orderTree,osSelect,osRank,intervalTree,intervalSearch,keys,intervals,overlaps} from './augmented-trees-engine.js';
 const $=id=>document.getElementById(id),order=orderTree(keys),interval=intervalTree(intervals);

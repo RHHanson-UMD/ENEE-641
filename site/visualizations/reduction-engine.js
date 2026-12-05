@@ -1,6 +1,6 @@
 // Original 3-CNF example for teaching Chapter 34 reductions; not a copied textbook diagram.
 const l=(variable,positive)=>({variable,positive});
-/** CLRS 2nd ed. Fig. 34.14 / Chapter34Nov5-2026.pptx slide 29.
+/** CLRS 2nd ed. Fig. 34.14 / ENEE 641 instructor slides, Chapter 34 (lecture of November 5, 2026), slide 29.
  * Source clause values only; graph geometry is independently rendered. */
 export const formulaExamples={
   source:{
