@@ -1,0 +1,205 @@
+{
+  "records": [
+    {
+      "figure_id": "asset-assets-enee-641-cover-png",
+      "page": "assets/enee-641-cover.png",
+      "basis": "owner-created",
+      "author": "RHHanson-UMD (repository owner)",
+      "generator": "Created by the site owner with an AI image tool (ChatGPT) from the owner's own prompts; reviewed by the owner.",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "RHHanson-UMD (repository owner)"
+      }
+    },
+    {
+      "figure_id": "asset-assets-favicon-svg",
+      "page": "assets/favicon.svg",
+      "basis": "original-computed",
+      "generator": "site/assets/favicon.svg",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "index-html-img-1",
+      "page": "index.html",
+      "basis": "owner-created",
+      "author": "RHHanson-UMD (repository owner)",
+      "generator": "Created by the site owner with an AI image tool (ChatGPT) from the owner's own prompts; reviewed by the owner.",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "RHHanson-UMD (repository owner)"
+      }
+    },
+    {
+      "figure_id": "visualizations-approximation-lab-html-svg-id-tsp-graph",
+      "page": "visualizations/approximation-lab.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/approximation-lab.html; site/visualizations/approximation-engine.js; site/visualizations/ch35-default-examples.js",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 35.2",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-clique-cover-html-svg-id-graph",
+      "page": "visualizations/clique-cover.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/clique-cover.html; site/visualizations/reduction-engine.js",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 34.14",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-figure34-15-html-svg-id-original",
+      "page": "visualizations/figure34-15.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/figure34-15.html; site/visualizations/figure34-15-engine.js",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 34.15",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-figure34-15-html-svg-id-complement",
+      "page": "visualizations/figure34-15.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/figure34-15.html; site/visualizations/figure34-15-engine.js",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 34.15",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-floyd-warshall-html-svg-id-graph",
+      "page": "visualizations/floyd-warshall.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/floyd-warshall.html; site/visualizations/floyd-warshall-engine.js",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-graph-structure-html-svg-id-drawing",
+      "page": "visualizations/graph-structure.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/graph-structure.html; site/visualizations/graph-structure-engine.js",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-graph-traversal-html-svg-id-graph",
+      "page": "visualizations/graph-traversal.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/graph-traversal.html; site/visualizations/graph-traversal-engine.js",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-ham-tsp-html-svg-id-original",
+      "page": "visualizations/ham-tsp.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/ham-tsp.html; site/visualizations/ham-tsp-engine.js",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-ham-tsp-html-svg-id-weighted",
+      "page": "visualizations/ham-tsp.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/ham-tsp.html; site/visualizations/ham-tsp-engine.js",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-hamiltonian-figures-html-svg-id-widget-svg",
+      "page": "visualizations/hamiltonian-figures.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/hamiltonian-figures.html; site/visualizations/hamiltonian-figures-engine.js",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 34.16",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-hamiltonian-figures-html-svg-id-cover-svg",
+      "page": "visualizations/hamiltonian-figures.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/hamiltonian-figures.html; site/visualizations/hamiltonian-figures-engine.js",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 34.17",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-hamiltonian-figures-html-svg-id-tsp-svg",
+      "page": "visualizations/hamiltonian-figures.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/hamiltonian-figures.html; site/visualizations/hamiltonian-figures-engine.js",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 34.18",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-mst-html-svg-id-graph",
+      "page": "visualizations/mst.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/mst.html; site/visualizations/mst-engine.js",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-reductions-map-html-svg-id-graph",
+      "page": "visualizations/reductions-map.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/reductions-map.html; site/visualizations/reductions-map-engine.js",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 34.13",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-shortest-paths-html-svg-id-graph",
+      "page": "visualizations/shortest-paths.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/shortest-paths.html; site/visualizations/shortest-paths-engine.js",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-vertex-cover-html-svg-id-graph",
+      "page": "visualizations/vertex-cover.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/vertex-cover.html; site/visualizations/ch35-default-examples.js; site/visualizations/vertex-cover-engine.js",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 35.1",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    }
+  ]
+}

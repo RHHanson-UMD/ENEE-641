@@ -23,6 +23,24 @@ publishes `site/` on pushes to `main`.
 
 The instructor's ENEE 641 lecture slides are authoritative for taught content, terminology, mathematical examples, and figure identity. Prefer *Introduction to Algorithms* (CLRS), 3rd edition for supplemental reference when it agrees with the lecture slides. Some lecture slides use the 2nd edition; preserve the actual slide and figure identifier and verify any 3rd-edition crosswalk independently rather than assuming the numbers match. Explicitly label independently authored practice and any uncertain cross-reference.
 
+## Figure provenance
+
+This repository follows the Learning Lab figure provenance standard
+([FIGURE-PROVENANCE.md](https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/blob/99e3aeb/docs/standards/FIGURE-PROVENANCE.md)).
+
+- `content/figures.json` holds one record for every published figure: each interactive SVG (basis
+  `original-computed`, drawn by the page's script and the engine modules named in `generator`), the favicon, and
+  the owner-created cover. Records for figures that illustrate a numbered textbook figure cite it in `illustrates`.
+- `scripts/validate_figures.py` and `schemas/figure-record.schema.json` are vendored unchanged from the portal at
+  the commit recorded in `schemas/figure-provenance.vendor.json`. To update them, run
+  `python3 scripts/vendor_figure_provenance.py PATH-TO-PORTAL-CHECKOUT FULL-COMMIT-SHA`.
+- `test/test_figure_inventory.py` (run by `npm test`) checks:
+  - the vendored files against their recorded SHA-256;
+  - the records with the validator;
+  - that every figure on the site has exactly one record, and no record points to a missing figure.
+
+  **Adding a figure (an `<svg>`, `<img>` or `<canvas>`, or an image file) needs a record in the same PR.**
+
 ## Content rules
 
 - Publish original explanations and independently drawn visualizations.
