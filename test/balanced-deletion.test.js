@@ -94,7 +94,7 @@ test('in a tree of 2-nodes the infringement climbs to the root and the height dr
  assert.deepEqual(r.steps.map(s=>s.completed),[false,false,false,true]);
 });
 
-// Red-black deletion (CLRS RB-DELETE), kept for comparison on the same page.
+// Red-black deletion (CLRS RB-DELETE), kept beyond the core on the same page.
 function checkParents(root){if(!root)return;assert.equal(root.parent,null);const walk=(n,parent)=>{if(!n)return;assert.strictEqual(n.parent,parent);walk(n.left,n);walk(n.right,n)};walk(root,null)}
 test('RB delete root, leaf, one child, two children, absent key and all keys',()=>{
  let r=null;for(const k of [20,10,30,5,15,25,35,1,7,13,17])r=rbInsert(r,k).root;

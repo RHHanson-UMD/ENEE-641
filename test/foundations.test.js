@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import{mergeSortTrace,lomutoPartitionTrace,deterministicSelect,recurrenceLevels}from '../site/visualizations/foundations-engine.js';
+import{mergeSortTrace,lomutoPartitionTrace,deterministicSelect,formatSelectStep,recurrenceLevels}from '../site/visualizations/foundations-engine.js';
 test('merge sort matches independent numeric sort, empty and duplicates',()=>{
  for(const a of [[],[2],[3,2,1,3],[8,5,-1,0,12,12,6]])assert.deepEqual(mergeSortTrace(a).sorted,a.slice().sort((x,y)=>x-y));});
 test('partition is a correct permutation and bounds both sides',()=>{
@@ -34,3 +34,10 @@ test('page states the notation line and the key results in text',()=>{
   '(2/n) Σ_{k=⌊n/2⌋}^{n−1} E[T(k)] + αn','groups of 5','3n/10 − 6','7n/10 + 6','n ≥ 140','c ≥ 20α',
   'about 3n/2','n − 1 comparisons'])assert.ok(text.includes(s),s);
  assert.ok(text.indexOf('Hint')<text.indexOf('Answer sketch'));});
+
+test('selection readout describes every step, including directly sorted subarrays',()=>{
+ const a=[11,-1,3,9,7,7,15,0,2,6,19,4,8,10,1,2,5];
+ for(let k=1;k<=a.length;k++){const steps=deterministicSelect(a,k).history.map(formatSelectStep);
+  for(const s of steps)assert.match(s,/^size \d+, (sorted directly|pivot -?\d+, below\/equal\/above \d+\/\d+\/\d+)$/);}
+ assert.equal(formatSelectStep({size:3,pivot:2,note:'Base case'}),'size 3, sorted directly');
+});

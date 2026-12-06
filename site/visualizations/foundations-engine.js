@@ -25,6 +25,11 @@ export function deterministicSelect(values,rank){
  }
  return {value:select(values,rank),history};
 }
+
+/** One readout entry per SELECT call: partition sizes, or a direct sort for small subarrays. */
+export function formatSelectStep(x){
+ return x.low===undefined?'size '+x.size+', sorted directly':'size '+x.size+', pivot '+x.pivot+', below/equal/above '+x.low+'/'+x.equal+'/'+x.high;
+}
 export function recurrenceLevels(n,branch=2,divisor=2,power=1){
  if(!Number.isInteger(n)||n<1||n>1000000||!Number.isInteger(branch)||branch<1||branch>10||!Number.isInteger(divisor)||divisor<2||divisor>20||!Number.isInteger(power)||power<0||power>4)throw new RangeError('Supported: 1<=n<=1e6, 1<=a<=10, 2<=b<=20, 0<=p<=4');
  const rows=[];let problems=1,size=n,depth=0;
