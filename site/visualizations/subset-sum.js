@@ -1,4 +1,4 @@
-import {TARGET, NUMBERS, evaluateSubsetSum} from './subset-sum-engine.js';
+import {TARGET, NUMBERS, DEFAULT_ASSIGNMENT, evaluateSubsetSum} from './subset-sum-engine.js';
 const controls=[0,1,2].map(i=>document.getElementById(`input-${i}`));
 const rowsRoot=document.getElementById('number-rows');
 const allToggle=document.getElementById('show-all');
@@ -63,7 +63,7 @@ function draw() {
 controls.forEach(el=>el.addEventListener('change',draw));
 allToggle.addEventListener('change',draw);
 document.getElementById('reset-assignment').addEventListener('click',()=>{
-  [0,0,1].forEach((v,i)=>{controls[i].value=String(v);});
+  DEFAULT_ASSIGNMENT.forEach((v,i)=>{controls[i].value=String(v);});
   allToggle.checked=true;
   draw();
 });
