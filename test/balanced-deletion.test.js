@@ -48,11 +48,12 @@ function play(kind,sc){
   const r=kind==='rb'?redBlackDelete(t,d):twoThreeDelete(t,d);t=kind==='rb'?r.root:r.tree;expected.delete(d);events.push(...r.events);
   const sorted=[...expected].sort((a,b)=>a-b);
   assert.ok(r.steps.length>=2,'a removal state and a completed state');
+  if(kind==='rb')r.steps.forEach((s,i)=>{if(s.event.startsWith('Colour '))assert.ok(r.steps[i-1].extraBlack?.redAndBlack,'the state before an absorbing recolour marks the red-and-black node');});
   r.steps.forEach((s,i)=>{
    assert.equal(s.completed,i===r.steps.length-1,'only the last state is completed');
    assert.deepEqual(kind==='rb'?inorderRB(s.tree):inorderTT(s.tree),sorted,`${kind}/${sc.id} delete ${d}, state ${i}: search order and key set`);
    if(kind==='rb'&&s.extraBlack){
-    if(s.extraBlack.key!==undefined)assert.equal(findRB(s.tree,s.extraBlack.key)?.color,'B','the extra black sits on a black node');
+    if(s.extraBlack.key!==undefined)assert.equal(findRB(s.tree,s.extraBlack.key)?.color,s.extraBlack.redAndBlack?'R':'B','the extra black sits on a black node, or on a red node marked red-and-black');
     else assert.equal(findRB(s.tree,s.extraBlack.nilChildOf)?.[s.extraBlack.side],null,'the extra black sits on a NIL child');
    }
   });

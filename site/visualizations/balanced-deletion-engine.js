@@ -18,7 +18,7 @@ export function redBlackDelete(tree,key){
  const steps=[];let logged=0;
  const ser=n=>n===N?null:{key:n.key,color:n.color,left:ser(n.left),right:ser(n.right)};
  const since=()=>{const t=events.slice(logged).join('; ');logged=events.length;return t;};
- const marker=x=>x===root||color(x)==='R'?null:x!==N?{key:x.key}:{nilChildOf:x.parent.key,side:x===x.parent.left?'left':'right'};
+ const marker=x=>x===root?null:x!==N?(x.color==='R'?{key:x.key,redAndBlack:true}:{key:x.key}):{nilChildOf:x.parent.key,side:x===x.parent.left?'left':'right'};
  const snap=(event,extraBlack=null)=>steps.push({event,tree:ser(root),extraBlack,completed:false});
  function attach(n){if(!n)return N;n.left=attach(n.left);if(n.left!==N)n.left.parent=n;n.right=attach(n.right);if(n.right!==N)n.right.parent=n;return n;}
  root=attach(root);root.parent=N;
@@ -32,7 +32,7 @@ export function redBlackDelete(tree,key){
  else if(z.right===N){x=z.left;transplant(z,z.left);}
  else {y=min(z.right);orig=y.color;x=y.right;if(y.parent===z)x.parent=y;else{transplant(y,y.right);y.right=z.right;y.right.parent=y;}transplant(z,y);y.left=z.left;y.left.parent=y;y.color=z.color;events.push('Transplant inorder successor '+y.key+' to replace '+key);}
  const removal=shape==='two children'?since():'Remove '+key+(shape==='a leaf'?' (a leaf)':' (its one child moves up)');
- snap(removal+(orig==='B'&&marker(x)?'; a black node left, so an extra black must be pushed up or absorbed':''),orig==='B'?marker(x):null);
+ snap(removal+(orig==='B'&&marker(x)?(marker(x).redAndBlack?'; a black node left, and the red node that moved up now carries the extra black':'; a black node left, so an extra black must be pushed up or absorbed'):''),orig==='B'?marker(x):null);
  if(orig==='B'){
   while(x!==root&&color(x)==='B'){
    if(x===x.parent.left){
