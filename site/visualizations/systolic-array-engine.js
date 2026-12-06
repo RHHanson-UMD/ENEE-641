@@ -1,7 +1,8 @@
 /**
- * Original educational output-stationary systolic array simulation.
- * Course topic: GPUs and TPUs (domain-specific architectures).
- * Exact cycle schedule below is an INDEPENDENT illustrative model, not an
+ * Original educational output-stationary systolic array simulation
+ * (a second dataflow, shown after the weight-stationary model on the page).
+ * Indices are 0-based here; the page displays them 1-based.
+ * The cycle schedule below is an INDEPENDENT illustrative model, not a
  * published diagram or a claim about any specific Google TPU/NPU hardware.
  */
 export function systolicMatmul(A,B){
