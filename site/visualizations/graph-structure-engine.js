@@ -73,3 +73,63 @@ export function dfsTrace(n,edges,{directed=true,start=0}={}){
  for(const s of order)if(color[s]==='white'){roots.push(s);visit(s,s);}
  return {discover:d,finish:f,parent,edgeTypes:types,roots,steps,directed};
 }
+
+function pieces(n,edges,skipVertex,skipEdge){
+ const adj=Array.from({length:n},()=>[]);edges.forEach(([u,v],id)=>{if(id===skipEdge||u===skipVertex||v===skipVertex)return;adj[u].push(v);adj[v].push(u);});
+ const component=Array(n).fill(-1);let count=0;
+ for(let s=0;s<n;s++){if(s===skipVertex||component[s]!==-1)continue;component[s]=count;const q=[s];for(let i=0;i<q.length;i++)for(const v of adj[q[i]])if(component[v]===-1){component[v]=count;q.push(v);}count++;}
+ return {component,count};
+}
+/** What removing one vertex ({vertex}) or one edge ({edge}: an index into edges) does to an undirected graph, and the
+ * low-link rule that predicts it. `component` labels the remaining connected pieces (-1 for a removed vertex). */
+export function removalEffect(n,edges,target){
+ const r=analyzeUndirected(n,edges);
+ if(target?.vertex!==undefined){
+  const v=target.vertex;if(!Number.isInteger(v)||v<0||v>=n)throw new RangeError('No such vertex');
+  const after=pieces(n,edges,v,-1),disconnects=after.count>pieces(n,edges,-1,-1).count;
+  const children=r.parent.map((p,u)=>p===v?u:-1).filter(u=>u>=0);
+  const reason=r.parent[v]===-1?{rule:'root',children}:{rule:'nonroot',child:children.find(u=>r.low[u]>=r.discover[v])??null,discover:r.discover[v]};
+  if(reason.child!==null&&reason.child!==undefined)reason.lowChild=r.low[reason.child];
+  return {disconnects,component:after.component,reason,articulation:r.articulation.includes(v)};
+ }
+ const id=target?.edge;if(!Number.isInteger(id)||id<0||id>=edges.length)throw new RangeError('No such edge');
+ const [a,b]=edges[id],after=pieces(n,edges,-1,id),disconnects=after.count>pieces(n,edges,-1,-1).count;
+ const child=r.parent[b]===a?b:r.parent[a]===b?a:null;
+ const reason=child===null?{rule:'nontree'}:{rule:'tree',child,parent:r.parent[child],lowChild:r.low[child],discoverParent:r.discover[r.parent[child]]};
+ return {disconnects,component:after.component,reason,bridge:r.bridgeIds.includes(id)};
+}
+/** Hierholzer's construction, step by step. kind is 'tour' (connected, all degrees even), 'trail' (connected, exactly
+ * two odd vertices; the route runs between them) or null. Each step either traverses an unused edge or, when the
+ * current vertex has none left, moves it onto the finished route, which is built backwards and reversed at the end. */
+export function eulerTrace(n,edges){
+ const r=analyzeUndirected(n,edges),odd=r.degree.map((d,v)=>d%2?v:-1).filter(v=>v>=0);
+ const kind=!r.connectedNonisolated?null:odd.length===0?'tour':odd.length===2?'trail':null;
+ if(!kind)return {kind,odd,connected:r.connectedNonisolated,path:null,steps:[]};
+ if(!edges.length)return {kind,odd,connected:true,path:[],steps:[]};
+ const adj=Array.from({length:n},()=>[]);edges.forEach(([u,v],id)=>{adj[u].push({to:v,id});adj[v].push({to:u,id});});adj.forEach(a=>a.sort((x,y)=>x.to-y.to));
+ const used=Array(edges.length).fill(false),cursor=Array(n).fill(0),start=kind==='trail'?odd[0]:r.degree.findIndex(d=>d>0),stack=[start],done=[],steps=[];
+ while(stack.length){
+  const u=stack.at(-1),list=adj[u];while(cursor[u]<list.length&&used[list[cursor[u]].id])cursor[u]++;
+  if(cursor[u]===list.length){done.push(stack.pop());steps.push({action:'finish',vertex:u,stack:[...stack],done:[...done]});}
+  else{const {to,id}=list[cursor[u]++];used[id]=true;stack.push(to);steps.push({action:'traverse',from:u,to,edge:id,stack:[...stack],done:[...done]});}
+ }
+ return {kind,odd,connected:true,start,path:done.reverse(),steps};
+}
+/** Checks a proposed traversal (a vertex list) against the graph: consecutive vertices must be joined by an unused
+ * edge, and every edge must be used exactly once. Returns kind 'tour' (closed), 'trail' (open) or null, and a problem. */
+export function checkEulerTraversal(n,edges,walk){
+ analyzeUndirected(n,edges);
+ if(!Array.isArray(walk)||walk.some(v=>!Number.isInteger(v)||v<0||v>=n))return {kind:null,problem:'Use vertex numbers 0–'+(n-1)+'.'};
+ if(!edges.length)return walk.length<=1?{kind:'tour',problem:null}:{kind:null,problem:'The graph has no edges to traverse.'};
+ if(walk.length<2)return {kind:null,problem:'List at least two vertices.'};
+ const used=Array(edges.length).fill(false);
+ for(let i=1;i<walk.length;i++){
+  const a=walk[i-1],b=walk[i],ids=edges.map((e,id)=>(e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a)?id:-1).filter(id=>id>=0);
+  if(!ids.length)return {kind:null,problem:`Step ${i}: ${a} and ${b} are not joined by an edge.`};
+  const free=ids.find(id=>!used[id]);if(free===undefined)return {kind:null,problem:`Step ${i}: edge ${a}–${b} is used a second time.`};
+  used[free]=true;
+ }
+ const missing=edges.filter((_,id)=>!used[id]);
+ if(missing.length)return {kind:null,problem:'Edges never used: '+missing.map(e=>e.join('–')).join(', ')+'.'};
+ return {kind:walk[0]===walk.at(-1)?'tour':'trail',problem:null};
+}
