@@ -58,13 +58,21 @@ export function bstInsert(root,key) {
 }
 export function bstInorder(root) {return root?[...bstInorder(root.left),root.key,...bstInorder(root.right)]:[];}
 export function bstSearchPath(root,key) {const path=[];let node=root;while(node){path.push(node.key);if(key===node.key)return {found:true,path};node=key<node.key?node.left:node.right;}return {found:false,path};}
+// Deletes the first node with this key on the search path, in the CLRS 3e
+// TREE-DELETE cases with TRANSPLANT-style splicing: nodes (and any satellite
+// fields on them) move as units; keys are never copied between nodes.
 export function bstDelete(root,key) {
   if(!root)return null;
   if(key<root.key){root.left=bstDelete(root.left,key);return root;}
   if(key>root.key){root.right=bstDelete(root.right,key);return root;}
-  if(!root.left)return root.right;
-  if(!root.right)return root.left;
-  let succ=root.right;while(succ.left)succ=succ.left;
-  root.key=succ.key;root.right=bstDelete(root.right,succ.key);return root;
+  const z=root;
+  if(!z.left)return z.right;            // case (a): no left child
+  if(!z.right)return z.left;            // case (b): left child only
+  let parent=z,y=z.right;
+  while(y.left){parent=y;y=y.left;}     // y = successor of z
+  if(y!==z.right){parent.left=y.right;y.right=z.right;} // case (d)
+  y.left=z.left;                        // cases (c) and (d)
+  z.left=z.right=null;
+  return y;
 }
 export function bstHeight(root){return root?1+Math.max(bstHeight(root.left),bstHeight(root.right)):-1;}
