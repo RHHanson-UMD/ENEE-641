@@ -1,11 +1,11 @@
 <!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reliable Paths — ENEE 641 Independent Practice</title><link rel="stylesheet" href="../assets/styles.css"><script src="../assets/course.js" defer></script><style>.lab{max-width:1010px;margin:auto;padding:35px 18px 80px}.lab h1{font:700 clamp(32px,5vw,55px)/1.12 'Space Grotesk',sans-serif}.lab p,.lab li{color:var(--muted);line-height:1.65}.panel{margin:19px 0;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:14px}.inputs{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}.inputs input,.inputs select,.inputs button,.lab textarea{border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--ink);padding:10px;font:inherit}.lab textarea{display:block;width:100%;min-height:140px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:14px}.inputs button{cursor:pointer}.inputs input:focus-visible,.inputs select:focus-visible,.inputs button:focus-visible,.lab textarea:focus-visible{outline:3px solid var(--mint)}.result{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface2);border-radius:9px;padding:14px;margin:12px 0;color:var(--ink);line-height:1.7}.fine{font-size:12px!important;color:var(--faint)!important}.lab a{text-decoration:underline}@media(max-width:650px){.panel{padding:14px}.lab{padding:24px 13px 60px}}</style></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container nav-row"><a class="brand" href="../">ENEE 641 / Learning Lab</a><nav class="site-nav"><a href="../reviews/exam-2.html">Exam 2 review</a><a href="../#topics">Chapters</a></nav><div class="nav-actions"><button class="theme-button" id="theme-toggle" aria-label="Toggle theme">☾</button></div></div></header><main class="lab" id="main"><div class="course-eyebrow">CHAPTER 24 / SHORTEST-PATH TRANSFORMS</div><h1>Reliable paths: products become sums</h1><p>This original practice page shows one <strong>shortest-path transformation</strong>. Taking −log of every edge value turns a product objective into an additive one, and ordinary Dijkstra then solves it. The setting and graphs are original.</p><p class="notation"><strong>Notation.</strong> This page uses CLRS 3e conventions: vertices are named, edges are written u→v, and log means base 2 unless a base is written. d(v) is the current distance estimate (CLRS writes it as v.d) and δ(s,v) is the true distance. Bounds use O.</p><section class="panel" id="setting"><h2>Setting</h2><p>A message is relayed hop by hop through a network of relay stations. A directed link u→v delivers it with probability r(u,v), between 0 and 1, and links fail independently. The chance that a route delivers the message is the <strong>product</strong> of its link probabilities. The goal is the route from the source to the target with the largest product.</p></section><section class="panel" id="transform"><h2>The −log transform</h2><p>Give each link the weight w′(u,v) = −log r(u,v). Because 0 &lt; r ≤ 1, every w′ is non-negative: a perfect link (r = 1) costs 0, and a link with r = 1/2 costs exactly 1. For a path p with links e<sub>1</sub>, …, e<sub>k</sub>:</p><p><strong>−log(r(e<sub>1</sub>) · r(e<sub>2</sub>) ⋯ r(e<sub>k</sub>)) = w′(e<sub>1</sub>) + w′(e<sub>2</sub>) + ⋯ + w′(e<sub>k</sub>) = w′(p).</strong></p><p>The product becomes a sum, and −log is strictly decreasing, so the path with the <em>largest</em> product is exactly the path with the <em>smallest</em> transformed weight. The weights are non-negative, so <a href="./shortest-paths.html#dijkstra">Dijkstra's algorithm</a> applies without change, and its correctness proof (by induction on the finalized set) carries over. When it finishes, the best delivery probability to v is 2<sup>−δ(s,v)</sup>. The base of the log does not matter: changing it multiplies every weight by the same positive constant, which leaves the best path unchanged.</p></section>
 <section class="panel" id="workbench"><h2>Change probabilities and inspect each finalized vertex</h2><p>Enter links and their probabilities. The explorer converts each probability r to the weight −log r, runs Dijkstra on those weights, and converts the answer back to a probability.</p>
 <div class="inputs"><label for="example">Practice example</label><select id="example"><option value="branch">Competing routes</option><option value="cycle">Directed cycle and tie</option><option value="zero">Reachable, zero reliability</option><option value="disconnected">Unreachable target</option></select><button id="reset" type="button">Reset example</button></div>
-<label for="edges">Edges (directed), one per line: from,to,probability</label><textarea id="edges" spellcheck="false">a,b,0.8
-b,d,0.8
-a,c,0.9
-c,d,0.6
-b,c,0.95</textarea>
+<label for="edges">Edges (directed), one per line: from,to,probability</label><textarea id="edges" spellcheck="false">a,b,0.85
+b,d,0.7
+a,c,0.93
+c,d,0.58
+b,c,0.97</textarea>
 <div class="inputs"><label for="start">Source</label><input id="start" value="a" size="6"><label for="end">Target</label><input id="end" value="d" size="6"><button id="run" type="button">Find best path</button></div>
 <output id="result" class="result" aria-live="polite"></output>
 <h3>Step-by-step selection</h3><ol id="trace"></ol>
@@ -17,10 +17,10 @@ b,c,0.95</textarea>
 import{reliablePath,logarithmicWeights}from'./path-reliability-engine.js';
 const $=id=>document.getElementById(id);
 const examples={
- branch:['a,b,0.8\nb,d,0.8\na,c,0.9\nc,d,0.6\nb,c,0.95','a','d'],
- cycle:['s,a,1\na,b,0.7\nb,a,0.9\na,t,0.6\ns,t,0.5','s','t'],
+ branch:['a,b,0.85\nb,d,0.7\na,c,0.93\nc,d,0.58\nb,c,0.97','a','d'],
+ cycle:['s,a,1\na,b,0.7\nb,a,0.88\na,t,0.55\ns,t,0.45','s','t'],
  zero:['s,a,0.7\na,t,0','s','t'],
- disconnected:['s,a,0.7\nb,t,0.8','s','t']
+ disconnected:['s,a,0.7\nb,t,0.75','s','t']
 };
 function reset(){const e=examples[$('example').value];$('edges').value=e[0];$('start').value=e[1];$('end').value=e[2];run()}
 function run(){
