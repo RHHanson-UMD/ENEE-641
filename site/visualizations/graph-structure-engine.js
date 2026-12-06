@@ -98,7 +98,7 @@ export function removalEffect(n,edges,target){
  const reason=child===null?{rule:'nontree'}:{rule:'tree',child,parent:r.parent[child],lowChild:r.low[child],discoverParent:r.discover[r.parent[child]]};
  return {disconnects,component:after.component,reason,bridge:r.bridgeIds.includes(id)};
 }
-/** Hierholzer's construction, step by step. kind is 'tour' (connected, all degrees even), 'trail' (connected, exactly
+/** Walk-and-splice Euler construction, step by step. kind is 'tour' (connected, all degrees even), 'trail' (connected, exactly
  * two odd vertices; the route runs between them) or null. Each step either traverses an unused edge or, when the
  * current vertex has none left, moves it onto the finished route, which is built backwards and reversed at the end. */
 export function eulerTrace(n,edges){

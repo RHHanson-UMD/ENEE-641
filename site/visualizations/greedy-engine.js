@@ -1,5 +1,5 @@
 // Original Chapter 16 examples: greedy activity selection and binary Huffman coding.
-export const lectures=[[0,3],[2,5],[3,6],[5,8],[6,9],[8,11],[9,12],[11,14],[4,7]];
+export const events=[[0,3],[2,5],[3,6],[5,8],[6,9],[8,11],[9,12],[11,14],[4,7]];
 export const frequencies={A:7,B:9,C:12,D:18,E:30};
 export function selectActivities(activities){
  if(!Array.isArray(activities)||activities.length>18||activities.some(x=>!Array.isArray(x)||x.length!==2||x.some(v=>!Number.isFinite(v))||x[0]>=x[1]))throw Error('Invalid intervals');

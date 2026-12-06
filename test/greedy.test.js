@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {lectures,frequencies,selectActivities,exactActivityCount,huffman,exactMergeCost} from '../site/visualizations/greedy-engine.js';
+import {readFileSync} from 'node:fs';
+import {events,frequencies,selectActivities,exactActivityCount,huffman,exactMergeCost} from '../site/visualizations/greedy-engine.js';
 test('activity scheduling greedy meets exhaustive optimum',()=>{
- const r=selectActivities(lectures);
+ const r=selectActivities(events);
  assert.equal(r.selected.length,4);
- assert.equal(exactActivityCount(lectures),4);
- const intervals=r.selected.map(i=>lectures[i]);
+ assert.equal(exactActivityCount(events),4);
+ const intervals=r.selected.map(i=>events[i]);
  assert.ok(intervals.every((a,i)=>!i||intervals[i-1][1]<=a[0]));
 });
 test('activity scheduling accepts touching endpoints',()=>{
@@ -33,4 +34,16 @@ test('equal-frequency and singleton code cases',()=>{
 test('invalid inputs rejected',()=>{
  assert.throws(()=>selectActivities([[3,2]]));
  assert.throws(()=>huffman({A:0,B:3}));
+});
+const page=readFileSync(new URL('../site/visualizations/greedy.html',import.meta.url),'utf8');
+test('default events: labels are not in finish order and greedy takes a1, a3, a5, a7',()=>{
+ const r=selectActivities(events);
+ assert.deepEqual(r.selected,[0,2,4,6]);
+ assert.notDeepEqual(r.order.map(a=>a.id),events.map((_,i)=>i));
+});
+test('page explains greedy vs DP, activity and Huffman proofs, in order',()=>{
+ const order=['id="greedy-vs-dp"','id="activity"','id="huffman"','id="proof"'].map(x=>page.indexOf(x));
+ assert.ok(order.every(i=>i>0));assert.deepEqual([...order].sort((a,b)=>a-b),order);
+ for(const text of ['class="notation"','[s<sub>i</sub>, f<sub>i</sub>)','Theorem 16.1','Lemma 16.2','Lemma 16.3','Theorem 16.4','B(T) = Σ','f(z) = f(x) + f(y)','induction on |C|'])assert.ok(page.includes(text),text);
+ assert.ok(page.includes("import {events,frequencies,"));
 });
