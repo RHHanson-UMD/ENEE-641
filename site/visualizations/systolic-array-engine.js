@@ -1,8 +1,8 @@
 /**
  * Original educational output-stationary systolic array simulation.
- * Source motivation: ENEE 641 instructor slides, GPUs and TPUs (lecture of November 24, 2026), slides 5–7.
+ * Course topic: GPUs and TPUs (domain-specific architectures).
  * Exact cycle schedule below is an INDEPENDENT illustrative model, not an
- * instructor diagram or a claim about any specific Google TPU/NPU hardware.
+ * published diagram or a claim about any specific Google TPU/NPU hardware.
  */
 export function systolicMatmul(A,B){
  if(!Array.isArray(A)||!Array.isArray(B)||A.length!==B.length||A.length<1||A.length>5)throw new RangeError('Square matrices of equal size, 1..5 required');

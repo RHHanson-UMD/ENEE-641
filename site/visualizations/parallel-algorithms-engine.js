@@ -1,11 +1,9 @@
 /**
  * Independent demonstrations for the ENEE 641 parallel-algorithms lesson.
- * Source: ENEE 641 instructor slides, parallel algorithms, introductory classes,
- * slides 19–20, 28–36 and 42–45. Lecture 23 (December 3, 2026) taught the PRAM
- * model, summation in PRAM and work–depth form, the work–depth-to-PRAM scheduling
- * theorem and the work and depth of BFS; prefix sums and compaction come later in
- * the deck. All examples here are original. Arrays use JS 0-based positions while
- * the instructor's pseudocode uses 1-based PRAM indexing.
+ * Topics: the PRAM model, summation in PRAM and work–depth form, the
+ * work–depth-to-PRAM scheduling theorem, the work and depth of BFS, prefix sums
+ * and compaction. All examples here are original. Arrays use JS 0-based positions
+ * while PRAM pseudocode conventionally uses 1-based indexing.
  */
 function check(values) {
   if (!Array.isArray(values) || !values.length || values.length>128 ||
@@ -34,7 +32,7 @@ function processorTime(ops,p) {
 }
 /**
  * Work-efficient inclusive scan via Blelloch upsweep and downsweep.
- * The slide's prefix routine has equivalent O(n) work/O(log n) depth,
+ * The textbook prefix routine has equivalent O(n) work/O(log n) depth,
  * but uses a different tree-based pseudocode. Do not label as a literal trace.
  */
 export function prefixTrace(values) {
@@ -72,7 +70,7 @@ export function workDepthBound(work,depth,processors){
 }
 
 /**
- * The balanced-tree summation of reductionTrace in its two forms (Lecture 23, slides 30–36).
+ * The balanced-tree summation of reductionTrace in its two forms.
  * Work–depth form: only the operations a round performs are counted, n + n/2 + … + 1 (+1 output) = 2n.
  * PRAM form: n processors are held for every round, so idle processors count too: n·T processor-steps for
  * T = log2(n) + 2 rounds, of which the log2(n) addition rounds alone take n·log2(n). Both are exact for n = 2^k.
@@ -85,7 +83,7 @@ export function summationForms(values) {
     workDepthWork:r.work,pramProcessors:n,pramWork:n*r.depth,pramAdditionWork:n*additionRounds,idleSlots:n*r.depth-r.work};
 }
 /**
- * Scheduling theorem (Lecture 23, slide 34): a work–depth algorithm whose round i performs x_i operations runs
+ * Scheduling theorem: a work–depth algorithm whose round i performs x_i operations runs
  * on p PRAM processors with round i taking ceil(x_i/p) steps, and ceil(x_i/p) <= x_i/p + 1. Summing over the
  * t rounds gives at most x/p + t steps for total work x, i.e. O(W/p + T).
  */

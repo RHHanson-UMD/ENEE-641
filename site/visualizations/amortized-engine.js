@@ -1,4 +1,4 @@
-/** Original dynamic-array amortization practice; syllabus Section 17.1–17.2. */
+/** Original dynamic-array amortization practice (CLRS Sections 17.1–17.2). */
 export function doublingTrace(n){
  if(!Number.isInteger(n)||n<0||n>20000)throw new RangeError('n must be an integer in 0..20000');
  let capacity=1,used=0,copies=0;const steps=[];

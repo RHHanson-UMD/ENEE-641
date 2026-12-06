@@ -33,7 +33,7 @@
 <main id="main" class="lesson">
 <div class="section-label">CHAPTER 34 / NP-COMPLETENESS / REDUCTION STRUCTURE</div>
 <h1>Figure 34.13 — follow the reductions.</h1>
-<p>Source: Cormen, Leiserson, Rivest &amp; Stein, <em>Introduction to Algorithms</em>, 2nd ed., <strong>Figure 34.13</strong>; ENEE 641 instructor slides, Chapter 34 (lecture of November 5, 2026), slide 27. The default graph uses the source reduction structure but has been drawn independently.</p> <p class="reference">Each reduction in this chain is a standard result. Open proofs: Jeff Erickson, <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/" rel="noopener noreferrer"><em>Algorithms</em></a>, Chapter 12, “NP-Hardness” (CC BY 4.0, as stated on the book’s home page), sometimes by an equivalent route (3SAT → independent set → clique; vertex cover → subset sum).</p>
+<p>Source: Cormen, Leiserson, Rivest &amp; Stein, <em>Introduction to Algorithms</em>, 2nd ed., <strong>Figure 34.13</strong>; CLRS Chapter 34. The default graph uses the source reduction structure but has been drawn independently.</p> <p class="reference">Each reduction in this chain is a standard result. Open proofs: Jeff Erickson, <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/" rel="noopener noreferrer"><em>Algorithms</em></a>, Chapter 12, “NP-Hardness” (CC BY 4.0, as stated on the book’s home page), sometimes by an equivalent route (3SAT → independent set → clique; vertex cover → subset sum).</p>
 <p>A directed arrow <strong>A → B</strong> means that an instance of problem A can be transformed into an instance of B in polynomial time, preserving the yes/no answer. Follow arrows to see how NP-hardness results are transferred between problems.</p>
 <section class="panel" aria-label="Interactive reduction diagram">
 <h2>Choose a reduction graph</h2>
@@ -71,6 +71,7 @@
 <p>The two additional graphs are deliberately <em>abstract exercises</em>, not statements that named problems are NP-complete. Try selecting a destination that cannot be reached from the start to see why reversing an arrow is generally invalid.</p>
 <p>Continue with the <a href="./clique-cover.html">CLIQUE / VERTEX-COVER reductions</a> or the <a href="./subset-sum.html">3-CNF-SAT → SUBSET-SUM construction</a>.</p>
 </section>
+<!-- lesson-sequence --><nav class="lesson-sequence" aria-label="Lesson sequence"><span>Builds on: <a href="./floyd-warshall.html" rel="prev">All-pairs shortest paths</a></span><span>Next: <a href="./clique-cover.html" rel="next">3-CNF-SAT to CLIQUE to VERTEX-COVER</a></span></nav><!-- /lesson-sequence -->
 </main><footer><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">RH<span>.</span></span><span>Independent educational project.<br>Not an official University of Maryland website.</span></div><div class="footer-links"><a href="../">ENEE 641</a><a href="https://rhhanson-umd.github.io/">All courses</a><a href="https://rhhanson-umd.github.io/resources.html">References</a><a href="https://github.com/RHHanson-UMD/ENEE-641">GitHub</a><a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/blob/main/docs/RIGHTS.md" rel="noopener noreferrer">Rights &amp; takedown</a></div></div></footer>
 <script type="module">
 import {scenarios,validateDAG,reductionPath,reductionSteps} from './reductions-map-engine.js';

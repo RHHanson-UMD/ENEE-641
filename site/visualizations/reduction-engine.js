@@ -1,12 +1,11 @@
 // Original 3-CNF examples for teaching Chapter 34 reductions; not copied textbook data or diagrams.
 const l=(variable,positive)=>({variable,positive});
-/** Default: an original satisfiable formula in the style of CLRS 2nd ed. Fig. 34.14 (ENEE 641 instructor slides,
- * Chapter 34, lecture of November 5, 2026, slide 29): three clauses over three variables. Geometry is rendered by the page. */
+/** Default: an original satisfiable formula in the style of CLRS 2nd ed. Fig. 34.14 (CLRS Chapter 34): three clauses over three variables. Geometry is rendered by the page. */
 export const formulaExamples={
   default:{
     id:'original-3cnf',
     label:'Default — original formula in the style of Fig. 34.14',
-    provenance:'Original example in the style of CLRS 2nd ed., Fig. 34.14; lecture slide 29',
+    provenance:'Original example in the style of CLRS 2nd ed., Fig. 34.14',
     assignment:[1,1,0],
     preferredLiteralIndices:[1,0,0],
     clauses:[

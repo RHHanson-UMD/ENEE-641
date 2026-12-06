@@ -1,7 +1,7 @@
 /**
  * Original ENEE 641 second-midterm independent practice oracles.
- * Course basis: 2026 lectures Ch. 23 (cuts/MST), Ch. 24 (relaxation/Dijkstra).
- * No instructor exams or solutions are reproduced here.
+ * Course basis: CLRS Ch. 23 (cuts/MST), Ch. 24 (relaxation/Dijkstra).
+ * All questions are original.
  */
 function validateVertices(vertices) {
   if (!Array.isArray(vertices) || vertices.length===0 || vertices.length>12 ||

@@ -1,14 +1,14 @@
 /** Named deletion scenarios for balanced-deletion.html. Every tree and key sequence is this site's own.
- * Defaults are original examples in the style of the lecture deletions; practice scenarios isolate one case each.
+ * Defaults are original examples; practice scenarios isolate one case each.
  * `shows` lists the repair events a scenario's deletions must produce (checked in test/balanced-deletion.test.js). */
 export const LECTURE={
- rb:'ENEE 641 instructor slides, Chapter 13 (lecture of September 29, 2026), red-black deletion',
- tt:'ENEE 641 instructor slides, Chapter 18 (lecture of October 1, 2026), 2–3-tree deletion (the Delete(4) demonstration)'
+ rb:'CLRS Chapter 13, red-black deletion',
+ tt:'CLRS Chapter 18, B-tree deletion specialised to 2–3 trees'
 };
 export const SCENARIOS={
  rb:[
   {id:'default',label:'Default (original): fix-up cases 1–4',keys:[85,50,15,10,75,95,55],deletions:[15,10,50],
-   provenance:'Original example in the style of the red-black deletion in the Chapter 13 lecture: the left-side fix-up cases 1, 3 and 4, then case 2.',
+   provenance:'Original example in the style of the red-black deletion in CLRS Chapter 13: the left-side fix-up cases 1, 3 and 4, then case 2.',
    shows:['Delete fixup 1','Delete fixup 2','Delete fixup 3','Delete fixup 4']},
   {id:'mirror',label:'Practice: mirrored fix-up cases',keys:[95,65,70,45,25,10,85,75,90,35,15],deletions:[65,35,45],
    provenance:'Original practice: the extra black sits in a right child, so every case runs mirrored.',
@@ -21,7 +21,7 @@ export const SCENARIOS={
  ],
  tt:[
   {id:'default',label:'Default (original): cascading merge',keys:[25,75,20,65,35,45,50],deletions:[50],
-   provenance:'Original example in the style of the Delete(4) demonstration in the Chapter 18 lecture: a leaf empties, two merges cascade upward and the root contracts.',
+   provenance:'Original 2–3-tree deletion example (CLRS Chapter 18 treats B-trees, of which 2–3 trees are the smallest case): a leaf empties, two merges cascade upward and the root contracts.',
    shows:['Remove 50 from leaf','Merge right sibling into deficient node','Merge deficient node into left sibling','Contract empty root']},
   {id:'borrow',label:'Practice: borrow from a sibling',keys:[5,55,85,35,90,45,10],deletions:[45,35],
    provenance:'Original practice: each deletion empties a leaf whose sibling has two keys, so a key rotates through the parent instead of merging.',

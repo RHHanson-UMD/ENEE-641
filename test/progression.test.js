@@ -1,0 +1,66 @@
+// The course runs in material-progression order. site/visualizations/course-sequence.js
+// is the single source of that order; scripts/build-sequence.mjs writes it into the pages.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync} from 'node:fs';
+import {PARTS,REVIEWS,SEQUENCE} from '../site/visualizations/course-sequence.js';
+import {applyIndex,applyNav} from '../scripts/build-sequence.mjs';
+import {TOPICS} from '../site/reviews/review-engine.js';
+
+const read=f=>readFileSync(new URL('../site/'+f,import.meta.url),'utf8');
+const index=read('index.html');
+const main=index.slice(index.indexOf('<main'));
+
+test('sequence file: every lesson page appears exactly once, and every part is named by topic',()=>{
+ const pages=readdirSync(new URL('../site/visualizations/',import.meta.url)).filter(f=>f.endsWith('.html')).sort();
+ assert.deepEqual(SEQUENCE.map(x=>x.page).sort(),pages);
+ assert.equal(new Set(SEQUENCE.map(x=>x.page)).size,SEQUENCE.length);
+ for(const p of PARTS)assert.match(p.title,/^Part [IVX]+: [A-Z]/,p.id);
+ const chapters=PARTS.flatMap(p=>p.chapters??[]);
+ assert.equal(new Set(chapters).size,chapters.length);
+});
+
+test('index: part headings and chapter groups follow the sequence file',()=>{
+ const found=[...main.matchAll(/<h3 class="part-heading" id="([\w-]+)">([^<]*)<\/h3>|<details class="chapter-group" id="chapter-(\d+)">/g)]
+  .map(m=>m[1]?'part:'+m[1]+':'+m[2]:'ch:'+m[3]);
+ const want=[...PARTS.flatMap(p=>['part:'+p.id+':'+p.title,...(p.chapters??[]).map(c=>'ch:'+c)]),'part:'+REVIEWS.id+':'+REVIEWS.title];
+ assert.deepEqual(found,want);
+});
+
+test('index: Part VII cards, then the reviews, in order',()=>{
+ const pos=s=>{const i=main.indexOf(s);assert.ok(i>=0,s);return i;};
+ const parallel=PARTS.find(p=>p.cards);
+ const seq=[`id="${parallel.id}"`,...parallel.cards.map(c=>`href="./visualizations/${c}"`),`id="${REVIEWS.id}"`,'href="./reviews/exam-1.html"','href="./reviews/exam-2.html"','href="./review.html"'];
+ for(let i=1;i<seq.length;i++)assert.ok(pos(seq[i-1])<pos(seq[i]),seq[i-1]+' before '+seq[i]);
+ assert.ok(main.lastIndexOf('</details>')<pos(`id="${parallel.id}"`));
+});
+
+test('index: every lesson page in the sequence is linked from the course index',()=>{
+ for(const {page} of SEQUENCE)assert.ok(main.includes(`href="./visualizations/${page}`),page);
+});
+
+test('lesson pages: "Builds on" and "Next" link the neighbouring pages of the sequence',()=>{
+ SEQUENCE.forEach(({page},i)=>{
+  const html=read('visualizations/'+page);
+  const nav=html.match(/<nav class="lesson-sequence" aria-label="Lesson sequence">([\s\S]*?)<\/nav>/);
+  assert.ok(nav,page);assert.equal(html.split('class="lesson-sequence"').length,2,page+' has one sequence nav');
+  const prev=nav[1].match(/Builds on: <a href="\.\/([\w-]+\.html)" rel="prev">([^<]+)<\/a>/);
+  const next=nav[1].match(/Next: <a href="\.\/([\w-]+\.html)" rel="next">([^<]+)<\/a>/);
+  if(i===0)assert.equal(prev,null,page);else assert.equal(prev?.[1],SEQUENCE[i-1].page,page);
+  if(i===SEQUENCE.length-1)assert.equal(next,null,page);else assert.equal(next?.[1],SEQUENCE[i+1].page,page);
+  assert.ok(html.indexOf('lesson-sequence')<html.indexOf('</main>'),page+': nav inside main');
+ });
+});
+
+test('generated content is up to date (run node scripts/build-sequence.mjs)',()=>{
+ assert.equal(applyIndex(index),index,'index.html');
+ for(const {page} of SEQUENCE){const h=read('visualizations/'+page);assert.equal(applyNav(h,page),h,page);}
+});
+
+test('review topics and the Midterm II explorer list follow the progression',()=>{
+ assert.deepEqual(TOPICS.map(t=>t.id),['foundations','sorting','hashing','trees','augmented','dp','greedy','amortized','graphs','mst','paths','np','approx','parallel']);
+ const e2=read('reviews/exam-2.html'),order=SEQUENCE.map(x=>x.page);
+ const links=[...e2.matchAll(/<a href="\.\.\/visualizations\/([\w-]+\.html)">/g)].map(m=>m[1]);
+ assert.ok(links.length>=6);
+ for(let i=1;i<links.length;i++)assert.ok(order.indexOf(links[i-1])<order.indexOf(links[i]),links[i-1]+' before '+links[i]);
+});

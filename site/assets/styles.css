@@ -70,3 +70,10 @@
 .course-cover figcaption{margin-top:10px;font-size:12px;line-height:1.5;color:var(--muted);text-align:center}
 @media(max-width:800px){.course-hero-grid{grid-template-columns:minmax(0,1fr)}.course-cover{max-width:340px}}
 @media(max-width:600px){.course-cover{max-width:min(100%,300px)}}
+.part-heading{font:700 12px 'Space Grotesk';letter-spacing:.13em;text-transform:uppercase;color:var(--mint);margin:22px 0 0}
+.part-heading:first-child{margin-top:0}
+.chapter-catalog>.demo-card{margin:0}
+.lesson-sequence{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.lesson-sequence a{color:var(--mint);font-weight:700}
+.lesson-sequence span:last-child:not(:first-child){margin-left:auto;text-align:right}
+.exam-review-links{display:grid;gap:14px}.exam-review-links>.demo-card{margin:0}

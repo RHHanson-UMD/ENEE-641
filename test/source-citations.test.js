@@ -4,8 +4,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join,relative,extname} from 'node:path';
 
-// Public pages cite instructor material by neutral identifiers only, e.g.
-// "ENEE 641 instructor slides, Chapter 34 (lecture of November 5, 2026), slide 27".
+// Public pages cite sources by neutral identifiers only, e.g. "CLRS Chapter 34".
 // Private file names (slide decks, PDFs, documents) must never appear under site/.
 const site=fileURLToPath(new URL('../site/',import.meta.url));
 const TEXT=new Set(['.html','.js','.mjs','.css','.json','.md','.txt','.svg','.xml','.webmanifest']);
@@ -23,7 +22,7 @@ test('citation patterns catch private file names and accept neutral identifiers'
  for(const bad of ['ENEE 641 Chapter34Nov5-2026.pptx','GPUS and TPUs 24Nov2026.pptx','parallel algorithms first classes2026.ppt','Lecture 20.PDF','notes.docx','HW.doc','Class1Sept1-2026','Chapter18substituteOct1-2026','Chapter14Oct1b-2026']){
   assert.ok(FILE_EXTENSION.test(bad)||DECK_NAME.test(bad),'pattern misses '+bad);
  }
- for(const good of ['ENEE 641 instructor slides, Chapter 34 (lecture of November 5, 2026), slide 27','ENEE 641 instructor slides, GPUs and TPUs (lecture of November 24, 2026)','the source PowerPoint’s slides 1–4','Chapter 15 dynamic programming']){
+ for(const good of ['CLRS Chapter 34, Figure 34.13','GPUs and TPUs','Erickson, Algorithms, Ch. 12','Chapter 15 dynamic programming']){
   assert.ok(!FILE_EXTENSION.test(good)&&!DECK_NAME.test(good),'false positive on '+good);
  }
 });
@@ -41,5 +40,5 @@ test('no site file names or cites private slide, PDF or document files',()=>{
    if(hit) offenders.push(`${rel}:${i+1}: ${hit[0]}`);
   });
  }
- assert.deepEqual(offenders,[],'Use a neutral identifier (course, source type, topic, lecture date, slide numbers) instead of a file name');
+ assert.deepEqual(offenders,[],'Use a neutral identifier (course, topic, textbook chapter) instead of a file name');
 });

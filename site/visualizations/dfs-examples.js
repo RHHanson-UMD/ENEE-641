@@ -3,7 +3,7 @@
 export const DFS_EXAMPLES=[
  {id:'default',label:'Default (original digraph, all four edge classes)',n:7,directed:true,start:0,
   edges:[[0,1],[1,2],[2,0],[0,2],[0,3],[3,1],[3,4],[5,4],[5,6],[6,5]],
-  provenance:'Original example in the style of the DFS lecture in ENEE 641 instructor slides, Chapter 22 (lecture of October 15, 2026): a seven-vertex digraph whose search from 0 meets tree, back, forward and cross edges, then restarts at 5.',
+  provenance:'Original example in the style of CLRS Chapter 22: a seven-vertex digraph whose search from 0 meets tree, back, forward and cross edges, then restarts at 5.',
   shows:['tree','back','forward','cross']},
  {id:'undirected',label:'Practice: undirected (tree and back edges only)',n:6,directed:false,start:0,
   edges:[[0,1],[1,2],[2,0],[1,3],[3,4],[4,1],[4,5]],

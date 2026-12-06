@@ -1,4 +1,4 @@
-/** Original foundational algorithm engines; course lecture notation takes precedence. */
+/** Original foundational algorithm engines following CLRS notation. */
 export function mergeSortTrace(values){
  if(!Array.isArray(values)||values.some(x=>!Number.isFinite(x)))throw new RangeError('Finite numbers only');
  const trace=[];function rec(a,depth){if(a.length<=1)return a.slice();const mid=Math.floor(a.length/2),l=rec(a.slice(0,mid),depth+1),r=rec(a.slice(mid),depth+1),out=[];let i=0,j=0;while(i<l.length||j<r.length){if(j===r.length||(i<l.length&&l[i]<=r[j]))out.push(l[i++]);else out.push(r[j++]);}trace.push({depth,left:l.slice(),right:r.slice(),merged:out.slice()});return out;}

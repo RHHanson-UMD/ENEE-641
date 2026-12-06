@@ -82,7 +82,7 @@ test('the scenarios separate left-side and mirrored red-black fix-ups, and borro
  assert.match(borrow,/Borrow from left/);assert.match(borrow,/Borrow from right/);assert.doesNotMatch(borrow,/Merge|Contract/);
 });
 test('defaults are labelled original and the page loads the scenarios',()=>{
- for(const kind of ['rb','tt'])assert.match(SCENARIOS[kind][0].provenance,/^Original example in the style of /);
+ for(const kind of ['rb','tt'])assert.match(SCENARIOS[kind][0].provenance,/^Original (2–3-tree deletion )?example/);
  const html=readFileSync(new URL('../site/visualizations/balanced-deletion.html',import.meta.url),'utf8');
  assert.match(html,/from'\.\/balanced-deletion-scenarios\.js'/);
  assert.match(html,/>Reset to default example</);
