@@ -27,6 +27,7 @@ The instructor's ENEE 641 lecture slides are authoritative for taught content, t
 
 - Publish original explanations and independently drawn visualizations.
 - Attribute textbooks and source examples; do not copy textbook figures.
+- Default examples are original instances in the style of the cited figure, not its exact data, unless the instance is a standard demonstration from a linked open source (see AGENTS.md).
 - Do not publish unreleased or restricted homework.
 - Even once officially released, confirm permission to republish solutions.
 - Keep algorithm math tested independently of the presentation layer.

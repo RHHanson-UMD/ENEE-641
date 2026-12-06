@@ -1,18 +1,18 @@
 /**
- * CLRS 2nd ed. Figure 34.15, verified visually in the owner's
- * ENEE 641 instructor slides, Chapter 34 (lecture of November 5, 2026), slide 31.
- * Graph structures only; all SVG drawing is independently authored.
+ * Default: an original six-vertex graph in the style of CLRS 2nd ed. Figure 34.15
+ * (ENEE 641 instructor slides, Chapter 34, lecture of November 5, 2026, slide 31).
+ * All graphs and SVG drawing here are this project's own.
  */
 export const figureGraphs = {
- source:{
-  id:'clrs-34-15',
-  label:'Figure 34.15 — six-vertex source graph',
-  provenance:'CLRS 2nd ed., Figure 34.15 / ENEE 641 slide 31 — original rendering',
-  labels:['u','v','w','x','y','z'],
-  // K4 {u,v,x,y}, plus four other source edges.
-  edges:[[0,1],[0,3],[0,4],[1,3],[1,4],[3,4],[0,5],[3,5],[2,5],[2,4]],
-  initialClique:[0,1,3,4],
-  positions:[[140,115],[365,95],[490,235],[360,345],[150,345],[65,235]]
+ default:{
+  id:'original-clique-cover',
+  label:'Default — original six-vertex graph in the style of Fig. 34.15',
+  provenance:'Original example in the style of CLRS 2nd ed., Fig. 34.15; lecture slide 31',
+  labels:['a','b','c','d','e','f'],
+  // K4 {a,c,d,f}, plus four edges through b and e.
+  edges:[[0,2],[0,3],[0,5],[2,3],[2,5],[3,5],[0,1],[1,2],[1,4],[3,4]],
+  initialClique:[0,2,3,5],
+  positions:[[115,110],[300,60],[470,135],[445,330],[270,385],[95,300]]
  },
  pendant:{
   id:'practice-pendant',

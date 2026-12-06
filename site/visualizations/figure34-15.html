@@ -6,7 +6,7 @@
 .lab{max-width:1120px;margin:auto;padding:36px 18px 90px}h1{font-size:clamp(2rem,4.7vw,3.4rem);line-height:1.14;margin:20px 0}p{line-height:1.65}
 .panel{background:var(--surface,#192b40);color:var(--text,#e5edf8);border:1px solid var(--line,#718299);border-radius:15px;padding:18px;margin:16px 0}
 .dual{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin:10px 0}
-button,select{background:#243e5b;border:1px solid #b1c0d4;color:#fff;border-radius:9px;padding:10px;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+button,select{max-width:100%}select{background:#243e5b;border:1px solid #b1c0d4;color:#fff;border-radius:9px;padding:10px;cursor:pointer}button:disabled{opacity:.45;cursor:default}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fcd34d;outline-offset:3px}
 svg{width:100%;background:#101e34;border-radius:11px}output{display:block;border:1px solid #70839a;border-radius:9px;padding:14px;margin:10px 0;line-height:1.6}
 .checkboxes{display:flex;flex-wrap:wrap;gap:11px;margin:14px 0}.checkboxes label{display:inline-flex;gap:7px;align-items:center;border:1px solid #72849b;border-radius:8px;padding:7px 12px;cursor:pointer}
@@ -17,11 +17,11 @@ svg{width:100%;background:#101e34;border-radius:11px}output{display:block;border
 <header class="site-header"><div class="container nav-row"><a class="brand" href="../">ENEE 641 / Learning Lab</a><nav class="site-nav"><a href="../">Course home</a><a href="#proof">Proof</a></nav><div class="nav-actions"><button class="theme-button" id="theme-toggle" aria-label="Toggle theme">&#9790;</button></div></div></header>
 <main class="lab" id="main"><div class="section-label">CHAPTER 34 / NP-COMPLETENESS / GRAPH COMPLEMENT</div>
 <h1>Figure 34.15 — Clique becomes vertex cover.</h1>
-<p>Source: Cormen, Leiserson, Rivest &amp; Stein, <em>Introduction to Algorithms</em>, 2nd ed., <strong>Figure 34.15</strong>; ENEE 641 instructor slides, Chapter 34 (lecture of November 5, 2026), slide 31. The default reconstructs the source six-vertex graph and its clique/cover witness. All lines and positions are newly drawn.</p>
+<p>Original example in the style of Cormen, Leiserson, Rivest &amp; Stein, <em>Introduction to Algorithms</em>, 2nd ed., <strong>Figure 34.15</strong>; ENEE 641 instructor slides, Chapter 34 (lecture of November 5, 2026), slide 31. The default is this site's own six-vertex graph with a four-vertex clique, drawn in an original layout.</p>
 <section class="panel"><div class="controls"><label for="example">Example</label>
-<select id="example"><option value="source">Figure 34.15 — source graph</option><option value="pendant">Practice — triangle with pendant</option><option value="cycle">Practice — four-cycle</option></select>
-<button type="button" id="source-reset">Reset to Figure 34.15</button>
-</div><p id="provenance">Source graph — original rendering.</p>
+<select id="example"><option value="default">Default (original, 6 vertices)</option><option value="pendant">Practice — triangle with pendant</option><option value="cycle">Practice — four-cycle</option></select>
+<button type="button" id="source-reset">Reset to default example</button>
+</div><p id="provenance">Original example in the style of CLRS 2nd ed., Fig. 34.15; lecture slide 31</p>
 <h2>Select vertices as a proposed clique in G</h2>
 <div id="vertex-checks" class="checkboxes" role="group" aria-label="Proposed clique vertex selection"></div>
 <div class="controls">
@@ -41,7 +41,7 @@ svg{width:100%;background:#101e34;border-radius:11px}output{display:block;border
 <h2>Why the equivalence holds for every subset</h2>
 <p>Take a graph G with n vertices and choose any subset K of k vertices. Its complement graph has an edge precisely where G does not. Therefore <strong>K is a k-clique in G if and only if V \ K is a vertex cover of size n−k in the complement of G.</strong></p>
 <p>If K is a clique, no complement edge can have both endpoints in K; each complement edge is touched by V \ K. Conversely, if V \ K covers every complement edge, every pair of vertices inside K must be joined in G. This is the entire reduction and works in both directions.</p>
-<p>The source example has clique {u,v,x,y} and complement cover {w,z}. The two alternative graphs are original practice cases. A candidate that is not a clique gives a complement candidate that is not a cover: experiment by unchecking and checking vertices.</p>
+<p>The default example has clique {a, c, d, f} and complement cover {b, e}. The two alternative graphs are original practice cases. A candidate that is not a clique gives a complement candidate that is not a cover: experiment by unchecking and checking vertices.</p>
 <p>See also <a href="./clique-cover.html">Figure 34.14: 3-CNF-SAT → CLIQUE</a> and <a href="./reductions-map.html">Figure 34.13: reduction map</a>.</p>
 </section></main><footer><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">RH<span>.</span></span><span>Independent educational project.<br>Not an official University of Maryland website.</span></div><div class="footer-links"><a href="../">ENEE 641</a><a href="https://rhhanson-umd.github.io/">All courses</a><a href="https://rhhanson-umd.github.io/resources.html">References</a><a href="https://github.com/RHHanson-UMD/ENEE-641">GitHub</a><a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/blob/main/docs/RIGHTS.md" rel="noopener noreferrer">Rights &amp; takedown</a></div></div></footer>
 <script type="module">
@@ -63,7 +63,7 @@ function renderChecks(){
  });
 }
 function drawGraph(root,edges,mode,analysis){
- const svg=$(root);svg.replaceChildren(),chosen=new Set(selected),cover=new Set(analysis.coverVertices);
+ const svg=$(root),chosen=new Set(selected),cover=new Set(analysis.coverVertices);svg.replaceChildren();
  const failedEdges=new Set(analysis.complementEdges.filter(([u,v])=>!cover.has(u)&&!cover.has(v)).map(e=>edgeKey(...e)));
  for(const [u,v] of edges){
   const [x1,y1]=data.positions[u],[x2,y2]=data.positions[v];
@@ -95,7 +95,7 @@ function draw(){
  $('previous').disabled=stage===0;$('next').disabled=stage===3;$('all').disabled=stage===3;
 }
 $('example').addEventListener('change',setExample);
-$('source-reset').addEventListener('click',()=>{$('example').value='source';setExample()});
+$('source-reset').addEventListener('click',()=>{$('example').value='default';setExample()});
 $('reset').addEventListener('click',setExample);
 $('find').addEventListener('click',()=>{
  const candidate=findClique(data,selected.length);

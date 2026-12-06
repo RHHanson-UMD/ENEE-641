@@ -1,18 +1,18 @@
-// Original 3-CNF example for teaching Chapter 34 reductions; not a copied textbook diagram.
+// Original 3-CNF examples for teaching Chapter 34 reductions; not copied textbook data or diagrams.
 const l=(variable,positive)=>({variable,positive});
-/** CLRS 2nd ed. Fig. 34.14 / ENEE 641 instructor slides, Chapter 34 (lecture of November 5, 2026), slide 29.
- * Source clause values only; graph geometry is independently rendered. */
+/** Default: an original satisfiable formula in the style of CLRS 2nd ed. Fig. 34.14 (ENEE 641 instructor slides,
+ * Chapter 34, lecture of November 5, 2026, slide 29): three clauses over three variables. Geometry is rendered by the page. */
 export const formulaExamples={
-  source:{
-    id:'clrs-34-14',
-    label:'Figure 34.14 — exact source clauses',
-    provenance:'CLRS 2nd ed., Figure 34.14; ENEE 641 slide 29 — original rendering',
-    assignment:[0,0,1],
-    preferredLiteralIndices:[1,2,2],
+  default:{
+    id:'original-3cnf',
+    label:'Default — original formula in the style of Fig. 34.14',
+    provenance:'Original example in the style of CLRS 2nd ed., Fig. 34.14; lecture slide 29',
+    assignment:[1,1,0],
+    preferredLiteralIndices:[1,0,0],
     clauses:[
-      [l(0,true),l(1,false),l(2,false)],
-      [l(0,false),l(1,true),l(2,true)],
-      [l(0,true),l(1,true),l(2,true)]
+      [l(0,false),l(1,true),l(2,false)],
+      [l(0,true),l(1,false),l(2,true)],
+      [l(0,true),l(1,true),l(2,false)]
     ]
   },
   practice:{
@@ -38,7 +38,7 @@ export const formulaExamples={
     ]
   }
 };
-export const clauses=formulaExamples.source.clauses;
+export const clauses=formulaExamples.default.clauses;
 export function literalTrue(lit,assignment){return Boolean(assignment[lit.variable])===lit.positive;}
 export function formulaSatisfied(formula,assignment){return formula.every(clause=>clause.some(l=>literalTrue(l,assignment)));}
 export function reductionGraph(formula){

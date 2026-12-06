@@ -10,7 +10,7 @@ export const scenarios = {
   source: {
     id: 'clrs-34-13',
     title: 'Figure 34.13 — textbook reduction map',
-    provenance: 'CLRS 2nd ed., Figure 34.13; ENEE 641 slide 27 — original rendering',
+    provenance: 'Standard reduction chain, as in CLRS 2nd ed., Fig. 34.13; lecture slide 27; open proofs in Erickson, Algorithms, Ch. 12 (CC BY 4.0); original layout',
     nodes: [
       {id:'circuit',label:'CIRCUIT-SAT',x:90,y:185},
       {id:'sat',label:'SAT',x:255,y:185},

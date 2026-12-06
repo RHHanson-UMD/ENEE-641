@@ -2,20 +2,25 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {figureGraphs,validateUndirected,complementEdges,analyzeComplementCover,findClique,isClique} from '../site/visualizations/figure34-15-engine.js';
 
-test('Figure 34.15: source clique and complementary cover match slide 31',()=>{
- const g=figureGraphs.source,result=analyzeComplementCover(g,g.initialClique);
- assert.equal(g.id,'clrs-34-15');
- assert.deepEqual(g.labels,['u','v','w','x','y','z']);
- assert.equal(g.edges.length,10);
- assert.deepEqual(g.initialClique,[0,1,3,4]);
- assert.deepEqual(result.coverVertices,[2,5]);
+test('default graph: an original six-vertex example in the style of Figure 34.15',()=>{
+ const g=figureGraphs.default,result=analyzeComplementCover(g,g.initialClique);
+ assert.equal(g.id,'original-clique-cover');
+ assert.match(g.provenance,/^Original example in the style of CLRS 2nd ed\., Fig\. 34\.15/);
+ assert.equal(validateUndirected(g),true);
+ assert.equal(g.labels.length,6);assert.equal(g.edges.length,10);
  assert.equal(result.clique,true);assert.equal(result.cover,true);
  assert.equal(result.cliqueSize,4);assert.equal(result.coverSize,2);
- assert.deepEqual(complementEdges(g),[[0,2],[1,2],[1,5],[2,3],[4,5]]);
+ assert.deepEqual(result.coverVertices.map(i=>g.labels[i]),['b','e']);
+ assert.equal(complementEdges(g).length,15-10);
+ // The 4-clique is the largest and the only one.
+ assert.equal(findClique(g,5),null);
+ const n=g.labels.length;let fours=0;
+ for(let m=0;m<1<<n;m++){const s=[...Array(n).keys()].filter(i=>m>>i&1);if(s.length===4&&isClique(g,s))fours++;}
+ assert.equal(fours,1);
 });
 
 test('Figure 34.15 reduction equivalence for all 2^6 candidate subsets',()=>{
- const g=figureGraphs.source,n=g.labels.length;
+ const g=figureGraphs.default,n=g.labels.length;
  for(let mask=0;mask<(1<<n);mask++){
   const chosen=Array.from({length:n},(_,i)=>i).filter(i=>mask&(1<<i));
   const r=analyzeComplementCover(g,chosen);
@@ -35,7 +40,7 @@ test('practice examples have different clique sizes and keep equivalence',()=>{
 });
 
 test('bad clique selection exposes uncovered complement edge',()=>{
- const g=figureGraphs.source,r=analyzeComplementCover(g,[0,1,2,3]);
+ const g=figureGraphs.default,r=analyzeComplementCover(g,[0,1,2,3]);
  assert.equal(r.clique,false);assert.equal(r.cover,false);
 });
 
