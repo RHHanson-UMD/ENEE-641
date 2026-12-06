@@ -73,7 +73,7 @@ test('DFS examples: an original default showing all four edge classes, and two p
 });
 test('the page wires the stepper and cites an open source',()=>{
  const html=readFileSync(new URL('../site/visualizations/graph-structure.html',import.meta.url),'utf8');
- assert.match(html,/import\{analyzeUndirected,dfsTrace\}from'\.\/graph-structure-engine\.js'/);
+ assert.match(html,/import\{analyzeUndirected,dfsTrace[,\w]*\}from'\.\/graph-structure-engine\.js'/);
  assert.match(html,/from'\.\/dfs-examples\.js'/);
  assert.match(html,/<svg id="dfs-svg"[^>]*role="img"/);
  assert.match(html,/>Reset to default example</);
