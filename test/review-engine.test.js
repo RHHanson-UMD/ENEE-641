@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as E from '../site/reviews/review-engine.js';
-const {ITEMS,TOPICS,PLACEHOLDER}=E;
+const {ITEMS,TOPICS,PLACEHOLDER,MASTERY}=E;
 const item=id=>ITEMS.find(x=>x.id===id);
 
 // ---- independent oracles (written without the engine) ----
@@ -172,4 +172,12 @@ test('amortized and parallel items by direct simulation',()=>{
  let st=0,cost=0;for(const op of [5,-3,2,-10,1]){if(op>0){st+=op;cost+=op;}else{const k=Math.min(-op,st);st-=k;cost+=k;}}assert.equal(item('Z3').answer.cost,cost);assert.ok(cost<=item('Z3').answer.bound);
  const l1=item('L1').answer;assert.equal(l1.additions,2*(16-1)+16);assert.equal(l1.depth,2*Math.log2(16)+1);
  assert.deepEqual(item('L2').answer,{lower:Math.max(240/8,12),upper:240/8+12});
+});
+
+test('mastery checklist: unique ids, every topic covered, and lesson links exist',async()=>{
+ const {existsSync}=await import('node:fs');
+ assert.equal(new Set(MASTERY.map(m=>m.id)).size,MASTERY.length);
+ for(const t of TOPICS){assert.ok(MASTERY.some(m=>m.topic===t.id),t.id);assert.ok(existsSync(new URL('../site/'+t.page,import.meta.url)),t.page);}
+ for(const m of MASTERY)assert.match(m.text,/^I can [a-z]/);
+ for(const x of ITEMS)if(x.page)assert.ok(existsSync(new URL('../site/'+x.page,import.meta.url)),x.id+' '+x.page);
 });
