@@ -76,3 +76,26 @@ export function tspOptimum(example){
  function gen(prefix,unused){if(!unused.length){all.push({order:[start,...prefix],cost:tourCost(example,[start,...prefix])});return;}for(let i=0;i<unused.length;i++)gen([...prefix,unused[i]],[...unused.slice(0,i),...unused.slice(i+1)]);}
  gen([],others);all.sort((x,y)=>x.cost-y.cost);return {best:all[0],tours:all};
 }
+
+/**
+ * Original practice scenarios for the Figure 34.16 gadget, built on the two practice graphs of the
+ * Figure 34.17 explorer. Each names one edge (u,v) of a graph and a selection of vertices; the gadget's
+ * left side belongs to u and its right side to v.
+ */
+export const WIDGET_PRACTICE=[
+ {id:'path',name:'Practice: path a–b–c–d, cover {b, c}, gadget of edge (a, b)',graph:PRACTICE_COVERS[0],edge:['a','b'],cover:['b','c']},
+ {id:'triangle',name:'Practice: triangle a, b, c, cover {a, b}, gadget of edge (a, b)',graph:PRACTICE_COVERS[1],edge:['a','b'],cover:['a','b']},
+ {id:'boundary',name:'Boundary: triangle a, b, c, selection {a}, gadget of edge (b, c)',graph:PRACTICE_COVERS[1],edge:['b','c'],cover:['a']}
+];
+/**
+ * How a cycle built from a selection must pass the gadget of edge (u,v): once through all 12 vertices from
+ * the side of the one selected endpoint, twice (each side's 6 vertices) when both are selected, or not at
+ * all when neither is, in which case the edge is uncovered and its gadget cannot lie on the cycle.
+ */
+export function widgetRequirement([u,w],selection,id='e0'){
+ const chosen=new Set(selection),a=chosen.has(u),b=chosen.has(w);
+ if(a&&b)return {kind:'both',paths:[widgetPath(id,'L',false),widgetPath(id,'R',false)]};
+ if(a)return {kind:'u',paths:[widgetPath(id,'L',true)]};
+ if(b)return {kind:'v',paths:[widgetPath(id,'R',true)]};
+ return {kind:'none',paths:[]};
+}
