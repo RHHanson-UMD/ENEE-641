@@ -1,16 +1,14 @@
 /**
- * Original deletion demonstrations for course-owned red-black and 2–3 trees.
- * Existing insert engines use strict distinct keys and black implicit NILs.
- * These functions mutate existing nodes and return invariant-checked roots.
+ * Original red-black deletion demonstration (RB-DELETE and its fix-up cases) for balanced-deletion.html.
+ * The red-black insert engine uses strict distinct keys and black implicit NILs.
+ * redBlackDelete mutates existing nodes and returns an invariant-checked root.
  * Each result also carries `steps`: snapshots after the removal and after every repair step. Every step except the
  * last is intermediate (the invariants may not hold yet); the last is the completed tree.
- * Textbook: CLRS Chapter 13 and Chapter 18.
+ * Textbook: CLRS 3e Chapter 13. The 2–3 deletion on the same page is discard in two-three-engine.js.
  */
 import {contains as rbContains,verify as verifyRB} from './red-black-engine.js';
-import {contains as ttContains,validateTree as verify23} from './two-three-tree-engine.js';
 const color=n=>n?.color||'B';
 const ser2=n=>n?{key:n.key,color:n.color,left:ser2(n.left),right:ser2(n.right)}:null;
-const copy23=n=>n?{keys:[...n.keys],children:n.children.map(copy23)}:null;
 export function redBlackDelete(tree,key){
  if(!Number.isSafeInteger(key))throw new RangeError('Use a safe integer');
  if(!rbContains(tree,key))return {root:tree,removed:false,events:['Missing key; tree unchanged']};
@@ -57,32 +55,4 @@ export function redBlackDelete(tree,key){
  if(!events.length)events.push('Removed key '+key+' with no balancing rotation required');
  steps.push({event:'Completed tree: all red-black invariants hold',tree:ser2(root),extraBlack:null,completed:true});
  return {root,removed:true,events,steps};
-}
-export function twoThreeDelete(tree,key){
- if(!Number.isSafeInteger(key))throw new RangeError('Use a safe integer');
- if(!ttContains(tree,key))return {tree,removed:false,events:['Missing key; tree unchanged']};
- const events=[],steps=[];let logged=0;
- const snap=()=>{steps.push({event:events.slice(logged).join('; '),tree:copy23(tree),completed:false});logged=events.length;};
- function repair(parent,i){
-  const child=parent.children[i];if(child.keys.length>0)return;
-  const left=i>0?parent.children[i-1]:null,right=i+1<parent.children.length?parent.children[i+1]:null;
-  if(left&&left.keys.length===2){child.keys.unshift(parent.keys[i-1]);parent.keys[i-1]=left.keys.pop();if(left.children.length)child.children.unshift(left.children.pop());events.push('Borrow from left sibling; rotate separator down');return;}
-  if(right&&right.keys.length===2){child.keys.push(parent.keys[i]);parent.keys[i]=right.keys.shift();if(right.children.length)child.children.push(right.children.shift());events.push('Borrow from right sibling; rotate separator down');return;}
-  if(left){left.keys.push(parent.keys[i-1],...child.keys);left.children.push(...child.children);parent.keys.splice(i-1,1);parent.children.splice(i,1);events.push('Merge deficient node into left sibling');}
-  else if(right){child.keys.push(parent.keys[i],...right.keys);child.children.push(...right.children);parent.keys.splice(i,1);parent.children.splice(i+1,1);events.push('Merge right sibling into deficient node');}
- }
- function remove(node,k){
-  const index=node.keys.indexOf(k);
-  if(!node.children.length){if(index>=0){node.keys.splice(index,1);events.push('Remove '+k+' from leaf'+(node.keys.length?'':'; the leaf is now empty (deficient)'));snap();}return node.keys.length===0;}
-  let childIndex;
-  if(index>=0){childIndex=index;let pred=node.children[index];while(pred.children.length)pred=pred.children.at(-1);const replacement=pred.keys.at(-1);node.keys[index]=replacement;events.push('Replace internal '+k+' by predecessor '+replacement);remove(node.children[childIndex],replacement);}
-  else {childIndex=0;while(childIndex<node.keys.length&&k>node.keys[childIndex])childIndex++;remove(node.children[childIndex],k);}
-  if(node.children[childIndex].keys.length===0){repair(node,childIndex);snap();}
-  return node.keys.length===0;
- }
- remove(tree,key);
- if(tree.keys.length===0){tree=tree.children.length?tree.children[0]:null;events.push('Contract empty root');snap();}
- const valid=verify23(tree);if(!valid.valid)throw new Error('2–3 delete invariant violated: '+valid.reason);
- steps.push({event:'Completed tree: all 2–3 invariants hold',tree:copy23(tree),completed:true});
- return {tree,removed:true,events,steps};
 }

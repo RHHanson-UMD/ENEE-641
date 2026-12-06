@@ -71,11 +71,32 @@ test('search trees: BST delete, successor, red-black and 2–3 results are valid
  assert.equal(item('B2').answer,sortNum(keys)[sortNum(keys).indexOf(40)+1]);
  const cases=item('B3').answer.flatMap(x=>x.events).join('|');assert.match(cases,/Case 1/);assert.match(cases,/Case 2/);assert.match(cases,/Case 3/);
  assert.deepEqual(item('B4').answer,['Delete fixup 1: red sibling','Delete fixup 3: near red child','Delete fixup 4: far red child']);
- const tt=item('B5').answer.tree,leaves=[];const walk=(n,d)=>{assert.ok(n.keys.length>=1&&n.keys.length<=2);if(!n.children.length)leaves.push(d);else{assert.equal(n.children.length,n.keys.length+1);n.children.forEach(c=>walk(c,d+1));}};walk(tt,0);
- assert.equal(new Set(leaves).size,1,'equal leaf depth');
- const inorder=n=>!n.children.length?n.keys:n.children.flatMap((c,i)=>[...inorder(c),...(i<n.keys.length?[n.keys[i]]:[])]);assert.deepEqual(inorder(tt),[10,20,30,40,50,60,70]);
- assert.ok(item('B5').answer.log.some(x=>x.events.some(e=>/Split/.test(e))));
- const b6=item('B6').answer;assert.equal(b6.events.filter(e=>/Merge/.test(e)).length,2);assert.match(b6.events.at(-1),/Contract/);
+ // B5/B6: leaf-oriented 2–3 trees, read back from the text levels (independent of the engine's node objects).
+ const parseLevels=lines=>{
+  const leafLine=lines.at(-1),m=/^leaves, depth (\d+): /.exec(leafLine);assert.ok(m,leafLine);
+  const groups=[...leafLine.matchAll(/\{([^}]*)\}/g)].map(g=>g[1].split(', ').map(Number));
+  const nodes=lines.slice(0,-1).map((l,d)=>{assert.ok(l.startsWith('depth '+d+': '),l);return [...l.matchAll(/\(L (\S+) · M (\S+) · R (\S+)\)/g)].map(x=>x.slice(1).map(y=>y==='–'?null:Number(y)));});
+  assert.equal(nodes.length,Number(m[1]),'one line per internal depth');
+  // L, M, R of each node at depth d are the maxima of its children at depth d+1, read in order
+  const maxima=lvl=>lvl.map(x=>x.length===3?x:[x[0],null,x[1]]);
+  assert.deepEqual(nodes.at(-1),maxima(groups),'parents of leaves');
+  for(let d=nodes.length-1;d>0;d--){const kids=nodes[d].map(x=>x[2]);let i=0;for(const parent of nodes[d-1]){const c=parent[1]===null?2:3;assert.deepEqual(parent,maxima([kids.slice(i,i+c)])[0]);i+=c;}assert.equal(i,kids.length);}
+  assert.ok(groups.every(g=>g.length===2||g.length===3)||nodes.length===0);assert.equal(nodes[0]?.length??1,1,'one root');
+  return {height:nodes.length,leaves:groups.flat()};
+ };
+ const b5=item('B5').answer,s5=parseLevels(b5.tree);
+ assert.deepEqual(s5.leaves,[10,20,30,40,50,60,70]);assert.equal(b5.height,2);assert.equal(s5.height,2);
+ // height h in edges with 2–3 children per internal node holds between 2^h and 3^h leaves
+ assert.ok(2**b5.height<=7&&7<=3**b5.height);
+ const ev5=Object.fromEntries(b5.log.map(x=>[x.key,x.events]));
+ assert.deepEqual(b5.log.map(x=>x.key),[30,10,50,20,40,60,70]);
+ assert.deepEqual(Object.keys(ev5).filter(k=>ev5[k].some(e=>/^Split/.test(e))).map(Number),[20,60],'splits on 20 and 60');
+ assert.match(ev5[20].join(' '),/infringement[\s\S]*new root/);assert.match(ev5[40][0],/^absorb\(40, 50\)/);
+ const b6=item('B6').answer,s6=parseLevels(b6.tree);
+ assert.match(b6.events[0],/^Remove the leaf 50\..*infringement/);
+ assert.equal(b6.events.filter(e=>/^Merge/.test(e)).length,2);assert.match(b6.events.at(-1),/^Remove the root/);
+ assert.equal(b6.heightBefore,3);assert.equal(b6.heightAfter,2);assert.equal(s6.height,2);
+ assert.deepEqual(s6.leaves,[20,65,70,80,85,90,95]);
 });
 
 test('augmented trees: order statistics by sorting, interval search by scanning',()=>{
