@@ -37,6 +37,15 @@ test('index: part headings and chapter groups follow the sequence file',()=>{
  assert.deepEqual(found,want);
 });
 
+test('index: lesson cards run in teaching order within each chapter group',()=>{
+ const order=SEQUENCE.map(x=>x.page);
+ for(const [,ch,body] of main.matchAll(/<details class="chapter-group" id="chapter-(\d+)">([\s\S]*?)<\/details>/g)){
+  const idx=[...body.matchAll(/href="\.\/visualizations\/([\w-]+\.html)[^"]*"/g)].map(m=>order.indexOf(m[1]));
+  assert.ok(idx.every(i=>i>=0),'chapter '+ch);
+  for(let i=1;i<idx.length;i++)assert.ok(idx[i-1]<=idx[i],`chapter ${ch}: ${order[idx[i-1]]} before ${order[idx[i]]}`);
+ }
+});
+
 test('index: Part VII cards, then the reviews, in order',()=>{
  const pos=s=>{const i=main.indexOf(s);assert.ok(i>=0,s);return i;};
  const parallel=PARTS.find(p=>p.cards);
@@ -70,7 +79,7 @@ test('generated content is up to date (run node scripts/build-sequence.mjs)',()=
 });
 
 test('review topics and the Midterm II explorer list follow the progression',()=>{
- assert.deepEqual(TOPICS.map(t=>t.id),['foundations','sorting','hashing','trees','augmented','dp','greedy','amortized','graphs','mst','paths','np','approx','parallel']);
+ assert.deepEqual(TOPICS.map(t=>t.id),['foundations','sorting','hashing','trees','augmented','dp','greedy','mst','amortized','graphs','paths','np','approx','parallel']);
  const e2=read('reviews/exam-2.html'),order=SEQUENCE.map(x=>x.page);
  const links=[...e2.matchAll(/<a href="\.\.\/visualizations\/([\w-]+\.html)">/g)].map(m=>m[1]);
  assert.ok(links.length>=6);
