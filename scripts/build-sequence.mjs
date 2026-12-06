@@ -26,6 +26,10 @@ export function applyNav(html,page){
  return html.slice(0,m)+block+'\n'+html.slice(m);
 }
 
+const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+/** The "Subject map" strip above the catalog: one tile per part, numbered like the part. */
+export function renderTopics(){return `<div class="topics">${PARTS.map((p,i)=>`<div class="topic"><span>${ROMAN[i]}</span>${esc(p.title.replace(/^Part [IVX]+: /,''))}</div>`).join('')}</div>`;}
+export function applyTopics(html){const m=html.match(/<div class="topics">(?:<div class="topic">[\s\S]*?<\/div>)*<\/div>/);if(!m)throw new Error('topics strip not found');return html.replace(m[0],()=>renderTopics());}
 const CAT_OPEN='<div class="chapter-catalog" aria-label="Interactive lessons by chapter">';
 export function applyIndex(html){
  const a=html.indexOf(CAT_OPEN);if(a<0)throw new Error('catalog not found');
@@ -61,7 +65,7 @@ export function applyIndex(html){
 
 if(import.meta.url===`file://${process.argv[1]}`){
  const check=process.argv.includes('--check');let stale=[];
- const files=[['index.html',applyIndex],...SEQUENCE.map(x=>['visualizations/'+x.page,h=>applyNav(h,x.page)])];
+ const files=[['index.html',h=>applyTopics(applyIndex(h))],...SEQUENCE.map(x=>['visualizations/'+x.page,h=>applyNav(h,x.page)])];
  for(const [f,fn] of files){const before=read(f),after=fn(before);if(after!==before){stale.push(f);if(!check)writeFileSync(new URL(f,site),after);}}
  if(check&&stale.length){console.error('stale: '+stale.join(', '));process.exit(1);}
  console.log((check?'checked ':'updated ')+(check?files.length:stale.length)+' file(s)');

@@ -10,9 +10,12 @@ export const PARTS=[
  {id:'part-design',title:'Part IV: Design and analysis techniques',chapters:[15,16,17]},
  {id:'part-graphs',title:'Part V: Graph algorithms',chapters:[22,23,24,25]},
  {id:'part-hardness',title:'Part VI: Hardness and approximation',chapters:[34,35]},
- {id:'part-parallel',title:'Part VII: Parallel algorithms and accelerators',cards:['parallel-algorithms.html','tiled-matmul.html','gpu-slide-figures.html','systolic-array.html']},
+ {id:'part-parallel',title:'Part VII: Parallel algorithms and accelerators',cards:['parallel-algorithms.html','tiled-matmul.html','gpu-tpu-figures.html','systolic-array.html']},
 ];
 export const REVIEWS={id:'part-reviews',title:'Reviews'};
+
+/** Old lesson URLs kept as redirect stubs (old file → new file). They are not lessons and are not in the sequence. */
+export const REDIRECTS={'gpu-slide-figures.html':'gpu-tpu-figures.html'};
 
 /** Lesson pages in site/visualizations/, in progression order. */
 export const SEQUENCE=[
@@ -44,6 +47,6 @@ export const SEQUENCE=[
  ['approximation-lab.html','Approximation algorithms lab'],
  ['parallel-algorithms.html','Parallel algorithms'],
  ['tiled-matmul.html','Matrix tiling'],
- ['gpu-slide-figures.html','GPU and TPU figures'],
+ ['gpu-tpu-figures.html','GPU and TPU figures'],
  ['systolic-array.html','Systolic arrays'],
 ].map(([page,title])=>({page,title}));

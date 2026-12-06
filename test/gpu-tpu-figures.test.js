@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import{blockEquation,blockProductTrace,weightStationaryTrace,HISTORICAL_ENERGY_90NM,historicalRatio}from '../site/visualizations/gpu-slide-figures-engine.js';
+import{blockEquation,blockProductTrace,weightStationaryTrace,HISTORICAL_ENERGY_90NM,historicalRatio}from '../site/visualizations/gpu-tpu-figures-engine.js';
 test('slide 3 four exact block equations and eight source terms',()=>{
  const terms=[['XA','YA','XB','YC'],['XA','YB','XB','YD'],['XC','YA','XD','YC'],['XC','YB','XD','YD']];
  for(let i=0;i<4;i++){const q=blockEquation(i);assert.deepEqual(q.terms.flatMap(t=>[t.x,t.y]),terms[i]);}

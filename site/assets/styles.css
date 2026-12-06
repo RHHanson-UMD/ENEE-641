@@ -77,3 +77,4 @@
 .lesson-sequence a{color:var(--mint);font-weight:700}
 .lesson-sequence span:last-child:not(:first-child){margin-left:auto;text-align:right}
 .exam-review-links{display:grid;gap:14px}.exam-review-links>.demo-card{margin:0}
+.anchor-alias{display:block;height:0;overflow:hidden}
