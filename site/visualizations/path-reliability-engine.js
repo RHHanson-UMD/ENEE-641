@@ -1,5 +1,5 @@
 /** Original practice for the multiplicative reliability objective reviewed on Nov 24.
- * All examples are independently authored; no course homework questions/answers copied.
+ * All examples are original.
  * All edge probabilities lie in [0,1]. Independence along a path is assumed.
  */
 export function reliablePath(vertices,edges,source,target) {

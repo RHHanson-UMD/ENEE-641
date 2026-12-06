@@ -2,7 +2,7 @@
  * Original independent algorithms for the ENEE 641 early-chapter explorers.
  * Internal arrays are 0-based. Chapter 6's lecture introduces 1-based heap formulas;
  * the UI explicitly identifies the translation.
- * No private slides, artwork, homework, or instructor code is reproduced.
+ * All examples and code are original.
  */
 export function heapSortTrace(values) {
   if (!Array.isArray(values) || values.length > 60 || values.some(x => !Number.isFinite(x))) throw new RangeError('Provide up to 60 finite numbers');
