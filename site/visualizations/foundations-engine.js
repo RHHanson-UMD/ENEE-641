@@ -1,15 +1,16 @@
-/** Original foundational algorithm engines following CLRS notation. */
+/** Original foundational algorithm engines following CLRS 3e notation. Visible strings use 1-based positions A[1..n]. */
+// MERGE-SORT splits at q = floor((p+r)/2), so the left half holds ceil(n/2) elements.
 export function mergeSortTrace(values){
  if(!Array.isArray(values)||values.some(x=>!Number.isFinite(x)))throw new RangeError('Finite numbers only');
- const trace=[];function rec(a,depth){if(a.length<=1)return a.slice();const mid=Math.floor(a.length/2),l=rec(a.slice(0,mid),depth+1),r=rec(a.slice(mid),depth+1),out=[];let i=0,j=0;while(i<l.length||j<r.length){if(j===r.length||(i<l.length&&l[i]<=r[j]))out.push(l[i++]);else out.push(r[j++]);}trace.push({depth,left:l.slice(),right:r.slice(),merged:out.slice()});return out;}
+ const trace=[];function rec(a,depth){if(a.length<=1)return a.slice();const mid=Math.ceil(a.length/2),l=rec(a.slice(0,mid),depth+1),r=rec(a.slice(mid),depth+1),out=[];let i=0,j=0;while(i<l.length||j<r.length){if(j===r.length||(i<l.length&&l[i]<=r[j]))out.push(l[i++]);else out.push(r[j++]);}trace.push({depth,left:l.slice(),right:r.slice(),merged:out.slice()});return out;}
  return {sorted:rec(values,0),trace};
 }
 export function lomutoPartitionTrace(values){
  if(!Array.isArray(values)||values.some(x=>!Number.isFinite(x)))throw new RangeError('Finite numbers only');
  const a=values.slice();if(a.length===0)return {values:[],pivotIndex:-1,steps:[]};
- const pivot=a.at(-1),steps=[{j:0,boundary:-1,values:a.slice(),rule:'initial'}];let i=-1;
- for(let j=0;j<a.length-1;j++){if(a[j]<=pivot){i++;[a[i],a[j]]=[a[j],a[i]];}steps.push({j,boundary:i,values:a.slice(),rule:'processed elements through index '+j});}
- [a[i+1],a[a.length-1]]=[a[a.length-1],a[i+1]];steps.push({j:a.length-1,boundary:i+1,values:a.slice(),rule:'pivot placed'});return {values:a,pivotIndex:i+1,steps,pivot};
+ const pivot=a.at(-1),steps=[{j:0,boundary:-1,values:a.slice(),rule:'initial, i = p − 1'}];let i=-1;
+ for(let j=0;j<a.length-1;j++){if(a[j]<=pivot){i++;[a[i],a[j]]=[a[j],a[i]];}steps.push({j,boundary:i,values:a.slice(),rule:'compared A['+(j+1)+'] with the pivot x = A['+a.length+']'});}
+ [a[i+1],a[a.length-1]]=[a[a.length-1],a[i+1]];steps.push({j:a.length-1,boundary:i+1,values:a.slice(),rule:'pivot exchanged into A[i + 1]'});return {values:a,pivotIndex:i+1,steps,pivot};
 }
 export function deterministicSelect(values,rank){
  if(!Array.isArray(values)||values.length===0||values.some(x=>!Number.isFinite(x))||!Number.isInteger(rank)||rank<1||rank>values.length)throw new RangeError('Rank must be in 1..n for finite nonempty values');
