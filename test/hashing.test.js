@@ -1,16 +1,16 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
 import {divisionHash,universalHash,chainTable,openAddress} from '../site/visualizations/hashing-engine.js';
-test('universal hash calculator default p=17,m=6,a=3,b=4,k=8 returns 5',()=>assert.equal(universalHash(8,3,4,17,6),5));
-test('linear probing of the default keys 89,18,49,58,9',()=>{
- const a=openAddress([89,18,49,58,9],10,'linear');
- assert.deepEqual(a.table,[49,58,9,null,null,null,null,null,18,89]);
- assert.deepEqual(a.traces.map(x=>x.path),[[9],[8],[9,0],[8,9,0,1],[9,0,1,2]]);
+test('universal hash calculator default p=13,m=5,a=4,b=7,k=9 returns 4',()=>assert.equal(universalHash(9,4,7,13,5),4));
+test('linear probing of the default keys 47,27,39,63,29,13',()=>{
+ const a=openAddress([47,27,39,63,29,13],10,'linear');
+ assert.deepEqual(a.table,[29,null,null,63,13,null,null,47,27,39]);
+ assert.deepEqual(a.traces.map(x=>x.path),[[7],[7,8],[9],[3],[9,0],[3,4]]);
 });
 test('quadratic probing may fail to visit all slots',()=>{
- const a=openAddress([89,18,49,58,9],10,'quadratic');
- assert.equal(a.traces.length,5);assert.ok(a.traces.every(x=>x.path.length<=10));});
+ const a=openAddress([47,27,39,63,29,13],10,'quadratic');
+ assert.equal(a.traces.length,6);assert.ok(a.traces.every(x=>x.path.length<=10));});
 test('chaining and load factor',()=>{const a=chainTable([1,6,11,2],5);assert.deepEqual(a.slots[1],[11,6,1]);assert.equal(a.loadFactor,.8);});
-test('invalid parameters rejected',()=>{assert.throws(()=>divisionHash(1,0));assert.throws(()=>universalHash(8,0,4,17,6));assert.throws(()=>chainTable([-1],4));});
+test('invalid parameters rejected',()=>{assert.throws(()=>divisionHash(1,0));assert.throws(()=>universalHash(9,0,7,13,5));assert.throws(()=>chainTable([-1],4));});
 
 const html=readFileSync(new URL('../site/visualizations/hashing.html',import.meta.url),'utf8');
 const ENT={minus:'−',alpha:'α',Theta:'Θ',Omega:'Ω',Sigma:'Σ',middot:'·',le:'≤',ge:'≥',ne:'≠',sup2:'²',rsquo:'’',ldquo:'“',rdquo:'”',hellip:'…',lfloor:'⌊',rfloor:'⌋',lceil:'⌈',rceil:'⌉',infin:'∞',radic:'√',equiv:'≡',isin:'∈',rarr:'→',prime:'′',asymp:'≈',sect:'§',lt:'<',gt:'>',amp:'&'};

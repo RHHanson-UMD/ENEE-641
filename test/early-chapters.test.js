@@ -1,8 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
 import {heapSortTrace,stableCountingSort,stableRadixSort,bucketSort,bstInsert,bstInorder,bstSearchPath,bstDelete,bstHeight} from '../site/visualizations/early-chapters-engine.js';
 test('heap trace: source initial input, max heap and sorted result',()=>{
- const s=[9,1,3,14,10,2,8,16,7,4],t=heapSortTrace(s);
- assert.deepEqual(t.sorted,[1,2,3,4,7,8,9,10,14,16]);assert.deepEqual(s,[9,1,3,14,10,2,8,16,7,4]);
+ const s=[12,5,17,3,9,14,1,20,6,11],t=heapSortTrace(s);
+ assert.deepEqual(t.sorted,[1,3,5,6,9,11,12,14,17,20]);assert.deepEqual(s,[12,5,17,3,9,14,1,20,6,11]);
  for(let i=1;i<t.build.length;i++)assert.ok(t.build[Math.floor((i-1)/2)]>=t.build[i]);assert.ok(t.steps.length>10);
 });
 test('heap counterexamples: duplicates, empty, bad input',()=>{assert.deepEqual(heapSortTrace([4,4,-1,2]).sorted,[-1,2,4,4]);assert.deepEqual(heapSortTrace([]).sorted,[]);assert.throws(()=>heapSortTrace([Infinity]));});
@@ -10,7 +10,7 @@ test('counting sort stable equal-key records and invalid input',()=>{
  const r=[{key:2,id:'A'},{key:0,id:'B'},{key:2,id:'C'},{key:1,id:'D'}];
  assert.deepEqual(stableCountingSort(r,2).sorted.map(x=>x.id),['B','D','A','C']);assert.throws(()=>stableCountingSort([{key:-1}],2));});
 test('radix sort preserves numeric order for multiple digits and repeated keys',()=>{
- assert.deepEqual(stableRadixSort([329,457,657,839,436,720,355],10).sorted,[329,355,436,457,657,720,839]);
+ assert.deepEqual(stableRadixSort([512,284,739,106,645,371,958],10).sorted,[106,284,371,512,645,739,958]);
  assert.deepEqual(stableRadixSort([10,0,10,1],2).sorted,[0,1,10,10]);
  assert.throws(()=>stableRadixSort([-1]));});
 test('bucket sort correct and rejects invalid range',()=>{assert.deepEqual(bucketSort([.5,.01,.99,.3]).sorted,[.01,.3,.5,.99]);assert.throws(()=>bucketSort([1]));});
@@ -40,7 +40,7 @@ test('heapsort page: order of development, infringement, token proof and kept wi
  const h=page('heapsort'),v=visible(h);
  inOrder(h,['motivation','array-mapping','max-heap-property','max-heapify','build','linear-build','heapsort','data','priority-queues']);
  for(const id of ['data','run','next','prev','reset','bars','status'])assert.ok(h.includes('id="'+id+'"'),id);
- assert.match(h,/value="9,1,3,14,10,2,8,16,7,4"/);
+ assert.match(h,/value="12,5,17,3,9,14,1,20,6,11"/);
  assert.match(v,/infringement/);assert.match(v,/a leaf has height 0/);assert.match(h,/href="\.\/amortized\.html"/);
  for(const op of ['MAXIMUM(S)','EXTRACT-MAX(S)','INCREASE-KEY(S, x, k)','INSERT(S, x)'])assert.ok(v.includes(op),op);
  // The stated sum: sum over h>=0 of (h+1)/2^h is 4.
@@ -57,7 +57,7 @@ test('linear-sorting page: lower bound first, stability, Lemma 8.3, base-n and b
  const h=page('linear-sorting'),v=visible(h);
  inOrder(h,['lower-bound','count','radix','bucket']);
  assert.match(v,/Theorem 8\.1/);assert.match(v,/Lemma 8\.3/);assert.match(v,/right to left/);assert.match(v,/E\[ni²\] = 2 − 1\/n/);
- assert.ok(h.includes('value="2,0,2,1,0,2"')&&h.includes('value="329,457,657,839,436,720,355"')&&h.includes('value="0.13,0.91,0.24,0.22,0.72"'));
+ assert.ok(h.includes('value="2,0,2,1,0,2"')&&h.includes('value="512,284,739,106,645,371,958"')&&h.includes('value="0.13,0.91,0.24,0.22,0.72"'));
  // Base-8 example: keys below 64 take exactly two passes; 45 and 13 share low digit 5.
  assert.equal(45,5*8+5);assert.equal(13,1*8+5);
  const r=stableRadixSort([45,13,60,7,33,13,2,51],8);assert.equal(r.rounds.length,2);assert.deepEqual(r.sorted,[2,7,13,13,33,45,51,60]);
