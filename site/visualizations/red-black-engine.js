@@ -1,5 +1,6 @@
 // Original Chapter 13 CLRS-style red-black insertion with recorded repair cases.
-// Internal nodes use parent pointers; missing (null) children are BLACK NIL leaves.
+// Internal nodes use parent pointers; missing (null) children are BLACK NIL leaves,
+// playing the role of the merged T.nil sentinel. Case numbers follow CLRS 3e.
 function color(node){return node?.color??'B'}
 export function contains(node,key){while(node){if(key===node.key)return true;node=key<node.key?node.left:node.right;}return false;}
 export function insert(root,key){
@@ -10,7 +11,8 @@ export function insert(root,key){
  while(x){p=x;x=key<x.key?x.left:x.right;}
  z.parent=p;
  if(!p)root=z;else if(key<p.key)p.left=z;else p.right=z;
- events.push('Insert '+key+' as a red BST node.');
+ events.push('Insert '+key+' as a red node by the BST rule.');
+ if(p&&p.color==='R')events.push('Red parent '+p.key+': red-red infringement.');
  function leftRotate(x){
   const y=x.right;if(!y)throw Error('Missing right child for rotation');
   x.right=y.left;if(y.left)y.left.parent=x;
@@ -32,28 +34,29 @@ export function insert(root,key){
    const uncle=gp.right;
    if(color(uncle)==='R'){
     cur.parent.color='B';uncle.color='B';gp.color='R';
-    events.push('Case 1: red uncle; recolor parent and uncle black, grandparent red.');cur=gp;
+    events.push('Case 1: red uncle; recolor parent and uncle black, grandparent '+gp.key+' red; z climbs two levels, and any remaining infringement climbs with it.');cur=gp;
    }else{
     if(cur===cur.parent.right){
-     cur=cur.parent;events.push('Case 2: inner child with black uncle.');leftRotate(cur);
+     cur=cur.parent;events.push('Case 2: black uncle, inside child; rotate at the parent to reach case 3.');leftRotate(cur);
     }
     cur.parent.color='B';cur.parent.parent.color='R';
-    events.push('Case 3: outer child with black uncle; recolor and rotate.');rightRotate(cur.parent.parent);
+    events.push('Case 3: black uncle, outside child; recolor, then rotate at the grandparent; infringement removed.');rightRotate(cur.parent.parent);
    }
   }else{
    const uncle=gp.left;
    if(color(uncle)==='R'){
     cur.parent.color='B';uncle.color='B';gp.color='R';
-    events.push('Mirror case 1: red uncle; recolor.');cur=gp;
+    events.push('Mirror case 1: red uncle; recolor parent and uncle black, grandparent '+gp.key+' red; z climbs two levels, and any remaining infringement climbs with it.');cur=gp;
    }else{
     if(cur===cur.parent.left){
-     cur=cur.parent;events.push('Mirror case 2: inner child with black uncle.');rightRotate(cur);
+     cur=cur.parent;events.push('Mirror case 2: black uncle, inside child; rotate at the parent to reach mirror case 3.');rightRotate(cur);
     }
     cur.parent.color='B';cur.parent.parent.color='R';
-    events.push('Mirror case 3: outer child with black uncle.');leftRotate(cur.parent.parent);
+    events.push('Mirror case 3: black uncle, outside child; recolor, then rotate at the grandparent; infringement removed.');leftRotate(cur.parent.parent);
    }
   }
  }
+ if(root.color==='R')events.push('Recolor the root black.');
  root.color='B';
  const result=verify(root);
  if(!result.valid)throw Error('Red-black invariant broken: '+result.reason);

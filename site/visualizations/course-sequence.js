@@ -1,5 +1,5 @@
 /**
- * ENEE 641 teaching order: the single source of order for the course index
+ * Lesson order, foundations first: the single source of order for the course index
  * (parts and chapter groups) and for the "Builds on / Next" links on lesson pages.
  * Regenerate with: node scripts/build-sequence.mjs
  */
@@ -17,7 +17,7 @@ export const REVIEWS={id:'part-reviews',title:'Reviews'};
 /** Old lesson URLs kept as redirect stubs (old file → new file). They are not lessons and are not in the sequence. */
 export const REDIRECTS={'gpu-slide-figures.html':'gpu-tpu-figures.html'};
 
-/** Lesson pages in site/visualizations/, in the order the course teaches them. */
+/** Lesson pages in site/visualizations/, in lesson order, foundations first. */
 export const SEQUENCE=[
  ['foundations.html','Foundations and recurrences'],
  ['heapsort.html','Heaps and heapsort'],
