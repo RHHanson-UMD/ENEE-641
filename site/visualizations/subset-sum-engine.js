@@ -1,23 +1,16 @@
-/** Independent, executable model of the standard 3-CNF-SAT to SUBSET-SUM example.
- * The seven decimal places encode x1,x2,x3,C1,C2,C3,C4. No carries occur. */
-export const TARGET='1114444';
-export const CLAUSES=[
-  a => !!(a[0] || !a[1] || !a[2]),
-  a => !!(!a[0] || !a[1] || !a[2]),
-  a => !!(!a[0] || !a[1] || a[2]),
-  a => !!(a[0] || a[1] || a[2])
-];
-export const FORMULAS=[
-  'x1 OR NOT x2 OR NOT x3',
-  'NOT x1 OR NOT x2 OR NOT x3',
-  'NOT x1 OR NOT x2 OR x3',
-  'x1 OR x2 OR x3'
-];
-const choices=[
-  ['v1','1001001',0,1], ["v1'",'1000110',0,0],
-  ['v2','0100001',1,1], ["v2'",'0101110',1,0],
-  ['v3','0010011',2,1], ["v3'",'0011100',2,0]
-];
+/** Executable model of the 3-CNF-SAT to SUBSET-SUM construction, on an original example in the style of
+ * CLRS Fig. 34.19: this project's own four-clause formula over three variables. The seven decimal places encode
+ * x1,x2,x3,C1,C2,C3,C4, and the digit rows are derived from the clause literals below. No carries occur. */
+// Each clause lists its literals: +i is x_i, -i is NOT x_i.
+export const LITERALS=[[1,2,-3],[1,-2,3],[1,-2,-3],[-1,2,-3]];
+export const DEFAULT_ASSIGNMENT=[1,0,0];
+export const PROVENANCE='Original example in the style of CLRS Fig. 34.19';
+export const TARGET='111'+'4'.repeat(LITERALS.length);
+export const CLAUSES=LITERALS.map(c=>a=>c.some(l=>(a[Math.abs(l)-1]===1)===(l>0)));
+export const FORMULAS=LITERALS.map(c=>c.map(l=>(l>0?'':'NOT ')+'x'+Math.abs(l)).join(' OR '));
+const row=(variable,positive)=>[0,1,2].map(i=>i===variable?'1':'0').join('')
+  +LITERALS.map(c=>c.includes(positive?variable+1:-(variable+1))?'1':'0').join('');
+const choices=[0,1,2].flatMap(v=>[[`v${v+1}`,row(v,true),v,1],[`v${v+1}'`,row(v,false),v,0]]);
 export const NUMBERS=[
   ...choices.map(([label,digits,variable,value])=>({label,digits,kind:'variable',variable,value})),
   ...Array.from({length:4},(_,i)=>[
