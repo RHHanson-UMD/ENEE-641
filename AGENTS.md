@@ -10,21 +10,21 @@ Maintain only ENEE 641 here. The central portal and the ENEE 620/630 course site
 
 Before editing, inspect live `README.md`, source/test files, `package.json`, current PRs/issues/comments and workflows. Repository code and real deployment status override historical handoff notes.
 
-Use **#14** for complete source-covered chapter/section/figure inventory, **#15** for figure identifiers, exact source seeds and alternative examples, **#12** for browser/Pages explorer integration, **#20** for source-verified syllabus/mastery guidance, **#21** for supplemental public resources, and **#22** for these instructions. Check issue state and most recent source checkpoint before repeating an audit.
+Use **#14** for the chapter/section/figure inventory, **#15** for figure identifiers and alternative examples, **#12** for browser/Pages explorer integration, **#20** for syllabus/mastery guidance, **#21** for supplemental public resources, and **#22** for these instructions. Check issue state before starting work.
 
-For claims about a course figure, proof, lecture or textbook section, privately **open and inspect the exact original permitted source**, including relevant PDF page/slide and actual diagram if necessary. A figure number in a draft issue, extracted text, textbook edition guess or topic name alone is not verified evidence. Confirm the book **edition**, figure number, notation, starting graph/input and covered-vs-planned status; keep a neutral public page reference without private links. If exact evidence is unavailable, label the example as independent and do not claim source fidelity.
+Before citing a textbook figure or section, confirm the CLRS edition and number in that edition. Never relabel a figure from one edition as another's.
 
-For every interactive source-inspired figure, provide an independently drawn visualization, explicitly distinguish an accurately verified **source seed** from original alternative examples, and test default, changed-input, reset and failure/edge states. Check invariant/proof steps and the limits of every claimed reduction or algorithm.
+For every interactive source-inspired figure, provide an independently drawn visualization with an original default and original alternative examples, and test default, changed-input, reset and failure/edge states. Check invariant/proof steps and the limits of every claimed reduction or algorithm.
 
-## Required source precedence and edition choice
+## Topics, textbook and citations
 
-**Instructor lecture slides are authoritative for this ENEE 641 learning companion.** For what the course teaches, follow the lecture deck's topics, notation, theorem statements, assumptions and slide order; do not silently replace, correct, or expand them with a textbook version. If a slide is ambiguous or appears inconsistent, document the discrepancy and verify it rather than silently changing the lecture example.
+Lessons follow the topics and order of the course syllabus. Explanations, examples and figures are original work based on CLRS (2nd, 3rd or 4th edition) and the open sources listed on each page.
 
-**Prefer CLRS (*Introduction to Algorithms*), 3rd edition** for additional section references, conceptual context, and terminology **when consistent with the slides**. Slides sometimes come from CLRS 2nd edition, and figure numbers and details may differ by edition. In that case preserve the lecture figure and its actual slide/2nd-edition identifier, and supply a separately verified 3rd-edition cross-reference only when known. Never relabel a 2nd-edition figure as a 3rd-edition figure without inspecting the 3rd-edition source. Do not claim an unverified cross-edition correspondence.
+Figure and section numbers differ between CLRS editions: cite the edition you checked.
 
 **Figures and worked examples (owner rule):** "Cite the figure from the text and produce a similar but unique output except in the case of something which is a standard demonstration and can be found from authorized open source material." A lesson's default instance cites the textbook figure or section it illustrates, but its graph, point set, weights, formula or list is this project's own: similar in size and shape, so the same idea shows, and never the source's exact data. An instance may match the source exactly only when it is a standard demonstration that appears in an authorized open source (an open-licensed textbook, open course notes or Wikipedia), and the page links that source next to the instance. Label defaults as "Original example in the style of …".
 
-For every source-backed lesson, the public citation is `CLRS edition + verified figure/section` plus an open source. Lecture decks, slide numbers and dates are private evidence only: they never appear in pages, provenance records, tests, commits or PRs. Original practice examples may go beyond the slides but must be explicitly labeled **independent practice**, not instructor-covered content. Do not redistribute copyrighted figures, slides, or textbook extracts.
+For every lesson, the public citation is the CLRS edition plus figure or section, plus an open source. Original practice examples are labeled **independent practice**. Do not redistribute copyrighted figures or textbook extracts.
 
 ## Ordering and citations (owner rule)
 
@@ -59,7 +59,7 @@ Use dark mode by default and a persistently selectable light option. Maintain ke
 
 Work in focused issue-linked PRs. Inspect differences for prohibited publication material; run `npm test` for code/math changes plus link, keyboard/theme and desktop layout checks when possible. Verify the PR's CI separately from the post-merge Pages workflow and independently open the published course URL; do not claim deployment based on merge or green tests.
 
-At each batch report exact sources actually opened (without confidential access links), files modified, tests actually executed, PR/commit, live Pages result or unverified status, source/copyright risks, and next source section or issue checkpoint. Close #22 only after this file is reviewed and acceptance verified.
+At each batch report files modified, tests actually executed, PR/commit, live Pages result or unverified status, copyright risks, and the next issue checkpoint. Close #22 only after this file is reviewed and acceptance verified.
 
 
 ## Mandatory publication and workflow security rules

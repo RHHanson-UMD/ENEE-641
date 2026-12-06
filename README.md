@@ -21,7 +21,7 @@ publishes `site/` on pushes to `main`.
 
 ## Source precedence
 
-The instructor's ENEE 641 lecture slides are authoritative for taught content, terminology, mathematical examples, and figure identity. Prefer *Introduction to Algorithms* (CLRS), 3rd edition for supplemental reference when it agrees with the lecture slides. Some lecture slides use the 2nd edition; verify any 3rd-edition crosswalk independently rather than assuming the numbers match. Public pages cite the CLRS chapter or section plus an open source, never a lecture, slide or date, and lessons follow the material's progression (`site/visualizations/course-sequence.js`). Explicitly label independently authored practice and any uncertain cross-reference.
+Lessons follow the topics and order of the course syllabus. Explanations, examples and figures are original work based on CLRS (2nd, 3rd or 4th edition) and the open sources listed on each page. Pages cite the CLRS chapter or section plus an open source and carry no dates or lecture numbers; the lesson order is set in `site/visualizations/course-sequence.js`. Independently authored practice is labeled as such.
 
 ## Figure provenance
 
