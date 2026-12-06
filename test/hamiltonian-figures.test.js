@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import{widgetEdges,widgetPath,isVertexCover,SOURCE_COVER,PRACTICE_COVERS,buildCoverToHamiltonian,coverWitness,verifyHamiltonian,SOURCE_TSP,PRACTICE_TSP,tourCost,tspOptimum}from '../site/visualizations/hamiltonian-figures-engine.js';
+import{widgetEdges,widgetPath,WIDGET_PRACTICE,widgetRequirement,isVertexCover,SOURCE_COVER,PRACTICE_COVERS,buildCoverToHamiltonian,coverWitness,verifyHamiltonian,SOURCE_TSP,PRACTICE_TSP,tourCost,tspOptimum}from '../site/visualizations/hamiltonian-figures-engine.js';
 const key=(a,b)=>[a,b].sort().join(':');
 test('Figure 34.16 precise 12-node gadget, four cross edges and allowed traversals',()=>{
  const edges=widgetEdges(),set=new Set(edges.map(([a,b])=>key(a,b)));
@@ -34,4 +34,29 @@ test('Figure 34.18 exact 4-city weights, source minimum tour and two practice op
 });
 test('figure graph model rejects duplicate source edges',()=>{
  assert.throws(()=>buildCoverToHamiltonian({vertices:['a','b'],edges:[['a','b'],['b','a']],k:1}));
+});
+test('Figure 34.16 oracle: exactly three ways to cover the gadget with paths between its end vertices',()=>{
+ const adj=new Map();for(const[a,b]of widgetEdges())for(const[x,y]of[[a,b],[b,a]]){if(!adj.has(x))adj.set(x,[]);adj.get(x).push(y);}
+ const ends=['e0:L1','e0:L6','e0:R1','e0:R6'],paths=[];
+ const dfs=(p,seen)=>{const last=p.at(-1);if(p.length>1&&ends.includes(last)&&p[0]<last)paths.push(p.slice());for(const n of adj.get(last))if(!seen.has(n)){seen.add(n);p.push(n);dfs(p,seen);p.pop();seen.delete(n);}};
+ for(const s of ends)dfs([s],new Set([s]));
+ const canon=ps=>ps.map(p=>p[0]<p.at(-1)?p.join(','):p.slice().reverse().join(',')).sort().join(' + ');
+ const covers=new Set(paths.filter(p=>p.length===12).map(p=>canon([p])));
+ for(let i=0;i<paths.length;i++)for(let j=i+1;j<paths.length;j++){const a=paths[i],b=paths[j];if(a.length+b.length===12&&!a.some(x=>b.includes(x)))covers.add(canon([a,b]));}
+ const required=new Set([['a'],['b'],['a','b']].map(sel=>canon(widgetRequirement(['a','b'],sel).paths)));
+ assert.equal(covers.size,3);assert.deepEqual([...covers].sort(),[...required].sort());
+ assert.deepEqual(widgetRequirement(['a','b'],[]),{kind:'none',paths:[]});
+});
+test('Figure 34.16 practice scenarios: two original instances and a boundary case agree with the full reduction',()=>{
+ assert.deepEqual(WIDGET_PRACTICE.map(x=>widgetRequirement(x.edge,x.cover).kind),['v','both','none']);
+ assert.equal(new Set(WIDGET_PRACTICE.map(x=>x.name)).size,WIDGET_PRACTICE.length);
+ for(const ex of WIDGET_PRACTICE){
+  const g=ex.graph,idx=g.edges.findIndex(([p,q])=>(p===ex.edge[0]&&q===ex.edge[1])||(p===ex.edge[1]&&q===ex.edge[0]));
+  assert.ok(idx>=0,ex.name+': edge in graph');
+  const req=widgetRequirement(ex.edge,ex.cover,'e'+idx),w=coverWitness(g,ex.cover);
+  assert.equal(w.valid,isVertexCover(g.vertices,g.edges,ex.cover)&&ex.cover.length===g.k,ex.name);
+  if(!w.valid){assert.equal(req.kind,'none');assert.ok(!isVertexCover(g.vertices,g.edges,ex.cover));continue;}
+  const runs=[];let run=[];for(const x of w.cycle){if(x.startsWith('e'+idx+':'))run.push(x);else if(run.length){runs.push(run);run=[];}}
+  assert.deepEqual(runs.map(r=>r.join(',')).sort(),req.paths.map(r=>r.join(',')).sort(),ex.name+': cycle passes the gadget as required');
+ }
 });
