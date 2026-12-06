@@ -9,8 +9,8 @@ import {analyzeUndirected,dfsTrace,eulerTrace} from '../visualizations/graph-str
 import {DFS_EXAMPLES} from '../visualizations/dfs-examples.js';
 import {STRUCTURE_EXAMPLES} from '../visualizations/structure-examples.js';
 import {insert as rbInsert} from '../visualizations/red-black-engine.js';
-import {insert as ttInsert,validateTree} from '../visualizations/two-three-tree-engine.js';
-import {redBlackDelete,twoThreeDelete} from '../visualizations/balanced-deletion-engine.js';
+import {insert as ttInsert,build as ttBuild,discard as ttDiscard,validate as ttValidate,isLeaf as ttIsLeaf} from '../visualizations/two-three-engine.js';
+import {redBlackDelete} from '../visualizations/balanced-deletion-engine.js';
 import {SCENARIOS} from '../visualizations/balanced-deletion-scenarios.js';
 import {formulaExamples,reductionGraph,selectedCompatible} from '../visualizations/reduction-engine.js';
 import {figureGraphs} from '../visualizations/figure34-15-engine.js';
@@ -68,7 +68,18 @@ export function bstDeleteCLRS(root,key){
 export const preorder=n=>n?[n.key,...preorder(n.left),...preorder(n.right)]:[];
 export function rbInsertCases(keys){let root=null;const log=[];for(const k of keys){const r=rbInsert(root,k);root=r.root;log.push({key:k,events:r.events});}return {root,log};}
 export function ttInsertAll(keys){let t=null;const log=[];for(const k of keys){const r=ttInsert(t,k);t=r.tree;log.push({key:k,events:r.events});}return {tree:t,log};}
-export const ttShape=n=>n?{keys:[...n.keys],children:n.children.map(ttShape)}:null;
+/** A leaf-oriented 2–3 tree as text, one line per depth: each internal node as (L · M · R), with – for a missing middle
+ *  child, then the leaves grouped by parent in braces. Depth counts edges from the root. */
+export function ttLevels(tree){
+ if(!tree)return [];if(ttIsLeaf(tree))return ['leaves, depth 0: {'+tree.key+'}'];
+ const lines=[];let level=[tree];
+ for(let d=0;!ttIsLeaf(level[0]);d++){
+  lines.push('depth '+d+': '+level.map(v=>'(L '+v.L+' · M '+(v.M??'–')+' · R '+v.R+')').join(' '));
+  if(ttIsLeaf(level[0].children[0]))lines.push('leaves, depth '+(d+1)+': '+level.map(v=>'{'+v.children.map(c=>c.key).join(', ')+'}').join(' '));
+  level=level.flatMap(v=>v.children);
+ }
+ return lines;
+}
 
 // ---------- augmented trees ----------
 export function osTree(keys){const root=bstBuild(keys);const size=n=>n?(n.size=1+size(n.left)+size(n.right)):0;size(root);return root;}
@@ -116,8 +127,9 @@ const H1=chainedTable([23,40,18,7,51,30,62],11),H2=linearProbeTable([23,40,18,7,
 const B1tree=bstBuild([50,30,70,20,40,60,80,35]),B2=bstSuccessor(B1tree,40),B1=bstDeleteCLRS(bstBuild([50,30,70,20,40,60,80,35]),30);
 const B3=rbInsertCases([12,7,15,3,5,1]),B5=ttInsertAll([30,10,50,20,40,60,70]);
 const rbDef=SCENARIOS.rb[0],ttDef=SCENARIOS.tt[0];
-function replay(kind,sc,upto){let t=null;for(const k of sc.keys)t=kind==='rb'?rbInsert(t,k).root:ttInsert(t,k).tree;let last=null;for(const d of sc.deletions.slice(0,upto)){last=kind==='rb'?redBlackDelete(t,d):twoThreeDelete(t,d);t=kind==='rb'?last.root:last.tree;}return {tree:t,last};}
-const B4=replay('rb',rbDef,2).last,B6=replay('tt',ttDef,1);
+function replayRB(sc,upto){let t=null;for(const k of sc.keys)t=rbInsert(t,k).root;let last=null;for(const d of sc.deletions.slice(0,upto)){last=redBlackDelete(t,d);t=last.root;}return {tree:t,last};}
+function replayTT(sc,upto){let t=ttBuild(sc.keys).tree;const heightBefore=ttValidate(t).height;let last=null;for(const d of sc.deletions.slice(0,upto)){last=ttDiscard(t,d);t=last.tree;}return {tree:t,last,heightBefore};}
+const B4=replayRB(rbDef,2).last,B6=replayTT(ttDef,1);
 const A1=osTree([15,8,22,4,11,19,27,2,13]),A2int=[[3,8],[12,18],[20,27],[6,14],[30,33],[15,22],[24,29]],A2=intervalSearch(intervalTree(A2int),[22,23]);
 const D1=rodCut([2,5,7,11,13,15],6),D2=matrixChainOrder([6,10,3,12,5]),D3=lcs('GATTACA','TAGACAT'),D4=knapsack01([[5,10],[4,40],[6,30],[3,50]],10);
 const G1int=[[2,5],[1,3],[4,7],[3,9],[6,8],[8,12],[7,10],[11,13],[9,14]],G1=earliestFinish(G1int),G2=huffmanLengths({a:12,b:7,c:25,d:4,e:18,f:34}),G3=fractionalKnapsack([[10,55],[15,75],[8,40]],20);
@@ -194,8 +206,8 @@ export const ITEMS=[
  T('B2','trees','CLRS Ch. 12',null,'Q','In the tree from B1 (before deleting), what is the successor of 40?',B2,{explain:'40 has no right subtree, so climb until arriving from a left child: 40 → 30 → 50.',source:ODS('Chapter 6, Binary Trees')}),
  T('B3','trees','CLRS Ch. 13',null,'T','Insert 12, 7, 15, 3, 5, 1 into an empty red-black tree. Which fix-up cases occur at each insertion?',B3.log,{explain:'A red uncle is recoloured; a black uncle with an inside child is rotated to the outside case, then recoloured and rotated at the grandparent.',source:W('Red–black tree','Red%E2%80%93black_tree')}),
  T('B4','trees','CLRS Ch. 13',null,'T','On the Delete, repair, verify page, the red-black default scenario deletes 15 and then 10. Which fix-up cases does deleting 10 run?',B4.events.filter(e=>/fixup/.test(e)),{explain:'Deleting the black leaf 10 leaves an extra black on a NIL whose sibling is red (case 1); the new sibling has a red near child (case 3), then a red far child (case 4).',source:W('Red–black tree','Red%E2%80%93black_tree'),page:'visualizations/balanced-deletion.html'}),
- T('B5','trees','2–3 trees (CLRS Ch. 18)',null,'T','Insert 30, 10, 50, 20, 40, 60, 70 into an empty 2–3 tree. When do splits happen, and what is the final tree?',{log:B5.log,tree:ttShape(B5.tree)},{explain:'A node that would hold three keys splits and pushes its middle key up; a split at the root adds a level.',source:W('2–3 tree','2%E2%80%933_tree')}),
- T('B6','trees','2–3 trees (CLRS Ch. 18)',null,'T','On the Delete, repair, verify page, the 2–3 default scenario deletes 50. Which repairs run, and what is the height afterwards?',{events:B6.last.events,height:validateTree(B6.tree).height},{explain:'The leaf empties; merges cascade up and the empty root contracts, lowering the height by one.',source:W('2–3 tree','2%E2%80%933_tree'),page:'visualizations/balanced-deletion.html'}),
+ T('B5','trees','2–3 trees (CLRS Ch. 18)',null,'T','Insert 30, 10, 50, 20, 40, 60, 70 into an empty leaf-oriented 2–3 tree (keys only at the leaves; each internal node stores L, M, R, the largest key in its left, middle and right subtrees). When does an infringement force a split, and what are the final tree and its height in edges?',{log:B5.log,tree:ttLevels(B5.tree),height:ttValidate(B5.tree).height},{explain:'Each new leaf is absorbed as the left sibling of the smallest larger leaf, or as the right sibling of the maximum leaf. A parent left with 4 children is the infringement: a new left-parent takes its two leftmost children and is absorbed one level up. Inserting 20 splits the root, so a new root is made and the height grows from 1 to 2 edges; inserting 60 splits a depth-1 node, and the root takes a third child.',source:W('2–3 tree','2%E2%80%933_tree')}),
+ T('B6','trees','2–3 trees (CLRS Ch. 18)',null,'T','On the Delete, repair, verify page, the 2–3 default scenario discards the leaf 50. Which repairs run, and what are the height in edges before and after, and the final tree?',{events:B6.last.events,heightBefore:B6.heightBefore,heightAfter:ttValidate(B6.tree).height,tree:ttLevels(B6.tree)},{explain:'Removing the leaf 50 leaves its parent with one child: the infringement. Every internal node is a 2-node, so no sibling has a child to lend; two merges carry the infringement up, and the root, left with a single child, is removed. The height drops from 3 to 2 edges.',source:W('2–3 tree','2%E2%80%933_tree'),page:'visualizations/balanced-deletion.html'}),
  // Augmented trees
  T('A1','augmented','CLRS Ch. 14',null,'T','Build an order-statistic BST by inserting 15, 8, 22, 4, 11, 19, 27, 2, 13 (sizes stored at each node). Find OS-SELECT(root, 4) and OS-RANK of 19.',{select4:osSelect(A1,4),rank19:osRank(A1,19)},{explain:'At each node, r = size(left) + 1 says where the node ranks in its subtree.',source:W('Order statistic tree','Order_statistic_tree')}),
  T('A2','augmented','CLRS Ch. 14',null,'T','Insert the intervals [3,8], [12,18], [20,27], [6,14], [30,33], [15,22], [24,29] into an interval tree (a BST on low endpoints, each node storing its subtree’s max high endpoint), in that order. Run INTERVAL-SEARCH for [22,23].',A2,{explain:'Go left only if the left subtree’s max ≥ the query’s low endpoint; otherwise go right. If the left max is that large and nothing on the left overlaps, nothing on the right can either.',source:W('Interval tree','Interval_tree')}),
@@ -264,7 +276,7 @@ export const MASTERY=[
  ['hashing','load-factor','state the expected search costs in terms of the load factor.'],
  ['trees','bst','search, find successors and delete from a BST, including the two-child case.'],
  ['trees','red-black','name the red-black insertion and deletion fix-up cases and apply them.'],
- ['trees','two-three','insert into and delete from a 2–3 tree with splits, borrows, merges and root contraction.'],
+ ['trees','two-three','insert into and delete from a leaf-oriented 2–3 tree: absorb and split, then borrow, merge and root removal.'],
  ['augmented','order-statistics','run OS-SELECT and OS-RANK using subtree sizes.'],
  ['augmented','intervals','search an interval tree using each subtree’s maximum endpoint.'],
  ['dp','recurrence','write a dynamic-programming recurrence and fill its table in a valid order.'],
