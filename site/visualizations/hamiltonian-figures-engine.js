@@ -1,7 +1,8 @@
 /**
- * Original mathematical reconstruction from ENEE 641 instructor slides, Chapter 34 (lecture of November 5, 2026):
- * CLRS 2nd-edition Figs 34.16 (slide 33), 34.17 (slide 34), 34.18 (slide 36).
- * No copyrighted original artwork; all drawing coordinates supplied by caller.
+ * Lessons for ENEE 641 instructor slides, Chapter 34 (lecture of November 5, 2026): CLRS 2nd-edition
+ * Figs 34.16 (slide 33), 34.17 (slide 34) and 34.18 (slide 36). The 34.16 edge gadget is the standard
+ * construction; the default instances for 34.17 and 34.18 are original examples in the style of those figures.
+ * No copyrighted artwork; all drawing coordinates are supplied by the caller.
  */
 const edgeKey=(a,b)=>a<b?a+'|'+b:b+'|'+a;
 const v=(id,side,i)=>id+':'+side+i;
@@ -22,7 +23,7 @@ export function widgetPath(id='e0',start='L',full=true){
 export function isVertexCover(vertices,edges,chosen){
  const set=new Set(chosen);return [...set].every(x=>vertices.includes(x))&&edges.every(([u,v])=>set.has(u)||set.has(v));
 }
-export const SOURCE_COVER={vertices:['w','x','y','z'],edges:[['w','x'],['x','y'],['w','y'],['w','z']],cover:['w','y'],k:2,figure:'Figure 34.17',slide:34};
+export const DEFAULT_COVER={vertices:['p','q','r','s'],edges:[['p','q'],['q','r'],['r','s'],['q','s']],cover:['q','r'],k:2,name:'Triangle q, r, s with pendant p',styleOf:'Fig. 34.17',slide:34,provenance:'Original example in the style of CLRS 2nd ed., Fig. 34.17; lecture slide 34'};
 export const PRACTICE_COVERS=[
  {vertices:['a','b','c','d'],edges:[['a','b'],['b','c'],['c','d']],cover:['b','c'],k:2,name:'Path of four vertices'},
  {vertices:['a','b','c'],edges:[['a','b'],['b','c'],['a','c']],cover:['a','b'],k:2,name:'Triangle graph'}
@@ -60,7 +61,7 @@ export function verifyHamiltonian(graph,cycle){
  const e=new Set(graph.edges.map(([u,v])=>edgeKey(u,v)));
  return cycle.slice(1).every((p,i)=>e.has(edgeKey(cycle[i],p)));
 }
-export const SOURCE_TSP={labels:['u','v','w','x'],edges:[['u','v',4],['u','x',3],['x','w',5],['v','w',2],['u','w',1],['v','x',1]],expectedOptimum:7,figure:'Figure 34.18',slide:36};
+export const DEFAULT_TSP={labels:['p','q','r','s'],edges:[['p','q',3],['q','r',2],['r','s',4],['s','p',2],['p','r',5],['q','s',1]],expectedOptimum:10,name:'Four cities, optimum uses a diagonal',styleOf:'Fig. 34.18',slide:36,provenance:'Original example in the style of CLRS 2nd ed., Fig. 34.18; lecture slide 36'};
 export const PRACTICE_TSP=[
  {labels:['a','b','c','d'],edges:[['a','b',2],['b','c',3],['c','d',2],['d','a',3],['a','c',5],['b','d',5]],name:'Square with costly diagonals'},
  {labels:['a','b','c','d'],edges:[['a','b',1],['b','c',1],['c','d',1],['d','a',10],['a','c',2],['b','d',2]],name:'Uneven complete graph'}

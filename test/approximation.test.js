@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {distance,tourCost,metricTsp,setCover,trim,exactSubsetSum,approxSubsetSum} from '../site/visualizations/approximation-engine.js';
+import {trimDefault,subsetSumDefault} from '../site/visualizations/ch35-default-examples.js';
 test('metric TSP: square gives optimal tour and 2-approx bound',()=>{
  const r=metricTsp([[0,0],[2,0],[2,2],[0,2]]);
  assert.equal(r.mstCost,6);assert.equal(r.optimum,8);
@@ -18,13 +19,13 @@ test('set cover: known optimum and greedy feasibility',()=>{
  assert.deepEqual([...new Set(r.selected.flatMap(i=>[[1,2,3],[3,4],[4,5,6],[1,6]][i]))].sort(),[1,2,3,4,5,6]);
 });
 test('set cover: uncoverable universe rejects',()=>assert.throws(()=>setCover([1,2],[[1]])));
-test('trim reproduces lecture values exactly',()=>assert.deepEqual(trim([10,11,12,15,20,21,22,23,24,29],0.1),[10,12,15,20,23,29]));
-test('lecture subset-sum example: independent optimum',()=>{
- const v=[104,102,201,101],t=308;
- assert.equal(exactSubsetSum(v,t),307);
+test('trim keeps exactly the values the delta rule selects on the default list',()=>assert.deepEqual(trim(trimDefault.values,trimDefault.delta),[20,23,30,40,46]));
+test('default subset-sum example: independent optimum',()=>{
+ const v=subsetSumDefault.values,t=subsetSumDefault.target;
+ assert.equal(exactSubsetSum(v,t),296);
  const r=approxSubsetSum(v,t,0.4);
  assert.equal(r.delta,0.05);
- assert.ok(r.best<=t);assert.ok(307/r.best<=1.4);
+ assert.ok(r.best<=t);assert.ok(296/r.best<=1.4);
 });
 test('subset-sum FPTAS: exhaustive oracle on small instances',()=>{
  const cases=[[2,3,5,7],[10,12,15,20],[6,8,11,14],[1,2,3,4,5],[30,35,41,57]];
