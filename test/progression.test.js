@@ -3,16 +3,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
-import {PARTS,REVIEWS,SEQUENCE} from '../site/visualizations/course-sequence.js';
-import {applyIndex,applyNav} from '../scripts/build-sequence.mjs';
+import {PARTS,REVIEWS,SEQUENCE,REDIRECTS} from '../site/visualizations/course-sequence.js';
+import {applyIndex,applyNav,applyTopics,renderTopics} from '../scripts/build-sequence.mjs';
 import {TOPICS} from '../site/reviews/review-engine.js';
 
 const read=f=>readFileSync(new URL('../site/'+f,import.meta.url),'utf8');
 const index=read('index.html');
 const main=index.slice(index.indexOf('<main'));
 
+test('redirect stubs point at sequence pages and only redirect',()=>{
+ for(const [old,to] of Object.entries(REDIRECTS)){
+  assert.ok(SEQUENCE.some(x=>x.page===to),to);
+  const html=read('visualizations/'+old);
+  assert.match(html,new RegExp(`<meta http-equiv="refresh" content="0; url=\\./${to.replace('.','\\.')}">`));
+  assert.match(html,new RegExp(`<a href="\\./${to.replace('.','\\.')}">`));
+  assert.ok(!html.includes('lesson-sequence'),old);
+ }
+});
+
 test('sequence file: every lesson page appears exactly once, and every part is named by topic',()=>{
- const pages=readdirSync(new URL('../site/visualizations/',import.meta.url)).filter(f=>f.endsWith('.html')).sort();
+ const pages=readdirSync(new URL('../site/visualizations/',import.meta.url)).filter(f=>f.endsWith('.html')&&!(f in REDIRECTS)).sort();
  assert.deepEqual(SEQUENCE.map(x=>x.page).sort(),pages);
  assert.equal(new Set(SEQUENCE.map(x=>x.page)).size,SEQUENCE.length);
  for(const p of PARTS)assert.match(p.title,/^Part [IVX]+: [A-Z]/,p.id);
@@ -53,7 +63,9 @@ test('lesson pages: "Builds on" and "Next" link the neighbouring pages of the se
 });
 
 test('generated content is up to date (run node scripts/build-sequence.mjs)',()=>{
- assert.equal(applyIndex(index),index,'index.html');
+ assert.equal(applyTopics(applyIndex(index)),index,'index.html');
+ assert.ok(index.includes(renderTopics()),'the subject-map strip names the parts');
+ assert.equal((renderTopics().match(/class="topic"/g)??[]).length,PARTS.length);
  for(const {page} of SEQUENCE){const h=read('visualizations/'+page);assert.equal(applyNav(h,page),h,page);}
 });
 
