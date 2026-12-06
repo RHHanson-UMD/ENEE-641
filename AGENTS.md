@@ -26,6 +26,14 @@ For every interactive source-inspired figure, provide an independently drawn vis
 
 For every source-backed lesson, record `lecture deck + slide number` as primary provenance; add `CLRS edition + verified figure/section` as secondary provenance. Original practice examples may go beyond the slides but must be explicitly labeled **independent practice**, not instructor-covered content. Do not redistribute copyrighted figures, slides, or textbook extracts.
 
+## Figure provenance
+
+This repository adopts the Learning Lab figure provenance standard, [FIGURE-PROVENANCE](https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/blob/99e3aeb/docs/standards/FIGURE-PROVENANCE.md) version 1.1, at portal revision `99e3aeb`. It is the only portal standard adopted here. It adds to the rules in this file and never relaxes them.
+
+- Every published figure (an `<svg>`, `<img>` or `<canvas>` on a page, or an image file under `site/`) has exactly one record in `content/figures.json`, added in the same PR as the figure. `test/test_figure_inventory.py` checks this, and `npm test` runs it.
+- Figures are computed by this repository's own code (`original-computed`) or made by the owner (`owner-created`). Never trace, scan, screenshot or digitize a source figure, or reproduce its arrangement, annotations or visual style.
+- When a figure illustrates a numbered textbook figure, its record cites that figure in `illustrates`. Under the owner rule in "Required source precedence and edition choice" above, the figure's data are this project's own unless it is a standard demonstration with a linked open source.
+
 ## Public rights and private source controls
 
 Never upload private Google Drive/ELMS PDFs or URLs, paid textbook figures, instructor photos/slides/transcripts, restricted homework solutions, professor answer keys, unreleased exam questions, student data, access tokens or other credentials into a public branch, PR, issue, comment, test fixture, build artifact or GitHub Pages. Release of a solution does **not** authorize public redistribution. Check rights independently; cite source identifiers without reproducing restricted images. General-purpose synthetic proofs, examples and original schematics are preferred.
