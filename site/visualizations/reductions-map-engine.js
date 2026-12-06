@@ -1,6 +1,6 @@
 /**
- * Figure 34.13 mathematical structure, verified visually against
- * ENEE 641 instructor slides, Chapter 34 (lecture of November 5, 2026), slide 27 / CLRS 2nd ed.
+ * Figure 34.13 mathematical structure, as in the
+ * ENEE 641 lecture of November 5, 2026, slide 27 / CLRS 2nd ed.
  * Original positions, not copied textbook artwork.
  *
  * Other scenarios are deliberately abstract DAGs. They do NOT claim

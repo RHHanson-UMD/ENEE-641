@@ -59,7 +59,7 @@ const a=approxSubsetSum(values,target,eps),optimal=exactSubsetSum(values,target)
 $('epsilon-label').textContent=eps.toFixed(2);$('subset-steps').replaceChildren();
 a.steps.forEach((step,i)=>{const li=document.createElement('li');li.textContent='After '+step.x+': {'+step.values.join(', ')+'}';$('subset-steps').append(li)});
 $('subset-output').textContent='Approximate sum: '+a.best+'. Exact optimal sum: '+optimal+'. Ratio: '+(a.best?optimal/a.best:1).toFixed(3)+'. Bound: '+(1+eps).toFixed(2)+'.';
-$('subset-details').textContent=(example==='default'?subsetSumDefault.provenance+'; lecture slide 15. ':'Independent practice seed. ')+'δ = '+a.delta.toFixed(4)+'; final list size = '+a.steps.at(-1).values.length+'; bound satisfied: '+(a.best===0?optimal===0:optimal/a.best<=1+eps+1e-10)+'.';
+$('subset-details').textContent=(example==='default'?subsetSumDefault.provenance+'; lecture slide 15. ':'Original practice instance. ')+'δ = '+a.delta.toFixed(4)+'; final list size = '+a.steps.at(-1).values.length+'; bound satisfied: '+(a.best===0?optimal===0:optimal/a.best<=1+eps+1e-10)+'.';
 }
 $('epsilon').addEventListener('input',subsetDraw);$('subset-data').addEventListener('change',subsetDraw);$('subset-reset').addEventListener('click',()=>{$('subset-data').value='default';$('epsilon').value=String(subsetSumDefault.epsilon);subsetDraw()});
 const trimExamples={default:trimDefault.values,small:[2,3,4,5,6,7,8],gapped:[5,6,7,20,21,22,80,81,82]};
