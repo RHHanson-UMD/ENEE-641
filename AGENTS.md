@@ -22,9 +22,15 @@ For every interactive source-inspired figure, provide an independently drawn vis
 
 **Prefer CLRS (*Introduction to Algorithms*), 3rd edition** for additional section references, conceptual context, and terminology **when consistent with the slides**. Slides sometimes come from CLRS 2nd edition, and figure numbers and details may differ by edition. In that case preserve the lecture figure and its actual slide/2nd-edition identifier, and supply a separately verified 3rd-edition cross-reference only when known. Never relabel a 2nd-edition figure as a 3rd-edition figure without inspecting the 3rd-edition source. Do not claim an unverified cross-edition correspondence.
 
-**Figures and worked examples (owner rule, 2026-12-06):** "Cite the figure from the text and produce a similar but unique output except in the case of something which is a standard demonstration and can be found from authorized open source material." A lesson's default instance cites the lecture slide and textbook figure it illustrates, but its graph, point set, weights, formula or list is this project's own: similar in size and shape, so the same idea shows, and never the source's exact data. An instance may match the source exactly only when it is a standard demonstration that appears in an authorized open source (an open-licensed textbook, open course notes or Wikipedia), and the page links that source next to the instance. Label defaults as "Original example in the style of …".
+**Figures and worked examples (owner rule):** "Cite the figure from the text and produce a similar but unique output except in the case of something which is a standard demonstration and can be found from authorized open source material." A lesson's default instance cites the textbook figure or section it illustrates, but its graph, point set, weights, formula or list is this project's own: similar in size and shape, so the same idea shows, and never the source's exact data. An instance may match the source exactly only when it is a standard demonstration that appears in an authorized open source (an open-licensed textbook, open course notes or Wikipedia), and the page links that source next to the instance. Label defaults as "Original example in the style of …".
 
-For every source-backed lesson, record `lecture deck + slide number` as primary provenance; add `CLRS edition + verified figure/section` as secondary provenance. Original practice examples may go beyond the slides but must be explicitly labeled **independent practice**, not instructor-covered content. Do not redistribute copyrighted figures, slides, or textbook extracts.
+For every source-backed lesson, the public citation is `CLRS edition + verified figure/section` plus an open source. Lecture decks, slide numbers and dates are private evidence only: they never appear in pages, provenance records, tests, commits or PRs. Original practice examples may go beyond the slides but must be explicitly labeled **independent practice**, not instructor-covered content. Do not redistribute copyrighted figures, slides, or textbook extracts.
+
+## Ordering and citations (owner rule)
+
+- Nothing public carries dates or lecture, lesson or class numbers.
+- Lessons follow how the material builds. `site/visualizations/course-sequence.js` is the single source of the parts and lesson order; run `node scripts/build-sequence.mjs` after changing it.
+- `test/no-dates.test.js` and `test/progression.test.js` enforce this for `site/`.
 
 ## Figure provenance
 
