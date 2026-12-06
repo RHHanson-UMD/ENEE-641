@@ -87,6 +87,16 @@
       }
     },
     {
+      "figure_id": "visualizations-graph-structure-html-svg-id-dfs-svg",
+      "page": "visualizations/graph-structure.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/graph-structure.html; site/visualizations/dfs-examples.js; site/visualizations/graph-structure-engine.js",
+      "reviewed": {
+        "date": "2026-12-06",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
       "figure_id": "visualizations-graph-structure-html-svg-id-drawing",
       "page": "visualizations/graph-structure.html",
       "basis": "original-computed",
