@@ -6,7 +6,7 @@
 .lab{max-width:1120px;margin:auto;padding:36px 18px 90px}h1{font-size:clamp(2rem,4.7vw,3.4rem);line-height:1.14;margin:20px 0}p{line-height:1.65}
 .panel{background:var(--surface,#192b40);color:var(--text,#e5edf8);border:1px solid var(--line,#718299);border-radius:15px;padding:18px;margin:16px 0}
 .dual{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin:10px 0}
-button,select{background:#243e5b;border:1px solid #b1c0d4;color:#fff;border-radius:9px;padding:10px;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+button,select{max-width:100%}select{background:#243e5b;border:1px solid #b1c0d4;color:#fff;border-radius:9px;padding:10px;cursor:pointer}button:disabled{opacity:.45;cursor:default}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fcd34d;outline-offset:3px}
 svg{width:100%;background:#101e34;border-radius:11px}output{display:block;border:1px solid #70839a;border-radius:9px;padding:14px;margin:10px 0;line-height:1.6}
 .checkboxes{display:flex;flex-wrap:wrap;gap:11px;margin:14px 0}.checkboxes label{display:inline-flex;gap:7px;align-items:center;border:1px solid #72849b;border-radius:8px;padding:7px 12px;cursor:pointer}
@@ -19,7 +19,7 @@ svg{width:100%;background:#101e34;border-radius:11px}output{display:block;border
 <h1>Figure 34.15 — Clique becomes vertex cover.</h1>
 <p>Original example in the style of Cormen, Leiserson, Rivest &amp; Stein, <em>Introduction to Algorithms</em>, 2nd ed., <strong>Figure 34.15</strong>; ENEE 641 instructor slides, Chapter 34 (lecture of November 5, 2026), slide 31. The default is this site's own six-vertex graph with a four-vertex clique, drawn in an original layout.</p>
 <section class="panel"><div class="controls"><label for="example">Example</label>
-<select id="example"><option value="default">Default — original graph (style of Fig. 34.15)</option><option value="pendant">Practice — triangle with pendant</option><option value="cycle">Practice — four-cycle</option></select>
+<select id="example"><option value="default">Default (original, 6 vertices)</option><option value="pendant">Practice — triangle with pendant</option><option value="cycle">Practice — four-cycle</option></select>
 <button type="button" id="source-reset">Reset to default example</button>
 </div><p id="provenance">Original example in the style of CLRS 2nd ed., Fig. 34.15; lecture slide 31</p>
 <h2>Select vertices as a proposed clique in G</h2>
@@ -63,7 +63,7 @@ function renderChecks(){
  });
 }
 function drawGraph(root,edges,mode,analysis){
- const svg=$(root);svg.replaceChildren(),chosen=new Set(selected),cover=new Set(analysis.coverVertices);
+ const svg=$(root),chosen=new Set(selected),cover=new Set(analysis.coverVertices);svg.replaceChildren();
  const failedEdges=new Set(analysis.complementEdges.filter(([u,v])=>!cover.has(u)&&!cover.has(v)).map(e=>edgeKey(...e)));
  for(const [u,v] of edges){
   const [x1,y1]=data.positions[u],[x2,y2]=data.positions[v];
