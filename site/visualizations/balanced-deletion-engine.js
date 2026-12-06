@@ -4,7 +4,7 @@
  * These functions mutate existing nodes and return invariant-checked roots.
  * Each result also carries `steps`: snapshots after the removal and after every repair step. Every step except the
  * last is intermediate (the invariants may not hold yet); the last is the completed tree.
- * Lecture context: ENEE 641 instructor slides, Chapter 13 (lecture of September 29, 2026) and Chapter 18 (lecture of October 1, 2026).
+ * Textbook: CLRS Chapter 13 and Chapter 18.
  */
 import {contains as rbContains,verify as verifyRB} from './red-black-engine.js';
 import {contains as ttContains,validateTree as verify23} from './two-three-tree-engine.js';

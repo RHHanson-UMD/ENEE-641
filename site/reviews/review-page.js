@@ -58,7 +58,7 @@ const PRACTICE=ITEMS.filter(x=>x.type!=='R');
 export const ANSWER_FORMAT={H1:{rowLabel:k=>k},W4:{rowLabel:k=>k+1,itemLabel:k=>'D('+(k+1)+')'},
  W5:{rowFormat:([u,v,w])=>(u+1)+'→'+(v+1)+' '+formatValue(w)}};
 const topicOf=id=>TOPICS.find(t=>t.id===id);
-const cite=x=>[x.chapter,x.lecture].filter(Boolean).join(' · ');
+const cite=x=>x.chapter;
 
 export function init(doc=document,store=null){
  const $=id=>doc.getElementById(id),el=(tag,cls,text)=>{const e=doc.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
@@ -83,7 +83,7 @@ export function init(doc=document,store=null){
  show(null);drawTally();
  // 2. Reference sheet
  $('ref-body').replaceChildren(...TOPICS.map(t=>{const sec=el('section','ref-topic');sec.id='ref-'+t.id;sec.append(el('h3','',t.title));
-  sec.append(el('p','ref-cite',[t.chapter,t.lecture].filter(Boolean).join(' · ')));
+  sec.append(el('p','ref-cite',t.chapter));
   const fact=REFERENCE_FACTS[t.id];if(fact){const p=el('p','ref-entry');p.append(fact.body+' ');const s=el('span','ref-src');s.append('(',link(fact.source),', '+fact.source.license+')');p.append(s);sec.append(p);}
   for(const r of ITEMS.filter(x=>x.type==='R'&&x.topic===t.id)){const p=el('p','ref-entry');p.append(el('strong','',r.title+'. '),r.body+' ');const s=el('span','ref-src');s.append('(',cite(r)+'; ',link(r.source),', '+r.source.license+')');p.append(s);sec.append(p);}
   if(PLACEHOLDER.topic===t.id){const p=el('p','ref-entry ref-placeholder');p.append(el('strong','',PLACEHOLDER.title+'. '),PLACEHOLDER.body);sec.append(p);}

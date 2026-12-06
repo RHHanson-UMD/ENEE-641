@@ -1,11 +1,11 @@
 /**
  * Original interactive reconstructions of the mathematical concepts visible
- * in ENEE 641 instructor slides, GPUs and TPUs (lecture of November 24, 2026).
+ * for the GPUs and TPUs topic.
  *
- * Slide 3: four named output blocks and eight input-block products.
- * Slides 8–9: source's preloaded 2x3 weights and staggered 3-element input
+ * four named output blocks and eight input-block products.
+ * preloaded 2x3 weights and staggered 3-element input
  * (conceptual timing illustration, not an exact vendor hardware simulator).
- * Slide 6: source labels historical 90nm energy figures; descriptive only.
+ * Historical historical 90nm energy figures; descriptive only.
  */
 function matrix2x2(a,name){
   if(!Array.isArray(a)||a.length!==2||a.some(r=>!Array.isArray(r)||r.length!==2||r.some(v=>!Number.isFinite(v))))

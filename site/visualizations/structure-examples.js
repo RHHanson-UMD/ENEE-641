@@ -1,7 +1,7 @@
 /** Example graphs for the undirected explorer on graph-structure.html. All are this site's own. */
 export const STRUCTURE_EXAMPLES=[
  {id:'tail',label:'Default (original): triangle with a tail',n:5,edges:[[0,1],[1,2],[2,0],[2,3],[3,4]],
-  provenance:'Original example in the style of the articulation-point and bridge examples in ENEE 641 instructor slides, Chapter 22 (lecture of October 15, 2026): the cycle edges are safe, every tail edge is a bridge, and each vertex with a bridge leading on from it (2 and 3) is an articulation point.'},
+  provenance:'Original example in the style of the articulation-point and bridge examples in CLRS Chapter 22: the cycle edges are safe, every tail edge is a bridge, and each vertex with a bridge leading on from it (2 and 3) is an articulation point.'},
  {id:'bowtie',label:'Practice: two triangles sharing a vertex',n:5,edges:[[0,1],[1,2],[2,0],[2,3],[3,4],[4,2]],
   provenance:'Original practice: an articulation point with no bridge; every degree is even, so an Euler tour exists.'},
  {id:'kite',label:'Practice: square with one diagonal (Euler trail)',n:4,edges:[[0,1],[1,2],[2,3],[3,0],[0,2]],

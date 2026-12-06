@@ -1,5 +1,5 @@
 /** Original mathematical model for upcoming ENEE 641 GPU/TPU tile lesson.
- * Primary source: ENEE 641 instructor slides, GPUs and TPUs (lecture of November 24, 2026), slides 1–4.
+ * Course topic: GPUs and TPUs, matrix tiling.
  * Counts are abstract matrix-element transfers, NOT timing or cache measurements.
  */
 export function tiledMatmulModel(n,block) {

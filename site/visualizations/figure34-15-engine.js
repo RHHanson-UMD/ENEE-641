@@ -1,13 +1,13 @@
 /**
  * Default: an original six-vertex graph in the style of CLRS 2nd ed. Figure 34.15
- * (ENEE 641 instructor slides, Chapter 34, lecture of November 5, 2026, slide 31).
+ * (CLRS Chapter 34).
  * All graphs and SVG drawing here are this project's own.
  */
 export const figureGraphs = {
  default:{
   id:'original-clique-cover',
   label:'Default — original six-vertex graph in the style of Fig. 34.15',
-  provenance:'Original example in the style of CLRS 2nd ed., Fig. 34.15; lecture slide 31',
+  provenance:'Original example in the style of CLRS 2nd ed., Fig. 34.15',
   labels:['a','b','c','d','e','f'],
   // K4 {a,c,d,f}, plus four edges through b and e.
   edges:[[0,2],[0,3],[0,5],[2,3],[2,5],[3,5],[0,1],[1,2],[1,4],[3,4]],

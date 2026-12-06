@@ -9,7 +9,7 @@ const block=id=>html.match(new RegExp(`<div class="practice" id="${id}">([\\s\\S
 const list=s=>s.split(',').map(Number);
 
 test('heap example: the stated BUILD-MAX-HEAP result, swap count and first extraction are correct',()=>{
- const text=block('heap-original');assert.match(text,/Original example in the style of the lecture of September 15, 2026/);
+ const text=block('heap-original');assert.match(text,/Original example:/);
  const [input,built,after]=[...text.matchAll(/\[([\d,]+)\]/g)].map(m=>list(m[1]));
  let swaps=0;const heapify=(a,i,n)=>{const l=2*i+1,r=l+1;let m=i;if(l<n&&a[l]>a[m])m=l;if(r<n&&a[r]>a[m])m=r;if(m!==i){[a[i],a[m]]=[a[m],a[i]];swaps++;heapify(a,m,n);}};
  const a=[...input];for(let i=(a.length>>1)-1;i>=0;i--)heapify(a,i,a.length);
@@ -22,7 +22,7 @@ test('heap example: the stated BUILD-MAX-HEAP result, swap count and first extra
 });
 
 test('BST example: both insertion orders give the stated inorder output and heights',()=>{
- const text=block('bst-original');assert.match(text,/Original example in the style of the lecture of September 24, 2026/);
+ const text=block('bst-original');assert.match(text,/Original example:/);
  const orders=[...text.matchAll(/Insert ([\d, ]+) into|and ([\d, ]+) into another/g)].map(m=>list((m[1]??m[2]).replace(/\s/g,'')));
  assert.equal(orders.length,2);
  const insert=(t,k)=>!t?{k,l:null,r:null}:(k<t.k?{...t,l:insert(t.l,k)}:{...t,r:insert(t.r,k)});

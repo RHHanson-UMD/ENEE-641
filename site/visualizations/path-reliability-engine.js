@@ -1,4 +1,4 @@
-/** Original practice for the multiplicative reliability objective reviewed on Nov 24.
+/** Original practice for the multiplicative reliability objective.
  * All examples are original.
  * All edge probabilities lie in [0,1]. Independence along a path is assumed.
  */

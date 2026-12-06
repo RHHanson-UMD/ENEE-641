@@ -1,6 +1,6 @@
 /**
  * Original independent algorithms for the ENEE 641 early-chapter explorers.
- * Internal arrays are 0-based. Chapter 6's lecture introduces 1-based heap formulas;
+ * Internal arrays are 0-based. CLRS Chapter 6 uses 1-based heap formulas;
  * the UI explicitly identifies the translation.
  * All examples and code are original.
  */

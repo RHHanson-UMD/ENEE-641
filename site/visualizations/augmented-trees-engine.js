@@ -1,5 +1,5 @@
 // Chapter 14 augmented-tree teaching examples on static balanced BSTs.
-// The lecture uses red-black trees for dynamic updates; these demos deliberately
+// CLRS uses red-black trees for dynamic updates; these demos deliberately
 // isolate the query invariants and do not claim to implement RB rotations.
 export function orderTree(keys){
  if(!Array.isArray(keys)||keys.some(x=>!Number.isFinite(x))||new Set(keys).size!==keys.length)throw Error('Keys must be distinct finite numbers');

@@ -17,14 +17,12 @@ test('every item is complete: id, topic, citation, open source, and an answer or
  const topics=new Set(TOPICS.map(t=>t.id));
  for(const x of ITEMS){
   assert.ok(topics.has(x.topic),x.id);assert.match(x.chapter,/CLRS|Parallel|GPUs|2–3/,x.id);
-  if(x.lecture!==null)assert.match(x.lecture,/^ENEE 641 (lecture of [A-Z][a-z]+ \d+, 2026|Lecture 23 \(December 3, 2026\))$/,x.id);
+  assert.ok(!('lecture' in x),x.id+' carries no lecture field');
   const src=x.source;assert.ok(src&&/^https:\/\//.test(src.url)&&src.license,x.id+' open source');
   if(x.type==='R')assert.ok(x.title&&x.body.length>40,x.id);else assert.ok(x.prompt&&x.answer!==undefined&&x.explain,x.id);
  }
  for(const t of TOPICS)assert.ok(ITEMS.some(x=>x.topic===t.id),t.id+' has items');
  assert.equal(PLACEHOLDER.topic,'parallel');
- // Chapters 7, 9 and 17 carry no lecture date.
- for(const x of ITEMS)if(/Ch\. (7|9|17)$/.test(x.chapter))assert.equal(x.lecture,null,x.id);
 });
 
 test('foundations: insertion-sort state, growth order and recurrences checked numerically',()=>{
