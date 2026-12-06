@@ -1,9 +1,9 @@
 /** Named deletion scenarios for balanced-deletion.html. Every tree and key sequence is this site's own.
- * Defaults are original examples in the style of CLRS deletions; practice scenarios isolate one case each.
+ * Defaults are original examples; practice scenarios isolate one case each.
  * `shows` lists the repair events a scenario's deletions must produce (checked in test/balanced-deletion.test.js). */
 export const LECTURE={
  rb:'CLRS Chapter 13, red-black deletion',
- tt:'CLRS Chapter 18, 2–3-tree deletion (the Delete(4) demonstration)'
+ tt:'CLRS Chapter 18, B-tree deletion specialised to 2–3 trees'
 };
 export const SCENARIOS={
  rb:[
@@ -21,7 +21,7 @@ export const SCENARIOS={
  ],
  tt:[
   {id:'default',label:'Default (original): cascading merge',keys:[25,75,20,65,35,45,50],deletions:[50],
-   provenance:'Original example in the style of the a 2–3-tree deletion (CLRS Chapter 18): a leaf empties, two merges cascade upward and the root contracts.',
+   provenance:'Original 2–3-tree deletion example (CLRS Chapter 18 treats B-trees, of which 2–3 trees are the smallest case): a leaf empties, two merges cascade upward and the root contracts.',
    shows:['Remove 50 from leaf','Merge right sibling into deficient node','Merge deficient node into left sibling','Contract empty root']},
   {id:'borrow',label:'Practice: borrow from a sibling',keys:[5,55,85,35,90,45,10],deletions:[45,35],
    provenance:'Original practice: each deletion empties a leaf whose sibling has two keys, so a key rotates through the parent instead of merging.',
