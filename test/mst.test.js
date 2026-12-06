@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {graphs,kruskal,prim,exactMstCost} from '../site/visualizations/mst-engine.js';
+import {graphs,kruskal,prim,exactMstCost,dsu} from '../site/visualizations/mst-engine.js';
 for(const [name,g,expected] of [['weighted',graphs.weighted,13],['tied',graphs.tied,3],['bridge',graphs.bridge,11]]){
  test(name+': two greedy algorithms equal independent exact minimum',()=>{
   const oracle=exactMstCost(g.n,g.edges),k=kruskal(g.n,g.edges),p=prim(g.n,g.edges);
@@ -56,4 +56,18 @@ test('the page states its notation and develops trees, the cut property, the alg
  assert.ok(order.every(i=>i>0));assert.deepEqual([...order].sort((a,b)=>a-b),order);
  assert.match(text,/Theorem 23\.1/);assert.match(text,/O\(m log n\)/);
  assert.match(text,/href="https:\/\/jeffe\.cs\.illinois\.edu\/teaching\/algorithms\/"/);
+});
+
+test('engine union-find: union by height keeps every tree height at most floor(log2 n)',()=>{
+ let seed=7;const rand=k=>{seed=(seed*1103515245+12345)%2147483648;return seed%k;};
+ for(const n of [1,2,3,5,8,13,33,64,100]){
+  const s=dsu(n);
+  const depth=v=>{let d=0;while(s.parent[v]!==v){v=s.parent[v];d++;}return d;};
+  for(let t=0;t<4*n;t++){
+   s.join(rand(n),rand(n));
+   const size=new Map();for(let v=0;v<n;v++){const r=s.find(v);size.set(r,(size.get(r)||0)+1);}
+   for(let v=0;v<n;v++){const r=s.find(v);assert.ok(depth(v)<=Math.floor(Math.log2(size.get(r))),`n=${n}`);assert.ok(s.height[r]<=Math.floor(Math.log2(n)));}
+  }
+  const before=s.parent.slice();for(let v=0;v<n;v++)s.find(v);assert.deepEqual(s.parent,before);
+ }
 });
