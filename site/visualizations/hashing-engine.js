@@ -1,6 +1,6 @@
 /**
  * Original hash table practice engine; lecture conventions from
- * ENEE 641 instructor slides, Chapter 11 (lecture of September 22, 2026), slides 2–22, verified from the source slides.
+ * the ENEE 641 lecture of September 22, 2026, slides 2–22.
  */
 export function divisionHash(key,m){if(!Number.isInteger(key)||key<0||!Number.isInteger(m)||m<1)throw new RangeError('integer key>=0 and m>0');return key%m;}
 export function universalHash(key,a,b,p,m){
