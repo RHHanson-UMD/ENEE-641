@@ -146,6 +146,7 @@ const X4=approxSubsetSum(subsetSumDefault.values,subsetSumDefault.target,subsetS
 const Z2=tableInsertCosts(9),Z3ops=['push','push','push','push','push',{multipop:3},'push','push',{multipop:10},'push'],Z3=multipopCost(Z3ops);
 const L1=prefixTrace(Array.from({length:16},(_,i)=>i%5+1));
 
+/** Topics in lecture order, oldest first (Ch. 17 follows Ch. 23 as in the syllabus). */
 export const TOPICS=[
  {id:'foundations',title:'Foundations, growth and recurrences',chapter:'CLRS Ch. 1–4',lecture:lecture('September 1'),page:'visualizations/foundations.html'},
  {id:'sorting',title:'Heaps, sorting and selection',chapter:'CLRS Ch. 6–9',lecture:null,page:'visualizations/heapsort.html'},
@@ -154,12 +155,12 @@ export const TOPICS=[
  {id:'augmented',title:'Augmented trees',chapter:'CLRS Ch. 14',lecture:lecture('October 1'),page:'visualizations/augmented-trees.html'},
  {id:'dp',title:'Dynamic programming',chapter:'CLRS Ch. 15',lecture:lecture('October 6'),page:'visualizations/dynamic-programming.html'},
  {id:'greedy',title:'Greedy algorithms',chapter:'CLRS Ch. 16',lecture:lecture('October 8'),page:'visualizations/greedy.html'},
- {id:'graphs',title:'Graph search and structure',chapter:'CLRS Ch. 22',lecture:lecture('October 15'),page:'visualizations/graph-structure.html'},
  {id:'mst',title:'Minimum spanning trees',chapter:'CLRS Ch. 23',lecture:lecture('October 8'),page:'visualizations/mst.html'},
+ {id:'amortized',title:'Amortized analysis',chapter:'CLRS Ch. 17',lecture:null,page:'visualizations/amortized.html'},
+ {id:'graphs',title:'Graph search and structure',chapter:'CLRS Ch. 22',lecture:lecture('October 15'),page:'visualizations/graph-structure.html'},
  {id:'paths',title:'Shortest paths',chapter:'CLRS Ch. 24–25',lecture:null,page:'visualizations/shortest-paths.html'},
  {id:'np',title:'NP-completeness',chapter:'CLRS Ch. 34',lecture:lecture('November 5'),page:'visualizations/reductions-map.html'},
  {id:'approx',title:'Approximation algorithms',chapter:'CLRS Ch. 35',lecture:lecture('November 17'),page:'visualizations/approximation-lab.html'},
- {id:'amortized',title:'Amortized analysis',chapter:'CLRS Ch. 17',lecture:null,page:'visualizations/amortized.html'},
  {id:'parallel',title:'Parallel algorithms and accelerators',chapter:'Parallel algorithms',lecture:'ENEE 641 Lecture 23 (December 3, 2026); ENEE 641 lecture of November 24, 2026',page:'visualizations/parallel-algorithms.html'}
 ];
 
