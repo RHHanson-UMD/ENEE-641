@@ -163,3 +163,15 @@ test('the 2–3 scenarios separate borrow from merge, and the red-black ones lef
  const left=play('rb',SCENARIOS.rb[0]),mirror=play('rb',SCENARIOS.rb.find(s=>s.id==='mirror'));
  for(const c of [1,2,3,4]){assert.match(left,new RegExp(`(^|\\|)Delete fixup ${c}`));assert.match(mirror,new RegExp(`Mirror delete fixup ${c}`));}
 });
+test('defaults are labelled original and the page loads the shared engine and scenarios',()=>{
+ for(const kind of ['tt','rb'])assert.match(SCENARIOS[kind][0].provenance,/^Original example/);
+ const html=readFileSync(new URL('../site/visualizations/balanced-deletion.html',import.meta.url),'utf8');
+ assert.match(html,/from'\.\/two-three-engine\.js'/);
+ assert.match(html,/from'\.\/two-three-view\.js'/);
+ assert.match(html,/from'\.\/balanced-deletion-scenarios\.js'/);
+ assert.match(html,/>Reset to default example</);
+ assert.match(html,/intermediate state/);
+ assert.match(html,/infringement/);
+ assert.match(html,/href="\.\/red-black-tree\.html"/);assert.match(html,/href="\.\/two-three-tree\.html"/);
+ for(const page of ['red-black-tree','two-three-tree'])assert.match(readFileSync(new URL(`../site/visualizations/${page}.html`,import.meta.url),'utf8'),/href="\.\/balanced-deletion\.html"/);
+});

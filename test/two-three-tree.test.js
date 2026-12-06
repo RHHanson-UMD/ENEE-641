@@ -109,3 +109,11 @@ test('duplicates leave the tree unchanged and invalid keys are rejected',()=>{
  assert.throws(()=>insert(null,1.5));assert.throws(()=>search(null,Number.NaN));
 });
 
+test('the page uses the shared engine and view and names the variant',()=>{
+ const html=readFileSync(new URL('../site/visualizations/two-three-tree.html',import.meta.url),'utf8');
+ assert.match(html,/from '\.\/two-three-engine\.js'/);
+ assert.match(html,/from '\.\/two-three-view\.js'/);
+ assert.match(html,/leaf-oriented 2–3 tree/);
+ assert.match(html,/id="proof"/);
+ assert.match(html,/infringement/);
+});
