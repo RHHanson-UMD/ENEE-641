@@ -29,3 +29,31 @@ test('reject self loops and duplicate undirected arcs',()=>{
  assert.throws(()=>kruskal(3,[[0,0,1]]));
  assert.throws(()=>prim(3,[[0,1,1],[1,0,1]]));
 });
+
+// Independent check of the union-by-height lemma used on the page: a tree with i elements has height at most ceil(log2 i).
+test('union by height: every tree with i elements has height at most ceil(log i)',()=>{
+ let seed=12345;const rand=k=>{seed=(seed*1103515245+12345)%2147483648;return seed%k;};
+ for(let trial=0;trial<200;trial++){
+  const n=2+rand(40),T=Array.from({length:n},(_,v)=>v),height=Array(n).fill(0),size=Array(n).fill(1);
+  const find=v=>{while(T[v]!==v)v=T[v];return v;};
+  const depth=v=>{let d=0;while(T[v]!==v){v=T[v];d++;}return d;};
+  for(let step=0;step<3*n;step++){
+   let a=find(rand(n)),b=find(rand(n));if(a===b)continue;
+   if(height[a]>height[b])[a,b]=[b,a];
+   T[a]=b;size[b]+=size[a];if(height[a]===height[b])height[b]++;
+   const realHeight=Math.max(...Array.from({length:n},(_,v)=>find(v)===b?depth(v):0));
+   assert.equal(realHeight,height[b]);
+   assert.ok(height[b]<=Math.ceil(Math.log2(size[b])),'height '+height[b]+' with '+size[b]+' elements');
+  }
+ }
+});
+test('the page states its notation and develops trees, the cut property, the algorithms, union-find and running times in order',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const html=readFileSync(new URL('../site/visualizations/mst.html',import.meta.url),'utf8'),text=html.replace(/<script[\s\S]*?<\/script>/g,'');
+ assert.match(text,/<p class="notation" id="notation"><strong>Notation\.<\/strong>[^<]*n = \|V\| and m = \|E\|/);
+ assert.equal((text.match(/v\.key/g)||[]).length,1,'the CLRS dot form is mentioned once');
+ const order=['id="trees"','id="cut-property"','id="algorithms"','id="union-find"','id="running-times"'].map(x=>text.indexOf(x));
+ assert.ok(order.every(i=>i>0));assert.deepEqual([...order].sort((a,b)=>a-b),order);
+ assert.match(text,/Theorem 23\.1/);assert.match(text,/O\(m log n\)/);
+ assert.match(text,/href="https:\/\/jeffe\.cs\.illinois\.edu\/teaching\/algorithms\/"/);
+});
