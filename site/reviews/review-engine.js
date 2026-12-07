@@ -20,11 +20,13 @@ import {approxVertexCover,optimumCover} from '../visualizations/vertex-cover-eng
 import {metricTsp,setCover,trim,exactSubsetSum,approxSubsetSum} from '../visualizations/approximation-engine.js';
 import {prefixTrace} from '../visualizations/parallel-algorithms-engine.js';
 import {countSelections,exactMoments,fmtQ,Q,add,mul,sub,div} from '../visualizations/probability-engine.js';
+import {arithmeticSum,squareSum,geometricSeries,kxSeries,integralBounds,ratioTail} from '../visualizations/summations-engine.js';
+import {listRank,costs} from '../visualizations/parallel-prefix-engine.js';
 
 // ---------- open sources ----------
 const W=(title,slug)=>({title:'Wikipedia, "'+title+'"',url:'https://en.wikipedia.org/wiki/'+slug,license:'CC BY-SA 4.0'});
 const ERICKSON=ch=>({title:'Jeff Erickson, Algorithms'+(ch?', '+ch:''),url:'https://jeffe.cs.illinois.edu/teaching/algorithms/',license:'CC BY 4.0'});
-const MCS={title:'Lehman, Leighton and Meyer, Mathematics for Computer Science (MIT OpenCourseWare 6.042J)',url:'https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/',license:'CC BY-NC-SA 4.0'};
+const MCS={title:'Lehman, Leighton & Meyer, Mathematics for Computer Science (MIT OCW 6.042J)',url:'https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/',license:'CC BY-NC-SA 4.0'};
 const ODS=ch=>({title:'Pat Morin, Open Data Structures'+(ch?', '+ch:''),url:'https://opendatastructures.org/',license:'CC BY 2.5'});
 
 // ---------- foundations ----------
@@ -157,11 +159,14 @@ const X1=approxVertexCover(vertexCoverDefault.n,vertexCoverDefault.edges),X1opt=
 const X2=metricTsp(tspDefault.points),X3=setCover(setCoverDefault.universe,setCoverDefault.sets,setCoverDefault.preferredOrder);
 const X4=approxSubsetSum(subsetSumDefault.values,subsetSumDefault.target,subsetSumDefault.epsilon),X4exact=exactSubsetSum(subsetSumDefault.values,subsetSumDefault.target),X4trim=trim(trimDefault.values,trimDefault.delta);
 const Z2=tableInsertCosts(9),Z3ops=['push','push','push','push','push',{multipop:3},'push','push',{multipop:10},'push'],Z3=multipopCost(Z3ops);
+const U3=integralBounds('square',4,15),U4=ratioTail(2,'3/5',4);
 const L1=prefixTrace(Array.from({length:16},(_,i)=>i%5+1));
+const L6=listRank([3,6,1,5,2,4]),L7=costs(6);
 
 /** Topics in material-progression order. */
 export const TOPICS=[
  {id:'foundations',title:'Foundations, growth and recurrences',chapter:'CLRS Ch. 1–4',page:'visualizations/foundations.html'},
+ {id:'summations',title:'Summations and bounds',chapter:'CLRS App. A',page:'visualizations/summations.html'},
  {id:'probability',title:'Counting, probability and indicators',chapter:'CLRS App. C, Ch. 5',page:'visualizations/probability.html'},
  {id:'sorting',title:'Heaps, sorting and selection',chapter:'CLRS Ch. 6–9',page:'visualizations/heapsort.html'},
  {id:'hashing',title:'Hash tables',chapter:'CLRS Ch. 11',page:'visualizations/hashing.html'},
@@ -175,7 +180,8 @@ export const TOPICS=[
  {id:'paths',title:'Shortest paths',chapter:'CLRS Ch. 24–25',page:'visualizations/shortest-paths.html'},
  {id:'np',title:'NP-completeness',chapter:'CLRS Ch. 34',page:'visualizations/reductions-map.html'},
  {id:'approx',title:'Approximation algorithms',chapter:'CLRS Ch. 35',page:'visualizations/approximation-lab.html'},
- {id:'parallel',title:'Parallel algorithms and accelerators',chapter:'Parallel algorithms',page:'visualizations/parallel-algorithms.html'}
+ {id:'parallel',title:'Parallel algorithms and accelerators',chapter:'Parallel algorithms',page:'visualizations/parallel-algorithms.html'},
+ {id:'prefix',title:'Prefix sums and list ranking',chapter:'Parallel algorithms',page:'visualizations/parallel-prefix.html'}
 ];
 
 // Probability: original instances, values from the lesson engine (site/visualizations/probability-engine.js).
@@ -195,6 +201,16 @@ export const ITEMS=[
   {bound:'Θ(n)',levelRatio:3/4},{explain:'Level i costs at most (3/4)^i · n, a geometric series bounded by 4n; the root alone costs n.',source:W('Master theorem (analysis of algorithms)','Master_theorem_(analysis_of_algorithms)')}),
  T('F5','foundations','CLRS Ch. 4',null,'T','Solve T(n) = 3T(n/3) + n lg n. Why does the basic case 3 not apply?',
   masterTheorem(3,3,1,1),{explain:'n^(log₃3) = n, and n lg n is larger but not by a polynomial factor n^ε, so case 3 does not apply. The extended case 2 with k = 1 gives Θ(n lg² n), which substitution confirms.',source:W('Master theorem (analysis of algorithms)','Master_theorem_(analysis_of_algorithms)')}),
+ // Summations
+ T('U1','summations','CLRS App. A',null,'T','Evaluate Σ_{k=5}^{24} (4k − 3) and Σ_{k=1}^{12} k².',
+  {linear:Number(arithmeticSum(5,24).mul(4).sub(3*20).n),squares:Number(squareSum(1,12).n)},{explain:'Linearity: 4·Σk − 3·(number of terms), with 20 terms and Σ_{k=5}^{24} k = 300 − 10 = 290. Squares: n(n+1)(2n+1)/6 at n = 12.',source:MCS}),
+ T('U2','summations','CLRS App. A',null,'T','Evaluate Σ_{k=0}^{∞} (3/7)^k and Σ_{k=1}^{∞} k(3/7)^k.',
+  {geometric:geometricSeries('3/7').toString(),differentiated:kxSeries('3/7').toString()},{explain:'|x| < 1, so 1/(1 − x) applies; differentiating the geometric series and multiplying by x gives x/(1 − x)².',source:MCS}),
+ T('U3','summations','CLRS App. A',null,'T','k² is increasing for k ≥ 0. Bracket Σ_{k=4}^{15} k² between two integrals and compare with the exact sum.',
+  {lower:Math.round(U3.lower),exact:U3.sum,upper:Math.round(U3.upper)},{explain:'For increasing f, ∫_{m−1}^{n} f ≤ Σ_{k=m}^{n} f(k) ≤ ∫_{m}^{n+1} f: here (15³ − 3³)/3 and (16³ − 4³)/3.',source:MCS}),
+ T('U4','summations','CLRS App. A',null,'T','Let a_k = k²(3/5)^k. From which k₀ (the smallest) is a_{k+1}/a_k ≤ r < 1 for all k ≥ k₀ with r = a_{k₀+1}/a_{k₀}, and what does the ratio bound give for Σ_{k≥k₀} a_k?',
+  {start:U4.firstStart,r:ratioTail(2,'3/5',U4.firstStart).r.toString(),tailBound:ratioTail(2,'3/5',U4.firstStart).tailBound.toString(),exactTail:ratioTail(2,'3/5',U4.firstStart).tailExact.toString()},{explain:'The ratio ((k+1)/k)²·(3/5) decreases in k and first drops below 1 at k = 4, where it is 15/16. Then a_k ≤ a_4·(15/16)^(k−4), so the tail is at most a_4/(1 − 15/16) = 16·a_4.',source:MCS}),
+ R('U5','summations','CLRS App. A',null,'Integral approximation','If f is increasing on [m − 1, n + 1], then ∫_{m−1}^{n} f ≤ Σ_{k=m}^{n} f(k) ≤ ∫_{m}^{n+1} f; if f is decreasing, ∫_{m}^{n+1} f ≤ Σ ≤ ∫_{m−1}^{n} f. For 1/k this gives ln(n + 1) ≤ H_n ≤ 1 + ln n.',MCS),
  // Sorting, heaps, selection
  T('S1','sorting','CLRS Ch. 6',null,'Q','Is the array 42, 30, 37, 12, 28, 35, 9 a max-heap?',isMaxHeap([42,30,37,12,28,35,9]),{explain:'Check each parent at index i against children 2i+1 and 2i+2 (0-based): 42 ≥ 30, 37; 30 ≥ 12, 28; 37 ≥ 35, 9.',source:ODS('Chapter 10, Heaps')}),
  T('S2','sorting','CLRS Ch. 6',null,'T','Run BUILD-MAX-HEAP on 11, 26, 8, 30, 19, 4, 21, 15. List the swaps and the final array.',{heap:S2.heap,swaps:S2.swaps},{explain:'Sift down from the last internal node (index ⌊n/2⌋ − 1, 0-based) back to the root.',source:ODS('Chapter 10, Heaps')}),
@@ -269,6 +285,10 @@ export const ITEMS=[
  T('L2','parallel','Parallel algorithms',null,'Q','A computation has work W = 240 and depth (span) D = 12. Bound its running time on p = 8 processors with a greedy scheduler.',{lower:Math.max(240/8,12),upper:240/8+12},{explain:'max(W/p, D) ≤ T_p ≤ W/p + D (Brent).',source:W('Analysis of parallel algorithms','Analysis_of_parallel_algorithms'),page:'visualizations/parallel-algorithms.html'}),
  R('L3','parallel','Parallel algorithms',null,'PRAM memory models','EREW: no two processors read or write the same cell in a step. CREW: concurrent reads allowed, writes exclusive. CRCW: concurrent writes allowed, with a rule (common, arbitrary or priority) for which value wins.',W('Parallel RAM','Parallel_RAM')),
  R('L4','parallel','GPUs and TPUs',null,'Tiling and systolic arrays','Tiling a matrix product into b × b blocks loads each element from slow memory about n/b times instead of n, cutting traffic by a factor b. A k × k systolic array streams operands between neighbouring cells so each value fetched is reused k times; the output of an n × n product appears after about 3n − 2 steps.',W('Systolic array','Systolic_array')),
+ // Prefix sums and list ranking
+ T('L6','prefix','Parallel algorithms',null,'T','Positions 1–6 hold the list 3 → 6 → 1 → 5 → 2 → 4 (the tail 4 points to itself). Run pointer jumping with R(4) = 0 and every other R(i) = 1. Give R(1), …, R(6) after one round and after two rounds.',{afterOne:L6.rounds[1].R,afterTwo:L6.rounds[2].R},{explain:'After round j, R(i) = min(2^j, d(i)), where d(i) counts the nodes after i; S(i) jumps to the node that many places ahead. Two rounds already give the final ranks for every node with d(i) ≤ 4.',source:W('Pointer jumping','Pointer_jumping'),page:'visualizations/parallel-prefix.html'}),
+ T('L7','prefix','Parallel algorithms',null,'Q','The balanced-tree prefix sum (copy, upsweep, downsweep) on n = 64 values: give W and T, the bound W/p + T on p = 8 processors, and the work of the doubling scan.',{work:L7.tree.work,time:L7.tree.time,bound:L7.tree.work/8+L7.tree.time,doublingWork:L7.doubling.work},{explain:'W = n + (n − 1) + (2n − 1) = 4n − 2 and T = 1 + log n + (log n + 1) = 2 log n + 2; the doubling scan does n + Σ (n − 2^j) = n log n + 1 operations.',source:W('Prefix sum','Prefix_sum'),page:'visualizations/parallel-prefix.html'}),
+ R('L8','prefix','Parallel algorithms',null,'Prefix sums and list ranking','Balanced tree: upsweep B(h,i) := B(h−1,2i−1) ∗ B(h−1,2i), downsweep C(h,i) from C(h+1,·); W = 4n − 2, T = 2 log n + 2 for any associative ∗ (EREW with each downsweep round split in two). Doubling scan: log n + 1 rounds, n log n + 1 work. Pointer jumping ranks a list in ⌈log n⌉ + 1 rounds with O(n log n) work; O(n)-work, O(log n)-time ranking exists.',W('Prefix sum','Prefix_sum')),
  // Probability
  T('C1','probability','CLRS Ch. 5',null,'T','A permutation of 7 distinct items is chosen uniformly at random. Using indicator random variables, find the expected number of fixed points and the expected number of left-to-right maxima.',{fixedPoints:fmtQ(C1.fixed.mean),leftToRightMaxima:fmtQ(C1.records.mean)},{explain:'Position i is a fixed point with probability 1/7, so the fixed points have expectation 7·(1/7) = 1. Position i holds the largest of the first i values with probability 1/i, so the maxima have expectation H₇ = 363/140. Linearity needs no independence.',source:MCS,page:'visualizations/probability.html'}),
  T('C2','probability','CLRS App. C',null,'Q','Three items are chosen from 10 labelled items. Count the choices when (a) order matters and items may repeat, (b) order matters and they may not, (c) order does not matter and they may not, (d) order does not matter and they may.',C2,{explain:'10³ strings; 10·9·8 three-permutations; C(10, 3) subsets; C(12, 3) multisets.',source:MCS,page:'visualizations/probability.html'}),
@@ -281,6 +301,9 @@ export const PLACEHOLDER={id:'L5',topic:'parallel',title:'Parallel algorithms: f
 export const MASTERY=[
  ['foundations','loop-invariant','state the insertion-sort loop invariant and show initialisation, maintenance and termination.'],
  ['foundations','recurrences','solve divide-and-conquer recurrences with the master theorem, a recursion tree or substitution.'],
+ ['summations','closed-forms','evaluate arithmetic, geometric, differentiated geometric, harmonic and telescoping sums in closed form.'],
+ ['summations','bounds','bound a sum by induction with a named constant, by its largest term, by splitting, and by a ratio bound with a geometric tail.'],
+ ['summations','integral','bracket a monotone sum between two integrals and use H_n = ln n + O(1) in a running-time bound.'],
  ['sorting','heaps','build a max-heap and run heapsort steps by hand.'],
  ['sorting','quicksort','partition an array and explain quicksort’s expected running time.'],
  ['sorting','linear-sorts','run counting sort and radix sort and explain why stability matters.'],
@@ -310,6 +333,8 @@ export const MASTERY=[
  ['amortized','methods','apply the aggregate, accounting and potential methods.'],
  ['parallel','work-span','compute work, span and Brent’s bound for a parallel algorithm.'],
  ['parallel','models','describe the PRAM memory models, matrix tiling and systolic arrays.'],
+ ['prefix','tree-scan','run the balanced-tree prefix computation by hand and state its O(n) work and O(log n) time.'],
+ ['prefix','pointer-jumping','rank a linked list by pointer jumping and explain why its O(n log n) work is not work-optimal.'],
  ['probability','counting','choose between strings, permutations, combinations and multisets, and bound C(n, k) between (n/k)^k and (en/k)^k.'],
  ['probability','independence','apply conditional probability and Bayes’s theorem, and give events that are pairwise but not mutually independent.'],
  ['probability','indicators','write a count as a sum of indicator random variables and find its expectation by linearity, without assuming independence.']
