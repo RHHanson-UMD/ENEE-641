@@ -21,7 +21,7 @@ publishes `site/` on pushes to `main`.
 
 ## Source precedence
 
-Lessons follow the topics and order of the course syllabus. Explanations, examples and figures are original work based on CLRS (2nd, 3rd or 4th edition) and the open sources listed on each page. Pages cite the CLRS chapter or section plus an open source and carry no dates or lecture numbers; the lesson order is set in `site/visualizations/course-sequence.js`. Independently authored practice is labeled as such.
+Lessons follow the topics and order of the course syllabus. Explanations, examples and figures are original work based on CLRS, 3rd edition, and the open sources listed on each page. Pages cite the CLRS chapter or section plus an open source and carry no dates or lecture numbers; the lesson order is set in `site/visualizations/course-sequence.js`. Independently authored practice is labeled as such.
 
 ## Figure provenance
 
