@@ -364,6 +364,21 @@
       "url": "https://rhhanson-umd.github.io/math/predicate-logic-quantifiers/",
       "title": "Predicates and quantifiers",
       "license": "See source"
+    },
+    {
+      "url": "https://www.cs.cmu.edu/~guyb/publications.html",
+      "title": "G. E. Blelloch, publications page (includes \"Prefix Sums and Their Applications\", CMU-CS-90-190)",
+      "license": "See source"
+    },
+    {
+      "url": "https://stats.libretexts.org/Bookshelves/Probability_Theory/Book%3A_Introductory_Probability_(Grinstead_and_Snell)",
+      "title": "Grinstead & Snell, Introduction to Probability (LibreTexts)",
+      "license": "See source"
+    },
+    {
+      "url": "https://forallx.openlogicproject.org/",
+      "title": "P. D. Magnus & J. Ichikawa-Jenkins et al., forall x: Calgary",
+      "license": "CC BY 4.0"
     }
   ]
 }
