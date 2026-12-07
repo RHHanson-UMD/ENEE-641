@@ -37,3 +37,10 @@ test('resources cover sources from all HTML pages and reject missing licence ent
 test('topic config edits update the index and study guide together',()=>{
  const topic=TOPIC_GROUPS[0].topics[0],old=topic.title;try{topic.title='A changed topic label';const changed=buildCourse(files,registry);assert.ok(changed.get('index.html').includes('<h3>A changed topic label</h3>'));assert.ok(changed.get('study-guide.html').includes('<h3>A changed topic label</h3>'));}finally{topic.title=old;}
 });
+
+test('visible navigation and study-page wording is neutral',()=>{
+ for(const [name,html] of files){const visible=plain(html.replace(/<!--[^]*?-->/g,'').replace(/<(head|script|style)\b[^>]*>[^]*?<\/\1>/gi,'')).replace(/\s+/g,' ');
+  assert.doesNotMatch(visible,/\b(?:the instructor|in class)\b/i,name);
+  assert.equal((visible.match(/\bthe course\b/gi)||[]).length,name==='resources.html'?1:0,name);
+ }
+});

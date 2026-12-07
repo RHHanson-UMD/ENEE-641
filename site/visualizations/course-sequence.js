@@ -60,7 +60,7 @@ export const TOPIC_GROUPS=[
         "id": "algorithmic-reasoning",
         "title": "Algorithmic reasoning",
         "href": "visualizations/foundations.html#growth",
-        "description": "Introduction, proof foundations and the course's algorithmic method"
+        "description": "Introduction, proof foundations and algorithmic methods"
       },
       {
         "id": "sorting-fundamentals",
