@@ -201,6 +201,21 @@ test('NP-completeness and approximation items checked from scratch',()=>{
  const tr=[x4.trimmed[0]];for(const y of [20,21,23,25,30,32,33,40,41,46].slice(1))if(y>tr.at(-1)*1.1)tr.push(y);assert.deepEqual(x4.trimmed,tr);
 });
 
+test('summations items by direct summation and exact fractions',()=>{
+ let lin=0;for(let k=5;k<=24;k++)lin+=4*k-3;let sq=0;for(let k=1;k<=12;k++)sq+=k*k;
+ assert.deepEqual(item('U1').answer,{linear:lin,squares:sq});
+ // Partial sums of (3/7)^k and k(3/7)^k converge to the stated fractions.
+ let g=0,d=0;for(let k=0;k<400;k++){g+=(3/7)**k;d+=k*(3/7)**k;}
+ const u2=item('U2').answer,val=s=>{const [a,b]=s.split('/').map(Number);return a/(b??1);};
+ assert.ok(Math.abs(val(u2.geometric)-g)<1e-12&&Math.abs(val(u2.differentiated)-d)<1e-12);assert.deepEqual(u2,{geometric:'7/4',differentiated:'21/16'});
+ let ex=0;for(let k=4;k<=15;k++)ex+=k*k;
+ assert.deepEqual(item('U3').answer,{lower:(15**3-3**3)/3,exact:ex,upper:(16**3-4**3)/3});
+ const u4=item('U4').answer;let k0=1;while((k0+1)**2*3>=k0**2*5)k0++;
+ assert.equal(u4.start,k0);assert.equal(u4.r,'15/16');
+ const a=k=>k*k*0.6**k;let tail=0;for(let k=k0;k<3000;k++)tail+=a(k);
+ assert.ok(Math.abs(val(u4.exactTail)-tail)<1e-9);assert.ok(Math.abs(val(u4.tailBound)-a(k0)*16)<1e-9);assert.ok(tail<=val(u4.tailBound));
+});
+
 test('amortized and parallel items by direct simulation',()=>{
  let bits=0,flips=0;for(let i=0;i<13;i++){const next=bits+1;flips+=(bits^next).toString(2).split('').filter(c=>c==='1').length;bits=next;}assert.equal(item('Z1').answer.flips,flips);assert.ok(flips<=item('Z1').answer.bound);
  const z2=item('Z2').answer;let size=0,num=0,phi=0;for(const r of z2){let c=1;if(num===size){c+=num;size=Math.max(1,2*size);}num++;const np=2*num-size;assert.equal(r.cost,c);assert.equal(r.amortized,c+np-phi);phi=np;}
@@ -208,6 +223,10 @@ test('amortized and parallel items by direct simulation',()=>{
  let st=0,cost=0;for(const op of [5,-3,2,-10,1]){if(op>0){st+=op;cost+=op;}else{const k=Math.min(-op,st);st-=k;cost+=k;}}assert.equal(item('Z3').answer.cost,cost);assert.ok(cost<=item('Z3').answer.bound);
  const l1=item('L1').answer;assert.equal(l1.additions,2*(16-1)+16);assert.equal(l1.depth,2*Math.log2(16)+1);
  assert.deepEqual(item('L2').answer,{lower:Math.max(240/8,12),upper:240/8+12});
+ // L6: list 3 → 6 → 1 → 5 → 2 → 4; d(i) is the number of nodes after i.
+ const order=[3,6,1,5,2,4],d=[];order.forEach((p,j)=>{d[p-1]=order.length-1-j;});
+ assert.deepEqual(item('L6').answer,{afterOne:d.map(x=>Math.min(2,x)),afterTwo:d.map(x=>Math.min(4,x))});
+ assert.deepEqual(item('L7').answer,{work:4*64-2,time:2*6+2,bound:(4*64-2)/8+14,doublingWork:64*6+1});
 });
 
 test('mastery checklist: unique ids, every topic covered, and lesson links exist',async()=>{
@@ -216,4 +235,20 @@ test('mastery checklist: unique ids, every topic covered, and lesson links exist
  for(const t of TOPICS){assert.ok(MASTERY.some(m=>m.topic===t.id),t.id);assert.ok(existsSync(new URL('../site/'+t.page,import.meta.url)),t.page);}
  for(const m of MASTERY)assert.match(m.text,/^I can [a-z]/);
  for(const x of ITEMS)if(x.page)assert.ok(existsSync(new URL('../site/'+x.page,import.meta.url)),x.id+' '+x.page);
+});
+
+test('probability: indicator expectations, counts and Bayes checked by enumeration',()=>{
+ // C1: enumerate all 7! permutations; average the fixed points and the left-to-right maxima as exact fractions.
+ let fixed=0,maxima=0,count=0;
+ for(const p of perms([1,2,3,4,5,6,7])){count++;fixed+=p.filter((v,i)=>v===i+1).length;let best=0;for(const v of p)if(v>best){best=v;maxima++;}}
+ const g=(a,b)=>b?g(b,a%b):a,frac=(a,b)=>{const d=g(a,b);return b/d===1?String(a/d):`${a/d}/${b/d}`;};
+ assert.deepEqual(item('C1').answer,{fixedPoints:frac(fixed,count),leftToRightMaxima:frac(maxima,count)});
+ assert.equal(item('C1').answer.leftToRightMaxima,'363/140');
+ // C2: list the selections of 3 from 10 directly.
+ let strings=0,permutations=0;const sets=new Set(),multisets=new Set();
+ for(let a=0;a<10;a++)for(let b=0;b<10;b++)for(let c=0;c<10;c++){strings++;if(a!==b&&b!==c&&a!==c){permutations++;sets.add([a,b,c].sort().join());}multisets.add([a,b,c].sort().join());}
+ assert.deepEqual(item('C2').answer,{strings,permutations,combinations:sets.size,multisets:multisets.size});
+ // C4: Bayes over 5000 equally weighted parts (1/50, 19/20 and 1/25 are all multiples of 1/5000).
+ const defective=100,flagD=defective*19/20,flagG=(5000-defective)/25;
+ assert.equal(item('C4').answer.answer,frac(flagD,flagD+flagG));assert.equal(item('C4').answer.flagged,frac(flagD+flagG,5000));
 });

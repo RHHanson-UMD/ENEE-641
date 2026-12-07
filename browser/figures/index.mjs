@@ -4,11 +4,12 @@ import {FIGURES_A} from './part-a.mjs';
 import {FIGURES_B} from './part-b.mjs';
 import {FIGURES_C} from './part-c.mjs';
 import {FIGURES_D} from './part-d.mjs';
+import {FIGURES_E} from './part-e.mjs';
 import {FIGURES_LOGIC} from './logic.mjs';
 
 /** All checks by page; a page's checks from several parts are concatenated. */
 export const FIGURES={};
-for(const part of [FIGURES_A,FIGURES_B,FIGURES_C,FIGURES_D,FIGURES_LOGIC])for(const [page,checks] of Object.entries(part))(FIGURES[page]??=[]).push(...checks);
+for(const part of [FIGURES_A,FIGURES_B,FIGURES_C,FIGURES_D,FIGURES_E,FIGURES_LOGIC])for(const [page,checks] of Object.entries(part))(FIGURES[page]??=[]).push(...checks);
 
 /** Pages whose checks cannot test a reset, because the page has no reset, source or preset control. */
 export const NO_RESET=[];
