@@ -169,8 +169,9 @@ test('NP-completeness and approximation items checked from scratch',()=>{
  assert.equal(item('N2').answer.answer,'A ≤p B');assert.deepEqual(item('N2').choices.filter(c=>c===item('N2').answer.answer).length,1);
  const lits=item('N3').answer.vertices;assert.equal(lits.length,3);assert.deepEqual(lits.map(s=>s.slice(0,2)),['C1','C2','C3']);
  const assign={x1:1,x2:1,x3:0};for(const s of lits){const neg=s.includes('¬'),v=s.match(/x\d/)[0];assert.equal(assign[v],neg?0:1,s+' is true');}
- const fe=[[0,2],[0,3],[0,5],[2,3],[2,5],[3,5],[0,1],[1,2],[1,4],[3,4]],cover=item('N4').answer.cover.map(l=>'abcdef'.indexOf(l));
- for(let u=0;u<6;u++)for(let v=u+1;v<6;v++)if(!fe.some(([a,b])=>(a===u&&b===v)||(a===v&&b===u)))assert.ok(cover.includes(u)||cover.includes(v),'complement edge '+u+v+' covered');
+ const fe=[[1,2],[1,4],[1,6],[2,4],[2,6],[4,6],[0,1],[0,2],[0,5],[2,3],[3,4],[5,6]],cover=item('N4').answer.cover.map(l=>'abcdefg'.indexOf(l));
+ assert.deepEqual(item('N4').answer.cover,['a','d','f']);
+ for(let u=0;u<7;u++)for(let v=u+1;v<7;v++)if(!fe.some(([a,b])=>(a===u&&b===v)||(a===v&&b===u)))assert.ok(cover.includes(u)||cover.includes(v),'complement edge '+u+v+' covered');
  assert.deepEqual(item('N5').answer.clauseCounts.map(c=>c>0),[true,true,true,true]);
  const x1=item('X1').answer;assert.equal(x1.cover,2*x1.optimum);
  const vc=[[0,1],[2,3],[4,5],[1,2],[1,6],[3,4],[5,6],[3,6]];let opt=99;for(const s of subsets(7))if(vc.every(([a,b])=>s.includes(a)||s.includes(b)))opt=Math.min(opt,s.length);assert.equal(x1.optimum,opt);
