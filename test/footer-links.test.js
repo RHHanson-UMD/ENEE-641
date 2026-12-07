@@ -1,5 +1,5 @@
 // Every page has one footer; it links to the portal's rights-review and takedown process exactly once, with the same wording,
-// and the References link points to the portal's resources page.
+// and References links resolve to the local Resources page.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -34,10 +34,10 @@ test('every page with a footer has the rights link exactly once, inside its foot
   assert.ok(footers >= 2, 'footers found');
 });
 
-test('References links go to the portal resources page', () => {
+test('References links go to the local course resources page', () => {
   for (const page of pages) {
     const html = readFileSync(page, 'utf8');
     assert.ok(!html.includes('https://rhhanson-umd.github.io/#resources'), page);
-    for (const [, href] of html.matchAll(/<a href="([^"]+)"[^>]*>References<\/a>/g)) assert.equal(href, 'https://rhhanson-umd.github.io/resources.html', page);
+    for (const [, href] of html.matchAll(/<a href="([^"]+)"[^>]*>References<\/a>/g)) assert.equal(new URL(href, 'https://example.test/'+page.slice(site.length)).pathname, '/resources.html', page);
   }
 });

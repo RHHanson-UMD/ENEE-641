@@ -1,0 +1,289 @@
+{
+  "sources": [
+    {
+      "url": "https://academiccatalog.umd.edu/graduate/courses/enee/",
+      "title": "UMD course listing",
+      "license": "See source"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/2%E2%80%933_tree",
+      "title": "Wikipedia, \"2–3 tree\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Activity_selection_problem",
+      "title": "Wikipedia, \"Activity selection problem\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Amortized_analysis",
+      "title": "Wikipedia, \"Amortized analysis\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Analysis_of_parallel_algorithms",
+      "title": "Wikipedia, \"Analysis of parallel algorithms\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Approximation_algorithm",
+      "title": "Wikipedia, \"Approximation algorithm\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/B-tree",
+      "title": "\"B-tree\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Bellman%E2%80%93Ford_algorithm",
+      "title": "Wikipedia, \"Bellman–Ford algorithm\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Biconnected_component",
+      "title": "Wikipedia, \"Biconnected component\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Big_O_notation",
+      "title": "Wikipedia, \"Big O notation\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Breadth-first_search",
+      "title": "Wikipedia, \"Breadth-first search\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Bridge_(graph_theory)",
+      "title": "\"Bridge (graph theory)\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Clique_problem",
+      "title": "Wikipedia, \"Clique problem\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Comparison_sort",
+      "title": "Wikipedia, \"Comparison sort\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Continuous_knapsack_problem",
+      "title": "Wikipedia, \"Continuous knapsack problem\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Counting_sort",
+      "title": "Wikipedia, \"Counting sort\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm",
+      "title": "Wikipedia, \"Dijkstra's algorithm\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Dynamic_programming",
+      "title": "Wikipedia, \"Dynamic programming\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Eulerian_path",
+      "title": "Wikipedia, \"Eulerian path\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm",
+      "title": "Wikipedia, \"Floyd–Warshall algorithm\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Hardware_acceleration",
+      "title": "Wikipedia, “Hardware acceleration”",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Hash_table",
+      "title": "Wikipedia, \"Hash table\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Huffman_coding",
+      "title": "Wikipedia, \"Huffman coding\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Insertion_sort",
+      "title": "Wikipedia, \"Insertion sort\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Interval_tree",
+      "title": "Wikipedia, \"Interval tree\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Johnson%27s_algorithm",
+      "title": "Wikipedia, \"Johnson's algorithm\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Knapsack_problem",
+      "title": "Wikipedia, \"Knapsack problem\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Kruskal%27s_algorithm",
+      "title": "Wikipedia, \"Kruskal's algorithm\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Linear_probing",
+      "title": "Wikipedia, \"Linear probing\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Longest_common_subsequence",
+      "title": "Wikipedia, \"Longest common subsequence\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Loop_nest_optimization",
+      "title": "Wikipedia, “Loop nest optimization”",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Master_theorem_(analysis_of_algorithms)",
+      "title": "Wikipedia, \"Master theorem (analysis of algorithms)\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Matrix_chain_multiplication",
+      "title": "Wikipedia, \"Matrix chain multiplication\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Median_of_medians",
+      "title": "Wikipedia, “Median of medians”",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/NP-completeness",
+      "title": "Wikipedia, \"NP-completeness\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Order_statistic_tree",
+      "title": "Wikipedia, \"Order statistic tree\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Parallel_breadth-first_search",
+      "title": "Parallel breadth-first search",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Parallel_RAM",
+      "title": "Wikipedia, \"Parallel RAM\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Potential_method",
+      "title": "Wikipedia, \"Potential method\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Prefix_sum",
+      "title": "Wikipedia, \"Prefix sum\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Prim%27s_algorithm",
+      "title": "Wikipedia, \"Prim's algorithm\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Quickselect",
+      "title": "Wikipedia, \"Quickselect\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Quicksort",
+      "title": "Wikipedia, \"Quicksort\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Radix_sort",
+      "title": "Wikipedia, \"Radix sort\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Red%E2%80%93black_tree",
+      "title": "Wikipedia, \"Red–black tree\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Set_cover_problem",
+      "title": "Wikipedia, \"Set cover problem\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Subset_sum_problem",
+      "title": "Wikipedia, \"Subset sum problem\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Systolic_array",
+      "title": "Wikipedia, \"Systolic array\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Tensor_Processing_Unit",
+      "title": "Wikipedia, “Tensor Processing Unit”",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Topological_sorting",
+      "title": "Wikipedia, \"Topological sorting\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Travelling_salesman_problem",
+      "title": "Wikipedia, \"Travelling salesman problem\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Vertex_cover",
+      "title": "Wikipedia, \"Vertex cover\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Von_Neumann_architecture",
+      "title": "Wikipedia, “Von Neumann architecture”",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+      "title": "Jeff Erickson, Algorithms, Chapter 6, Depth-First Search",
+      "license": "CC BY 4.0"
+    },
+    {
+      "url": "https://opendatastructures.org/",
+      "title": "Pat Morin, Open Data Structures, Chapter 6, Binary Trees",
+      "license": "CC BY 2.5"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/clique/",
+      "title": "Cliques and verification",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/sat-subset-sum/",
+      "title": "From 3-CNF-SAT to subset sum",
+      "license": "See source"
+    }
+  ]
+}

@@ -43,12 +43,17 @@ test('the reference sheet stays short enough to print in at most six pages',()=>
  assert.ok(chars<6*4500,'reference text is '+chars+' characters');
 });
 
-test('the page wires the module, sections, print styles and the shared header and footer',()=>{
+test('review, reference and mastery keep their own controls and shared navigation',()=>{
  assert.match(html,/<script type="module">import\{init\}from'\.\/reviews\/review-page\.js';init\(\);<\/script>/);
- for(const id of ['practice','reference','mastery','rv-topics','rv-new','rv-show','rv-solution','rv-right','rv-wrong','rv-tally','ref-body','ref-print','mastery-list','mastery-count','mastery-clear'])assert.match(html,new RegExp(`id="${id}"`),id);
- assert.match(html,/@media print\{[^]*#practice[^]*display:none/);assert.match(html,/ENEE-641-mastery-v1/);
- assert.match(html,/<header class="site-header">/);assert.match(html,/aria-current="page">Review</);
- const index=readFileSync(new URL('../site/index.html',import.meta.url),'utf8');assert.match(index,/href="\.\/review\.html"/);
+ for(const id of ['practice','reference','mastery','rv-topics','rv-new','rv-show','rv-solution','rv-right','rv-wrong','rv-tally'])assert.match(html,new RegExp(`id="${id}"`),id);
+ assert.doesNotMatch(html,/id="ref-body"|id="mastery-list"/);
+ const reference=readFileSync(new URL('../site/reference.html',import.meta.url),'utf8');
+ const mastery=readFileSync(new URL('../site/mastery.html',import.meta.url),'utf8');
+ assert.match(reference,/id="ref-print"/);assert.match(reference,/window.print/);
+ assert.match(mastery,/id="mastery-clear"/);assert.match(mastery,/id="ref-print"/);assert.match(mastery,/reviews\/mastery-page.js/);
+ for(const m of MASTERY)assert.match(mastery,new RegExp(`data-mastery="${m.id}"`));
+ assert.match(html,/<header class="site-header">/);assert.match(html,/aria-current="page">Mixed review</);
+ assert.match(html,/location.replace/);assert.match(html,/href="mastery.html"/);
 });
 
 test('init builds every section against a small DOM and saves ticks under the key',()=>{
