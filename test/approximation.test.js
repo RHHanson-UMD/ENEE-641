@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {distance,tourCost,metricTsp,setCover,trim,exactSubsetSum,approxSubsetSum} from '../site/visualizations/approximation-engine.js';
+import {readFileSync} from "node:fs";
 import {trimDefault,subsetSumDefault} from '../site/visualizations/ch35-default-examples.js';
 test('metric TSP: square gives optimal tour and 2-approx bound',()=>{
  const r=metricTsp([[0,0],[2,0],[2,2],[0,2]]);
@@ -36,3 +37,13 @@ test('subset-sum FPTAS: exhaustive oracle on small instances',()=>{
  }
 });
 test('invalid epsilon rejected',()=>assert.throws(()=>approxSubsetSum([1,2],3,0)));
+test("approximation lab: core order, then one collapsed Beyond the core section holding the other interactives",()=>{
+ const html=readFileSync(new URL("../site/visualizations/approximation-lab.html",import.meta.url),"utf8");
+ const at=s=>{const i=html.indexOf(s);assert.ok(i>=0,s);return i;};
+ assert.ok(at("id=\"vertex-cover-core\"")<at("id=\"ratio\"")&&at("id=\"ratio\"")<at("id=\"tsp\"")&&at("id=\"tsp\"")<at("Theorem 35.2 (CLRS 3e)")&&at("Theorem 35.2 (CLRS 3e)")<at("<details id=\"beyond\""));
+ const open=at("<details id=\"beyond\""),close=html.indexOf("</details>",open);
+ assert.equal((html.match(/<details\b/g)||[]).length,1);assert.ok(!/<details[^>]*\bopen\b/.test(html));
+ assert.match(html.slice(open,close),/<summary><h2>Beyond the core<\/h2><\/summary>/);
+ for(const id of ["cover","set-next","subset","epsilon","trim-example"]){const i=at("id=\""+id+"\"");assert.ok(i>open&&i<close,id);}
+ assert.ok(html.indexOf("<section",close)<0,"no section after Beyond the core");
+});
