@@ -48,7 +48,8 @@ test('the sweep finds pages with figures, and none of them is also checked by an
  expect(PAGES.filter(p=>COVERED.has(p))).toEqual([]);
 });
 
-// Waits for the redraw after a change. Actions dispatch the click in the page so a sticky header cannot block them.
+// Waits for the redraw after a change. Actions set values and dispatch clicks in the page, as a user's change would,
+// so a sticky header or an actionability wait cannot stall them.
 const settle=async page=>{await page.waitForLoadState('networkidle',{timeout:10_000}).catch(()=>{});await page.waitForTimeout(200);};
 const within=(p,ms,what)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error(`${what} took over ${ms/1000} s`)),ms))]);
 const press=(page,i)=>page.locator('main button').nth(i).evaluate(b=>b.click(),null,{timeout:5_000});
@@ -81,7 +82,7 @@ const states=async page=>{
   preset:b.hasAttribute('data-preset')||!!b.closest('.preset, .presets')||b.classList.contains('preset')||[...(b.closest('fieldset')?.querySelectorAll(':scope > legend')??[])].some(l=>/preset/i.test(l.textContent))})).filter(b=>b.preset));
  const out=[['default',async()=>{}]];
  for(const s of selects.filter(s=>s.usable))for(const o of s.options.filter(o=>o.value!==s.value))
-  out.push([`select #${s.id} = "${o.label}"`,async()=>{await page.locator('main select').nth(s.i).selectOption(o.value,{timeout:5_000});}]);
+  out.push([`select #${s.id} = "${o.label}"`,()=>page.locator('main select').nth(s.i).evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));},o.value,{timeout:5_000})]);
  for(const b of presets)out.push([`preset "${b.label}"`,()=>press(page,b.i)]);
  return out;
 };
