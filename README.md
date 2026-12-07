@@ -57,8 +57,8 @@ Automated checks don't replace a human accessibility review.
 
 ## Live site verification
 
-A green deploy does not prove the public site is current, so `.github/workflows/live.yml` checks the site
-itself after every successful "Deploy GitHub Pages" run on `main`, and on manual dispatch. `scripts/verify-live.mjs`
+A green deploy does not prove the public site is current, so the `verify-live` job in
+`.github/workflows/deploy.yml` checks the site itself once the `deploy` job has finished on `main`. `scripts/verify-live.mjs`
 requests every page in `site/` under the course's base path and requires HTTP 200 and a byte-for-byte match with
 the deployed commit's copy. It retries for about five minutes while the Pages CDN catches up. If `main` has moved
 on, a later run checks the newer deploy, so a mismatch there is reported as a notice rather than a failure. It uses
