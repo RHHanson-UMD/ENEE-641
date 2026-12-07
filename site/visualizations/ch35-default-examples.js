@@ -1,12 +1,12 @@
 /**
  * Default examples for the Chapter 35 lessons (vertex cover, metric TSP, set cover, SUBSET-SUM and TRIM).
- * Each is an original instance in the style of the figure or example in CLRS Chapter 35, from CLRS, Introduction to Algorithms, 2nd ed.: similar in size
+ * Each is an original instance in the style of the figure or example in CLRS Chapter 35, from CLRS, Introduction to Algorithms, 3rd ed.: similar in size
  * and shape, so the same idea shows, but with this project's own data and layout. Expected values are
  * recomputed from these data by the tests.
  */
-export const SOURCE_BOOK = 'Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed.';
+export const SOURCE_BOOK = 'Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 3rd ed.';
 export const SOURCE_DECK = 'CLRS Chapter 35';
-const style = ref => 'Original example in the style of CLRS 2nd ed., ' + ref;
+const style = ref => 'Original example in the style of CLRS 3e, ' + ref;
 
 export const vertexCoverDefault = {
   id: 'original-vertex-cover',

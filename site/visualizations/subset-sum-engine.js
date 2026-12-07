@@ -1,10 +1,10 @@
 /** Executable model of the 3-CNF-SAT to SUBSET-SUM construction, on an original example in the style of
- * CLRS Fig. 34.19: this project's own four-clause formula over three variables. The seven decimal places encode
+ * CLRS 3e, §34.5.5: this project's own four-clause formula over three variables. The seven decimal places encode
  * x1,x2,x3,C1,C2,C3,C4, and the digit rows are derived from the clause literals below. No carries occur. */
 // Each clause lists its literals: +i is x_i, -i is NOT x_i.
 export const LITERALS=[[1,2,-3],[1,-2,3],[1,-2,-3],[-1,2,-3]];
 export const DEFAULT_ASSIGNMENT=[1,0,0];
-export const PROVENANCE='Original example in the style of CLRS Fig. 34.19';
+export const PROVENANCE='Original example in the style of CLRS 3e, §34.5.5';
 export const TARGET='111'+'4'.repeat(LITERALS.length);
 export const CLAUSES=LITERALS.map(c=>a=>c.some(l=>(a[Math.abs(l)-1]===1)===(l>0)));
 export const FORMULAS=LITERALS.map(c=>c.map(l=>(l>0?'':'NOT ')+'x'+Math.abs(l)).join(' OR '));

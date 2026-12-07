@@ -5,7 +5,7 @@ import {figureGraphs,validateUndirected,complementEdges,analyzeComplementCover,f
 test('default graph: an original seven-vertex example in the style of Figure 34.15',()=>{
  const g=figureGraphs.default,result=analyzeComplementCover(g,g.initialClique);
  assert.equal(g.id,'original-clique-cover');
- assert.match(g.provenance,/^Original example in the style of CLRS 2nd ed\., Fig\. 34\.15/);
+ assert.match(g.provenance,/^Original example in the style of CLRS 3e, Fig\. 34\.15$/);
  assert.equal(validateUndirected(g),true);
  assert.equal(g.labels.length,7);assert.equal(g.edges.length,12);
  assert.equal(result.clique,true);assert.equal(result.cover,true);

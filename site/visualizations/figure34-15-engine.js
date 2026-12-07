@@ -1,5 +1,5 @@
 /**
- * Default: an original six-vertex graph in the style of CLRS 2nd ed. Figure 34.15
+ * Default: an original seven-vertex graph in the style of CLRS 3e, Figure 34.15
  * (CLRS Chapter 34).
  * All graphs and SVG drawing here are this project's own.
  */
@@ -7,7 +7,7 @@ export const figureGraphs = {
  default:{
   id:'original-clique-cover',
   label:'Default — original seven-vertex graph in the style of Fig. 34.15',
-  provenance:'Original example in the style of CLRS 2nd ed., Fig. 34.15',
+  provenance:'Original example in the style of CLRS 3e, Fig. 34.15',
   labels:['a','b','c','d','e','f','g'],
   // K4 {b,c,e,g}, plus six edges through a, d and f (triangles {a,b,c} and {c,d,e} sit beside it).
   edges:[[1,2],[1,4],[1,6],[2,4],[2,6],[4,6],[0,1],[0,2],[0,5],[2,3],[3,4],[5,6]],

@@ -1,5 +1,5 @@
 /**
- * The reduction tree: the structure of CLRS 2nd ed. Figure 34.13, with
+ * The reduction tree: the structure of CLRS 3e, Figure 34.13, with
  * theorem numbers from CLRS 3e. Original layout, not copied textbook artwork.
  *
  * Other scenarios are deliberately abstract DAGs. They do NOT claim
@@ -9,7 +9,7 @@ export const scenarios = {
   source: {
     id: 'clrs-34-13',
     title: 'The reduction tree (structure of Figure 34.13)',
-    provenance: 'Standard reduction chain, as in CLRS 2nd ed., Fig. 34.13; open proofs in Erickson, Algorithms, Ch. 12 (CC BY 4.0); original layout',
+    provenance: 'Standard reduction chain, as in CLRS 3e, Fig. 34.13; open proofs in Erickson, Algorithms, Ch. 12 (CC BY 4.0); original layout',
     nodes: [
       {id:'circuit',label:'CIRCUIT-SAT',x:90,y:185,tag:'Th. 34.7'},
       {id:'sat',label:'SAT',x:255,y:185,tag:'Th. 34.9'},

@@ -1,11 +1,11 @@
 // Original 3-CNF examples for teaching Chapter 34 reductions; not copied textbook data or diagrams.
 const l=(variable,positive)=>({variable,positive});
-/** Default: an original satisfiable formula in the style of CLRS 2nd ed. Fig. 34.14 (CLRS Chapter 34): three clauses over three variables. Geometry is rendered by the page. */
+/** Default: an original satisfiable formula in the style of CLRS 3e, §34.5.1 (CLRS Chapter 34): three clauses over three variables. Geometry is rendered by the page. */
 export const formulaExamples={
   default:{
     id:'original-3cnf',
-    label:'Default — original formula in the style of Fig. 34.14',
-    provenance:'Original example in the style of CLRS 2nd ed., Fig. 34.14',
+    label:'Default — original formula in the style of §34.5.1',
+    provenance:'Original example in the style of CLRS 3e, §34.5.1',
     assignment:[1,1,0],
     preferredLiteralIndices:[1,0,0],
     clauses:[
@@ -17,7 +17,7 @@ export const formulaExamples={
   practice:{
     id:'practice-3cnf',
     label:'Practice — alternative satisfiable 3-CNF',
-    provenance:'Independently authored 3-CNF formula; not Figure 34.14',
+    provenance:'Independently authored 3-CNF formula; not the CLRS §34.5.1 example',
     assignment:[0,0,0],
     clauses:[
       [l(0,true),l(1,false),l(2,true)],
@@ -28,7 +28,7 @@ export const formulaExamples={
   impossible:{
     id:'practice-unsatisfiable',
     label:'Practice — contradictory clauses (UNSAT)',
-    provenance:'Independently authored repeated-literal counterexample; not Figure 34.14',
+    provenance:'Independently authored repeated-literal counterexample; not the CLRS §34.5.1 example',
     assignment:[0,1,0],
     clauses:[
       [l(0,true),l(0,true),l(0,true)],

@@ -1,15 +1,15 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import{widgetEdges,widgetPath,WIDGET_PRACTICE,widgetRequirement,isVertexCover,DEFAULT_COVER,PRACTICE_COVERS,buildCoverToHamiltonian,coverWitness,verifyHamiltonian,DEFAULT_TSP,PRACTICE_TSP,tourCost,tspOptimum}from '../site/visualizations/hamiltonian-figures-engine.js';
 const key=(a,b)=>[a,b].sort().join(':');
-test('Figure 34.16 precise 12-node gadget, four cross edges and allowed traversals',()=>{
+test('§34.5.3 widget: precise 12-node gadget, four cross edges and allowed traversals',()=>{
  const edges=widgetEdges(),set=new Set(edges.map(([a,b])=>key(a,b)));
  assert.equal(edges.length,14);assert.equal(set.size,14);
  for(const side of ['L','R']){const full=widgetPath('e0',side,true),half=widgetPath('e0',side,false);
  assert.equal(full.length,12);assert.equal(new Set(full).size,12);assert.equal(half.length,6);
  for(const path of [full,half])for(let i=1;i<path.length;i++)assert.ok(set.has(key(path[i-1],path[i])),'Invalid gadget traversal '+path[i-1]+' -> '+path[i]);}
 });
-test('Figure 34.17-style default: five vertices, four edges, k=2, cover {q,r} and a 50-vertex cycle',()=>{
- assert.match(DEFAULT_COVER.provenance,/^Original example in the style of CLRS 2nd ed\., Fig\. 34\.17/);
+test('§34.5.3-style cover default: five vertices, four edges, k=2, cover {q,r} and a 50-vertex cycle',()=>{
+ assert.match(DEFAULT_COVER.provenance,/^Original example in the style of CLRS 3e, §34\.5\.3$/);
  assert.equal(DEFAULT_COVER.vertices.length,5);assert.equal(DEFAULT_COVER.edges.length,4);
  // Degrees 1, 2 and 3 all occur, for the walkthrough by degree.
  const deg=Object.fromEntries(DEFAULT_COVER.vertices.map(x=>[x,DEFAULT_COVER.edges.filter(e=>e.includes(x)).length]));
@@ -30,8 +30,8 @@ test('all source k-subsets satisfy witness iff cover; two original practice grap
  assert.equal(coverWitness(ins,chosen).valid,isVertexCover(ins.vertices,ins.edges,chosen),'Cover equivalence '+ins.name+' '+chosen);}
  assert.equal(coverWitness(ins,ins.cover).valid,true);}
 });
-test('Figure 34.18-style default: complete 4-city graph, optimum 10 via a diagonal, and two practice optima',()=>{
- assert.match(DEFAULT_TSP.provenance,/^Original example in the style of CLRS 2nd ed\., Fig\. 34\.18/);
+test('§34.5.4-style tour default: complete 4-city graph, optimum 10 via a diagonal, and two practice optima',()=>{
+ assert.match(DEFAULT_TSP.provenance,/^Original example in the style of CLRS 3e, §34\.5\.4$/);
  assert.equal(DEFAULT_TSP.edges.length,6);
  const best=tspOptimum(DEFAULT_TSP).best;
  assert.equal(best.cost,DEFAULT_TSP.expectedOptimum);assert.equal(tourCost(DEFAULT_TSP,['p','r','q','s']),10);
@@ -47,7 +47,7 @@ test('Figure 34.18-style default: complete 4-city graph, optimum 10 via a diagon
 test('figure graph model rejects duplicate source edges',()=>{
  assert.throws(()=>buildCoverToHamiltonian({vertices:['a','b'],edges:[['a','b'],['b','a']],k:1}));
 });
-test('Figure 34.16 oracle: exactly three ways to cover the gadget with paths between its end vertices',()=>{
+test('§34.5.3 widget oracle: exactly three ways to cover the gadget with paths between its end vertices',()=>{
  const adj=new Map();for(const[a,b]of widgetEdges())for(const[x,y]of[[a,b],[b,a]]){if(!adj.has(x))adj.set(x,[]);adj.get(x).push(y);}
  const ends=['e0:L1','e0:L6','e0:R1','e0:R6'],paths=[];
  const dfs=(p,seen)=>{const last=p.at(-1);if(p.length>1&&ends.includes(last)&&p[0]<last)paths.push(p.slice());for(const n of adj.get(last))if(!seen.has(n)){seen.add(n);p.push(n);dfs(p,seen);p.pop();seen.delete(n);}};
@@ -59,7 +59,7 @@ test('Figure 34.16 oracle: exactly three ways to cover the gadget with paths bet
  assert.equal(covers.size,3);assert.deepEqual([...covers].sort(),[...required].sort());
  assert.deepEqual(widgetRequirement(['a','b'],[]),{kind:'none',paths:[]});
 });
-test('Figure 34.16 practice scenarios: two original instances and a boundary case agree with the full reduction',()=>{
+test('§34.5.3 widget practice scenarios: two original instances and a boundary case agree with the full reduction',()=>{
  assert.deepEqual(WIDGET_PRACTICE.map(x=>widgetRequirement(x.edge,x.cover).kind),['v','both','none']);
  assert.equal(new Set(WIDGET_PRACTICE.map(x=>x.name)).size,WIDGET_PRACTICE.length);
  for(const ex of WIDGET_PRACTICE){

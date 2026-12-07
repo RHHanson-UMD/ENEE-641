@@ -1,7 +1,7 @@
 /**
- * Lessons for CLRS Chapter 34: CLRS 2nd-edition
- * Figs 34.16, 34.17 and 34.18. The 34.16 edge gadget is the standard
- * construction; the default instances for 34.17 and 34.18 are original examples in the style of those figures.
+ * Lessons for CLRS 3e Chapter 34: the widget and VERTEX-COVER to HAM-CYCLE
+ * construction (§34.5.3) and a weighted TSP tour (§34.5.4). The edge widget is the standard
+ * construction; the default cover and tour instances are original examples in the style of those sections.
  * No copyrighted artwork; all drawing coordinates are supplied by the caller.
  */
 const edgeKey=(a,b)=>a<b?a+'|'+b:b+'|'+a;
@@ -23,7 +23,7 @@ export function widgetPath(id='e0',start='L',full=true){
 export function isVertexCover(vertices,edges,chosen){
  const set=new Set(chosen);return [...set].every(x=>vertices.includes(x))&&edges.every(([u,v])=>set.has(u)||set.has(v));
 }
-export const DEFAULT_COVER={vertices:['p','q','r','s','t'],edges:[['p','q'],['q','r'],['r','s'],['q','t']],cover:['q','r'],k:2,name:'Path p–q–r–s with pendant t on q',styleOf:'Fig. 34.17',provenance:'Original example in the style of CLRS 2nd ed., Fig. 34.17'};
+export const DEFAULT_COVER={vertices:['p','q','r','s','t'],edges:[['p','q'],['q','r'],['r','s'],['q','t']],cover:['q','r'],k:2,name:'Path p–q–r–s with pendant t on q',styleOf:'§34.5.3',provenance:'Original example in the style of CLRS 3e, §34.5.3'};
 export const PRACTICE_COVERS=[
  {vertices:['a','b','c','d'],edges:[['a','b'],['b','c'],['c','d']],cover:['b','c'],k:2,name:'Path of four vertices'},
  {vertices:['a','b','c'],edges:[['a','b'],['b','c'],['a','c']],cover:['a','b'],k:2,name:'Triangle graph'}
@@ -61,7 +61,7 @@ export function verifyHamiltonian(graph,cycle){
  const e=new Set(graph.edges.map(([u,v])=>edgeKey(u,v)));
  return cycle.slice(1).every((p,i)=>e.has(edgeKey(cycle[i],p)));
 }
-export const DEFAULT_TSP={labels:['p','q','r','s'],edges:[['p','q',3],['q','r',2],['r','s',4],['s','p',2],['p','r',5],['q','s',1]],expectedOptimum:10,name:'Four cities, optimum uses a diagonal',styleOf:'Fig. 34.18',provenance:'Original example in the style of CLRS 2nd ed., Fig. 34.18'};
+export const DEFAULT_TSP={labels:['p','q','r','s'],edges:[['p','q',3],['q','r',2],['r','s',4],['s','p',2],['p','r',5],['q','s',1]],expectedOptimum:10,name:'Four cities, optimum uses a diagonal',styleOf:'§34.5.4',provenance:'Original example in the style of CLRS 3e, §34.5.4'};
 export const PRACTICE_TSP=[
  {labels:['a','b','c','d'],edges:[['a','b',2],['b','c',3],['c','d',2],['d','a',3],['a','c',5],['b','d',5]],name:'Square with costly diagonals'},
  {labels:['a','b','c','d'],edges:[['a','b',1],['b','c',1],['c','d',1],['d','a',10],['a','c',2],['b','d',2]],name:'Uneven complete graph'}
@@ -79,8 +79,8 @@ export function tspOptimum(example){
 }
 
 /**
- * Original practice scenarios for the Figure 34.16 gadget, built on the two practice graphs of the
- * Figure 34.17 explorer. Each names one edge (u,v) of a graph and a selection of vertices; the gadget's
+ * Original practice scenarios for the §34.5.3 widget, built on the two practice graphs of the
+ * cover-construction explorer. Each names one edge (u,v) of a graph and a selection of vertices; the gadget's
  * left side belongs to u and its right side to v.
  */
 export const WIDGET_PRACTICE=[

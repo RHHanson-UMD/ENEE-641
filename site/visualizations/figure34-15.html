@@ -17,12 +17,12 @@ svg{width:100%;background:#101e34;border-radius:11px}output{display:block;border
 <header class="site-header"><div class="container nav-row"><a class="brand" href="../">ENEE 641 / Learning Lab</a><nav class="site-nav"><a href="../">Course home</a><a href="#proof">Proof</a></nav><div class="nav-actions"><button class="theme-button" id="theme-toggle" aria-label="Toggle theme">&#9790;</button></div></div></header>
 <main class="lab" id="main"><div class="section-label">CHAPTER 34 / NP-COMPLETENESS / GRAPH COMPLEMENT</div>
 <h1>Figure 34.15 — Clique becomes vertex cover.</h1>
-<p>Original example in the style of Cormen, Leiserson, Rivest &amp; Stein, <em>Introduction to Algorithms</em>, 2nd ed., <strong>Figure 34.15</strong>; CLRS Chapter 34. The default is this site's own seven-vertex graph with a four-vertex clique, drawn in an original layout.</p>
+<p>Original example in the style of Cormen, Leiserson, Rivest &amp; Stein, <em>Introduction to Algorithms</em>, 3rd ed., <strong>Figure 34.15</strong>; CLRS Chapter 34. The default is this site's own seven-vertex graph with a four-vertex clique, drawn in an original layout.</p>
 <p class="note"><strong>Notation.</strong> G(V,E) is undirected with n = |V| and m = |E|; the complement Ḡ joins exactly the pairs that G does not. K is a proposed clique of size k, and the reduction maps ⟨G,k⟩ to ⟨Ḡ, n − k⟩. Bounds use O, and theorem numbers are those of CLRS 3e. A clique has every pair adjacent; a vertex cover touches every edge; the <a href="./clique-cover.html#definitions">definitions page</a> sets them side by side.</p>
 <section class="panel"><div class="controls"><label for="example">Example</label>
 <select id="example"><option value="default">Default (original, 7 vertices)</option><option value="pendant">Practice — triangle with pendant</option><option value="cycle">Practice — four-cycle</option></select>
 <button type="button" id="source-reset">Reset to default example</button>
-</div><p id="provenance">Original example in the style of CLRS 2nd ed., Fig. 34.15</p>
+</div><p id="provenance">Original example in the style of CLRS 3e, Fig. 34.15</p>
 <h2>Select vertices as a proposed clique in G</h2>
 <div id="vertex-checks" class="checkboxes" role="group" aria-label="Proposed clique vertex selection"></div>
 <div class="controls">
@@ -45,7 +45,7 @@ svg{width:100%;background:#101e34;border-radius:11px}output{display:block;border
 <p>This is CLRS Theorem 34.12. Building the complement examines all n(n−1)/2 pairs of vertices, so the map takes O(n²) time.</p>
 <p>The default example has clique {b, c, e, g} and complement cover {a, d, f}. The two alternative graphs are original practice cases. A candidate that is not a clique gives a complement candidate that is not a cover: experiment by unchecking and checking vertices.</p>
 <p><strong>Pitfall: k need not be the maximum.</strong> In the default graph, {a, b, c} is also a clique, of size 3, so {d, e, f, g} is a vertex cover of size 4 in the complement. The equivalence holds for every k, not only for a largest clique and a smallest cover. Also keep clique and independent set apart: K is a clique in G and an independent set in the complement.</p>
-<p>See also <a href="./clique-cover.html">Figure 34.14: 3-CNF-SAT → CLIQUE</a> and <a href="./reductions-map.html">Figure 34.13: reduction map</a>.</p>
+<p>See also <a href="./clique-cover.html">§34.5.1: 3-CNF-SAT → CLIQUE</a> and <a href="./reductions-map.html">Figure 34.13: reduction map</a>.</p>
 </section><!-- lesson-sequence --><nav class="lesson-sequence" aria-label="Lesson sequence"><span>Builds on: <a href="./clique-cover.html" rel="prev">3-CNF-SAT to CLIQUE to VERTEX-COVER</a></span><span>Next: <a href="./hamiltonian-figures.html" rel="next">Vertex cover, Hamiltonian cycle and TSP</a></span></nav><!-- /lesson-sequence -->
 </main><footer><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">RH<span>.</span></span><span>Independent educational project.<br>Not an official University of Maryland website.</span></div><div class="footer-links"><a href="../">ENEE 641</a><a href="https://rhhanson-umd.github.io/">All courses</a><a href="https://rhhanson-umd.github.io/resources.html">References</a><a href="https://github.com/RHHanson-UMD/ENEE-641">GitHub</a><a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/blob/main/docs/RIGHTS.md" rel="noopener noreferrer">Rights &amp; takedown</a></div></div></footer>
 <script type="module">
