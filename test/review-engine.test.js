@@ -193,6 +193,10 @@ test('amortized and parallel items by direct simulation',()=>{
  let st=0,cost=0;for(const op of [5,-3,2,-10,1]){if(op>0){st+=op;cost+=op;}else{const k=Math.min(-op,st);st-=k;cost+=k;}}assert.equal(item('Z3').answer.cost,cost);assert.ok(cost<=item('Z3').answer.bound);
  const l1=item('L1').answer;assert.equal(l1.additions,2*(16-1)+16);assert.equal(l1.depth,2*Math.log2(16)+1);
  assert.deepEqual(item('L2').answer,{lower:Math.max(240/8,12),upper:240/8+12});
+ // L6: list 3 → 6 → 1 → 5 → 2 → 4; d(i) is the number of nodes after i.
+ const order=[3,6,1,5,2,4],d=[];order.forEach((p,j)=>{d[p-1]=order.length-1-j;});
+ assert.deepEqual(item('L6').answer,{afterOne:d.map(x=>Math.min(2,x)),afterTwo:d.map(x=>Math.min(4,x))});
+ assert.deepEqual(item('L7').answer,{work:4*64-2,time:2*6+2,bound:(4*64-2)/8+14,doublingWork:64*6+1});
 });
 
 test('mastery checklist: unique ids, every topic covered, and lesson links exist',async()=>{

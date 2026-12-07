@@ -79,7 +79,7 @@ test('generated content is up to date (run node scripts/build-sequence.mjs)',()=
 });
 
 test('review topics and the Midterm II explorer list follow the progression',()=>{
- assert.deepEqual(TOPICS.map(t=>t.id),['foundations','sorting','hashing','trees','augmented','dp','greedy','mst','amortized','graphs','paths','np','approx','parallel']);
+ assert.deepEqual(TOPICS.map(t=>t.id),['foundations','sorting','hashing','trees','augmented','dp','greedy','mst','amortized','graphs','paths','np','approx','parallel','prefix']);
  const e2=read('reviews/exam-2.html'),order=SEQUENCE.map(x=>x.page);
  const links=[...e2.matchAll(/<a href="\.\.\/visualizations\/([\w-]+\.html)">/g)].map(m=>m[1]);
  assert.ok(links.length>=6);

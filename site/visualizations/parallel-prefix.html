@@ -1,0 +1,208 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parallel Prefix Sums, Pointer Jumping and List Ranking | ENEE 641</title><link rel="stylesheet" href="../assets/styles.css"><script defer src="../assets/course.js"></script><style>
+.lab{max-width:1080px;margin:auto;padding:35px 20px 90px}.lab h1{font:700 clamp(32px,5vw,52px)/1.12 'Space Grotesk',sans-serif}.lab p,.lab li{line-height:1.65;color:var(--muted)}.panel{background:var(--surface);border:1px solid var(--line);padding:23px;border-radius:14px;margin:20px 0}
+.controls{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin:14px 0}.controls label{font-size:14px;color:var(--muted)}.controls input,.controls select,.actions button{border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);padding:9px 10px;font:inherit;max-width:100%}.controls input[type=text]{width:min(300px,100%)}.controls input[type=number]{width:6.5em}.controls input[type=range]{width:min(260px,100%)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.actions button:hover{border-color:var(--mint)}.actions button:focus-visible,.controls select:focus-visible,.controls input:focus-visible{outline:3px solid var(--mint)}
+.result{white-space:pre-wrap;overflow-wrap:anywhere;display:block;border-radius:10px;background:var(--surface2);padding:14px;margin:12px 0;color:var(--ink)}.fine{font-size:12px!important;color:var(--faint)!important}.lab a{text-decoration:underline}
+.code{background:var(--surface2);color:var(--ink);border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}
+.fig{display:block;width:100%;height:auto;background:var(--surface2);border-radius:10px;margin:12px 0}.fig text{fill:var(--ink);font:13px ui-monospace,SFMono-Regular,Menlo,monospace}.fig .lbl{fill:var(--muted);font-size:12px}.fig .edge{stroke:var(--line);stroke-width:2;fill:none}.fig .node{fill:var(--surface);stroke:var(--faint);stroke-width:1.5}.fig .node.active{fill:var(--mint);stroke:var(--mint)}.fig text.on{fill:var(--bg);font-weight:700}.fig .grid{stroke:var(--line);stroke-width:1}.fig .axis{stroke:var(--faint);stroke-width:1}
+.fig .s-tree{stroke:var(--mint);stroke-width:2;fill:none}.fig .s-dbl{stroke:var(--warm);stroke-width:2;fill:none;stroke-dasharray:7 5}.fig .m-tree{fill:var(--mint);stroke:var(--surface2);stroke-width:2}.fig .m-dbl{fill:var(--warm);stroke:var(--surface2);stroke-width:2}.fig .sel{stroke:var(--violet);stroke-width:2;stroke-dasharray:3 4}
+.fig .ptr{stroke:var(--violet);stroke-width:1.8;fill:none}.fig .ptr.moved{stroke:var(--mint);stroke-width:2.4}.fig .arrow{fill:var(--violet)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:8px 0 0}.legend span{display:inline-flex;align-items:center;gap:6px}.sw{display:inline-block;width:22px;height:0;border-top:3px solid var(--mint)}.sw.dbl{border-top:3px dashed var(--warm)}
+.sched{border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}.sched th,.sched td{border:1px solid var(--line);padding:5px 10px;text-align:right}.table-wrap{overflow-x:auto;max-height:320px;overflow-y:auto}.goals{display:grid;gap:4px 24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.pitfall{margin:8px 0}@media(max-width:600px){.lab{padding:26px 14px 65px}.panel{padding:15px}}
+</style></head><body><a class="skip-link" href="#main">Skip to content</a><!-- site-nav --><header class="site-header"><div class="container nav-row"><div class="brand"><a class="brand-mark" href="https://rhhanson-umd.github.io/" aria-label="RHH. Learning Lab home: all courses">RHH<span>.</span></a><a class="brand-label" href="../index.html"><strong>ENEE 641</strong><small>Learning Lab · RHHanson / UMD</small></a></div><nav class="site-nav" aria-label="Primary"><a href="../index.html#topics">Topics</a><a href="../study-guide.html">Study guide</a><a href="../resources.html">Resources</a><a href="../search.html">Search</a><a href="https://rhhanson-umd.github.io/">All courses</a></nav><div class="nav-actions"><button class="theme-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">☾</button><a class="nav-github" href="https://github.com/RHHanson-UMD/ENEE-641" target="_blank" rel="noopener noreferrer">Source ↗</a></div></div></header><nav class="study-tools container" aria-label="Study tools"><a href="../review.html">Mixed review</a><a href="../reference.html">Reference sheet</a><a href="../mastery.html">Mastery checks</a></nav><!-- /site-nav -->
+<!-- on-this-page --><div class="container"><nav class="on-this-page" aria-label="On this page"><a href="#goals">Goals and conventions</a><a href="#tree">Prefix sums on a balanced tree</a><a href="#doubling">The doubling scan</a><a href="#applications">Packing and other operators</a><a href="#pointer">Pointer jumping and list ranking</a><a href="#speedup">Work efficiency and speed-up</a><a href="#pitfalls">Misconceptions</a><a href="#practice">Practice</a><a href="#sources">Source and scope</a></nav></div><!-- /on-this-page -->
+<main id="main" class="lab" data-basis="syllabus-open-sources"><div class="course-eyebrow">PARALLEL ALGORITHMS / PREFIX SUMS AND LIST RANKING</div><h1>Parallel prefix sums, pointer jumping and list ranking</h1><p>This page continues the <a href="./parallel-algorithms.html">PRAM and work–depth page</a>. The balanced tree that summed n values in O(log n) time also computes every prefix A(1) ∗ … ∗ A(i) with O(n) work. The same tool packs flagged elements and handles any associative operator. Pointer jumping then ranks a linked list in O(log n) time, at a cost in work that the sufficiency theorem makes visible.</p>
+<p class="fine">Original illustration: every array, list, figure and practice problem on this page is original and is computed in your browser from the algorithms as stated.</p>
+<section class="panel" id="goals"><h2>Goals, prerequisites and conventions</h2><div class="goals"><div><h3>After this page you can</h3><ul><li>run the upsweep and downsweep of the balanced-tree prefix computation by hand, and prove it correct;</li><li>count its work and time, and compare them with the doubling scan;</li><li>pack flagged elements and use other associative operators;</li><li>rank a linked list by pointer jumping, and explain why it is fast but not work-optimal;</li><li>turn W and T into a running time on p processors.</li></ul></div><div><h3>Prerequisites</h3><ul><li>The PRAM variants, work–depth form and the WD-presentation sufficiency theorem from <a href="./parallel-algorithms.html">the previous page</a>.</li><li>Induction on the levels of a tree. Refreshers (Math Concepts): <a href="https://rhhanson-umd.github.io/math/parallel-work-depth/" rel="noopener noreferrer">Parallel work and depth</a>; <a href="https://rhhanson-umd.github.io/math/mathematical-induction/" rel="noopener noreferrer">Mathematical induction</a>.</li></ul></div></div>
+<p class="fine" id="conventions"><strong>Conventions.</strong> As on the previous page: arrays are 1-indexed and written A(i), assignment is “:=”, log means log₂, and n = 2ᵏ wherever the tree needs a power of two. W(n) counts operations (work) and T(n) counts rounds (time); the theorem writes x(n), d(n) and p(n). One operation is one assignment of a new cell value, including any use of the operator ∗ that produces it; in list ranking, one jump (the paired updates of R(i) and S(i)) counts as one operation. ∗ is any associative operator: (a ∗ b) ∗ c = a ∗ (b ∗ c); it need not be commutative. B(h,i) and C(h,i) are the tree's sums and prefixes; S(i) is a successor and R(i) a rank. CLRS Ch. 27 uses a different, multithreaded model with T₁ and T<sub>∞</sub>; this page does not use it.</p></section>
+<section class="panel" id="tree"><h2>Prefix sums on a balanced binary tree</h2><p><strong>Problem.</strong> Input: A(1), …, A(n), n = 2ᵏ, and an associative operator ∗. Output: the prefixes s(i) = A(1) ∗ A(2) ∗ … ∗ A(i) for 1 ≤ i ≤ n. Serially this takes n − 1 applications of ∗, which is optimal, so a work-optimal parallel algorithm must do O(n) work.</p>
+<p>The <strong>upsweep</strong> is the summation tree of the previous page: B(h,i) holds the ∗-sum of the 2ʰ leaves below node (h,i). The <strong>downsweep</strong> goes back down and fills C(h,i), the prefix that ends at the rightmost leaf below node (h,i).</p>
+<pre class="code">for i, 1 ≤ i ≤ n pardo
+    B(0,i) := A(i)
+for h := 1 to log n do
+    for i, 1 ≤ i ≤ n/2ʰ pardo
+        B(h,i) := B(h−1,2i−1) ∗ B(h−1,2i)
+for h := log n downto 0 do
+    for i, 1 ≤ i ≤ n/2ʰ pardo
+        if i = 1 then C(h,1) := B(h,1)
+        else if i is even then C(h,i) := C(h+1,i/2)
+        else C(h,i) := C(h+1,(i−1)/2) ∗ B(h,i)
+(the answer is s(i) = C(0,i), 1 ≤ i ≤ n)</pre>
+<p><strong>Claim.</strong> For 0 ≤ h ≤ log n and 1 ≤ i ≤ n/2ʰ, C(h,i) = A(1) ∗ … ∗ A(2ʰ·i). <strong>Proof</strong>, by induction downward on h. At h = log n the only node is the root and C(log n,1) = B(log n,1) is the whole input. Suppose the claim holds at level h + 1. For i = 1, B(h,1) covers A(1), …, A(2ʰ). For even i, node (h,i) is the right child of (h+1,i/2), and both end at leaf 2ʰ·i = 2ʰ⁺¹·(i/2). For odd i &gt; 1, C(h+1,(i−1)/2) covers A(1), …, A(2ʰ(i−1)) and B(h,i) covers the next block A(2ʰ(i−1)+1), …, A(2ʰ·i); associativity lets ∗ join them in this order. At h = 0 the claim is s(i) = C(0,i). ∎ Only associativity is used, and the operands are never swapped, so commutativity is not needed.</p>
+<p><strong>Cost.</strong> The copy is n operations in one round; the upsweep is n/2 + … + 1 = n − 1 operations in log n rounds; the downsweep touches every node once, 2n − 1 operations in log n + 1 rounds. So <strong>W(n) = 4n − 2 = O(n)</strong> and <strong>T(n) = 2 log n + 2 = O(log n)</strong>: the algorithm is work-optimal.</p>
+<p><strong>Which PRAM?</strong> Every write goes to its own cell. In a downsweep round, though, C(h+1,j) is read both by its right child (h,2j) and by the odd node (h,2j+1), a concurrent read, so the rounds as written need a CREW PRAM. Doing the even i in one sub-step and the odd i in the next makes every read exclusive: the EREW version takes 3 log n + 2 rounds, still O(log n), with the same work. Tick the box below to see the split rounds and the reads counted.</p>
+<div class="controls"><label for="tree-values">Values A(1..n), n a power of two</label><input type="text" id="tree-values" value="5,3,-2,6,4,1,7,2"><label for="tree-op">Operator ∗</label><select id="tree-op"><option value="sum" selected>sum (+)</option><option value="max">maximum</option><option value="segsum">segmented sum</option></select><label for="tree-flags">Segment flags (segmented sum)</label><input type="text" id="tree-flags" value="1,0,0,1,0,1,0,0"><label for="tree-erew"><input type="checkbox" id="tree-erew"> Split downsweep rounds for EREW</label></div>
+<div class="actions"><button type="button" id="tree-build">Build</button><button type="button" id="tree-prev">Previous round</button><button type="button" id="tree-next">Next round</button><button type="button" id="tree-last">Last round</button><button type="button" id="tree-reset">Reset</button></div>
+<svg id="tree-svg" class="fig" viewBox="0 0 800 300" role="img" aria-labelledby="tree-svg-title"><title id="tree-svg-title">Balanced binary tree of the prefix computation; nodes active in the current round are highlighted</title></svg>
+<p id="tree-status" class="result" role="status"></p><p id="tree-stats" class="result" role="status"></p>
+<p class="fine">Each node shows B (the ∗-sum below it) and, once the downsweep reaches it, C (the prefix ending at its rightmost leaf). Highlighted nodes are the operations of the current round: with one processor per operation, that is the number of active processors. For the segmented sum a bar “|” marks a value that starts a segment.</p>
+<p class="fine">Some references run the downsweep in place on a single array and produce exclusive prefixes A(1) ∗ … ∗ A(i−1); the preview on the previous page does. This page keeps the B tree of the summation algorithm and adds the C tree, which gives inclusive prefixes directly.</p></section>
+<section class="panel" id="doubling"><h2>The doubling scan, and what the tree saves</h2><p>A shorter algorithm lets every position look back 1, 2, 4, … places:</p>
+<pre class="code">for i, 1 ≤ i ≤ n pardo
+    S(i) := A(i)
+for j := 0 to log n − 1 do
+    for i, 2ʲ &lt; i ≤ n pardo
+        S(i) := S(i−2ʲ) ∗ S(i)</pre>
+<p>In a synchronous round all reads happen before any write. After round j, S(i) is the ∗-sum of the min(i, 2ʲ⁺¹) inputs ending at i, so after log n rounds S(i) = s(i). It takes only <strong>T(n) = log n + 1</strong> rounds, but round j does n − 2ʲ operations: <strong>W(n) = n + Σⱼ (n − 2ʲ) = n log n + 1</strong>. That is Θ(n log n), a factor log n more than the serial n − 1, so the doubling scan is <strong>not work-optimal</strong>. (S(i) is read by processor i and by processor i + 2ʲ in the same round, so it is a CREW algorithm.)</p>
+<div class="controls"><label for="work-k">Highlight n = 2ᵏ, k =</label><input type="range" id="work-k" min="1" max="12" step="1" value="4"><output id="work-k-out" for="work-k">4</output></div><div class="actions"><button type="button" id="work-reset">Reset</button></div>
+<div class="legend" aria-hidden="true"><span><i class="sw"></i>Balanced tree, W/n = 4 − 2/n</span><span><i class="sw dbl"></i>Doubling scan, W/n = log n + 1/n</span></div>
+<svg id="work-svg" class="fig" viewBox="0 0 640 300" role="img" aria-labelledby="work-svg-title"><title id="work-svg-title">Operations per input element, W(n)/n, for the balanced-tree and doubling prefix algorithms, n = 2 to 4096</title></svg>
+<p id="work-out" class="result" role="status"></p>
+<p class="fine">The vertical axis is work per input element, so a work-optimal algorithm gives a flat line. For n ≤ 8 the doubling scan does less work; from n = 16 on the tree wins, and the gap grows like log n. Hover over or focus a marker for its values.</p></section>
+<section class="panel" id="applications"><h2>Packing and other associative operators</h2><p><strong>Packing (compaction).</strong> Given A(1..n) and flags F(i) ∈ {0, 1}, write the flagged elements, in their input order, into consecutive cells. Compute the prefix sums P(i) = F(1) + … + F(i) with the tree; then, for i, 1 ≤ i ≤ n pardo, if F(i) = 1 then out(P(i)) := A(i). P is strictly increasing on the flagged positions, so the writes go to distinct cells 1, …, P(n), in order: the packing is stable and needs only exclusive writes. Cost: W = (4n − 2) + n = O(n) and T = 2 log n + 3 = O(log n).</p>
+<div class="controls"><label for="pack-values">Values</label><input type="text" id="pack-values" value="12,5,9,3,8,14,6,10"><label for="pack-flags">Flags F(i)</label><input type="text" id="pack-flags" value="0,1,1,0,1,0,0,1"></div><div class="actions"><button type="button" id="pack-run">Pack</button><button type="button" id="pack-reset">Reset</button></div>
+<p id="pack-out" class="result" role="status"></p>
+<p><strong>Other operators.</strong> Nothing in the tree algorithm or its proof uses more than associativity, so the same rounds compute running maxima (∗ = max), running minima, Boolean OR, or products of matrices taken in order. Choose “maximum” in the <a href="#tree">tree figure</a> to see it.</p>
+<p><strong>Segmented prefix sums.</strong> Flags mark where segments start, and the prefix restarts at each flagged element. This is again a prefix computation, on pairs (f, x) with (f₁, x₁) ⊕ (f₂, x₂) = (f₁ ∨ f₂, x₂ if f₂ = 1, else x₁ + x₂). The operator is associative: for (a ⊕ b) ⊕ c and a ⊕ (b ⊕ c) alike, the x-part is x_c if f_c = 1, otherwise x_b + x_c if f_b = 1, otherwise x_a + x_b + x_c, and the flag is the OR of all three. It is not commutative, which is why the order of operands in the downsweep matters. Choose “segmented sum” in the tree figure to run it.</p></section>
+<section class="panel" id="pointer"><h2>Pointer jumping and list ranking</h2><p><strong>Problem.</strong> A linked list of n nodes is stored in an array: node i, 1 ≤ i ≤ n, has a successor S(i), and the tail points to itself, S(tail) = tail. The <strong>rank</strong> R(i) is the number of nodes after i in the list. Serially, one walk from the head gives every rank in O(n) time, but the walk is inherently sequential. The processors know the array positions, not the list order.</p>
+<pre class="code">for i, 1 ≤ i ≤ n pardo
+    if S(i) = i then R(i) := 0 else R(i) := 1
+for j := 1 to ⌈log n⌉ do
+    for i, 1 ≤ i ≤ n pardo
+        R(i) := R(i) + R(S(i))
+        S(i) := S(S(i))</pre>
+<p><strong>Claim.</strong> Let d(i) be the number of nodes after i. After round j, S(i) is the node min(2ʲ, d(i)) places after i, and R(i) = min(2ʲ, d(i)). <strong>Proof</strong>, by induction on j. Before round 1 (j = 0) this is the initialisation. If it holds after round j, then S(i) is m = min(2ʲ, d(i)) places ahead and has d(i) − m nodes after it, so the new R(i) = m + min(2ʲ, d(i) − m) = min(2ʲ⁺¹, d(i)), and S(S(i)) is that many places after i; the tail adds R(tail) = 0 and stays put. Since d(i) ≤ n − 1 &lt; 2^⌈log n⌉, after ⌈log n⌉ rounds R(i) = d(i). ∎</p>
+<p><strong>Cost.</strong> T(n) = ⌈log n⌉ + 1 rounds and W(n) = n(⌈log n⌉ + 1) = O(n log n) operations, against O(n) serially: fast, but not work-optimal. Nodes that already point to the tail all read R(tail) and S(tail) in the same round, so this is a CREW algorithm. Some references mark the end with a null successor and test for it before each jump; this page lets the tail point to itself, so the update needs no test.</p>
+<p><strong>Work-optimal list ranking exists.</strong> More involved algorithms rank a list of n nodes in O(log n) time with O(n) work on the EREW PRAM; they shrink the list by splicing out many non-adjacent nodes in each round and then put them back. This page states that result without proof.</p>
+<div class="controls"><label for="list-order">List order (positions, head first)</label><input type="text" id="list-order" value="4,7,1,6,3,8,2,5"><label for="list-layout">Draw nodes by</label><select id="list-layout"><option value="list" selected>list order</option><option value="array">array position</option></select></div>
+<div class="actions"><button type="button" id="list-build">Build</button><button type="button" id="list-prev">Previous round</button><button type="button" id="list-next">Next round</button><button type="button" id="list-reset">Reset</button></div>
+<svg id="list-svg" class="fig" viewBox="0 0 800 230" role="img" aria-labelledby="list-svg-title"><title id="list-svg-title">Pointer jumping on a linked list: arcs show S(i), numbers under the nodes show R(i)</title></svg>
+<p id="list-status" class="result" role="status"></p><p id="list-stats" class="result" role="status"></p>
+<p class="fine">Circles are labelled with array positions i; the number below each circle is R(i). Arcs show the pointers S(i); a highlighted arc moved in the current round. Drawn in list order, each pointer visibly doubles its reach; drawn by array position, the picture is what the processors see.</p></section>
+<section class="panel" id="speedup"><h2>Work efficiency, speed-up and p processors</h2><p><strong>Theorem</strong> (WD-presentation sufficiency, from the <a href="./parallel-algorithms.html#schedule">previous page</a>). An algorithm in work–depth form that performs x(n) operations in d(n) rounds can be run on p(n) processors of the same PRAM model in O(x(n)/p(n) + d(n)) time. The proof runs round i in ⌈xᵢ/p⌉ steps, at most x/p + d steps in all, assuming each processor finds its share of a round by index arithmetic, as it does for every algorithm on this page.</p>
+<p>With T*(n) = n − 1 serial operations, the speed-up on p processors is T*(n) divided by the parallel time.</p><ul><li><strong>Balanced tree:</strong> time ≤ (4n − 2)/p + 2 log n + 2. For p ≤ n/log n the first term dominates, the time is O(n/p) and the speed-up grows linearly in p. At p = n/log n the time is O(log n), as fast as with n processors.</li><li><strong>Doubling scan:</strong> time ≤ (n log n + 1)/p + log n + 1. While p is small, the speed-up is about p/log n: the extra work costs a factor log n that no scheduling recovers. Its smaller depth helps only when p is close to n or more.</li><li><strong>Pointer jumping:</strong> time ≤ n(⌈log n⌉ + 1)/p + ⌈log n⌉ + 1, the same story; a work-optimal ranking algorithm keeps the speed-up linear.</li></ul><p>So a work-optimal algorithm is the right choice whenever p is much smaller than n, which is the usual case; extra work buys depth only when processors are plentiful.</p>
+<div class="controls"><label for="sched-alg">Algorithm</label><select id="sched-alg"><option value="tree" selected>balanced-tree prefix sums</option><option value="treeErew">balanced tree, EREW split</option><option value="doubling">doubling scan</option><option value="listRank">pointer-jumping list ranking</option></select><label for="sched-k">n = 2ᵏ, k =</label><input type="number" id="sched-k" min="0" max="16" value="10"><label for="sched-p">Processors p</label><input type="number" id="sched-p" min="1" max="1000000" value="32"></div>
+<div class="actions"><button type="button" id="sched-run">Schedule</button><button type="button" id="sched-reset">Reset</button></div>
+<p id="sched-out" class="result" role="status"></p>
+<div class="table-wrap"><table class="sched"><caption class="fine">Rounds, operations xᵢ and steps ⌈xᵢ/p⌉</caption><thead><tr><th scope="col">Round i</th><th scope="col">xᵢ</th><th scope="col">⌈xᵢ/p⌉</th></tr></thead><tbody id="sched-body"></tbody></table></div></section>
+<section class="panel" id="pitfalls"><h2>Misconceptions</h2><ul><li class="pitfall"><strong>“Fewer rounds means faster.”</strong> Only with enough processors. On p processors the time is about W/p + T, and for p ≪ n the W/p term decides: the doubling scan's log n + 1 rounds lose to the tree's 2 log n + 2.</li><li class="pitfall"><strong>“Prefix sums need a commutative operator.”</strong> They need associativity only; the tree combines left block before right block at every step. The segmented operator is not commutative and still works.</li><li class="pitfall"><strong>“Packing needs concurrent writes.”</strong> The prefix counts give every flagged element its own output cell, so the writes are exclusive.</li><li class="pitfall"><strong>“Pointer jumping is work-optimal because each round is O(1) per node.”</strong> Every node works in every round, ⌈log n⌉ rounds in all: Θ(n log n) work against O(n) serially.</li><li class="pitfall"><strong>“The tree algorithm is EREW as written.”</strong> As written, a downsweep round reads C(h+1,j) twice; splitting the round, as the checkbox does, removes the concurrent read.</li></ul></section>
+<section class="panel" id="practice"><h2>Practice</h2><p>Independent practice, generated here and checked by the same engine that draws the figures. Answers are integers, comma-separated.</p>
+<div class="controls"><label for="prac-kind">Problem type</label><select id="prac-kind"><option value="tree" selected>tree values after a round</option><option value="rank">list ranks after k jumps</option><option value="schedule">W, T and steps for n and p</option></select></div>
+<div class="actions"><button type="button" id="prac-new">New problem</button><button type="button" id="prac-show">Show answer</button><button type="button" id="prac-reset">Reset</button></div>
+<p id="prac-prompt" class="result"></p><div class="controls"><label for="prac-answer">Your answer</label><input type="text" id="prac-answer" value="" autocomplete="off"></div><div class="actions"><button type="button" id="prac-check">Check</button></div><p id="prac-out" class="result" role="status"></p></section>
+<section class="panel" id="sources"><h2>Source and scope</h2><p>Free references, for further reading: Wikipedia, <a href="https://en.wikipedia.org/wiki/Prefix_sum" rel="noopener noreferrer">“Prefix sum”</a> (CC BY-SA 4.0); Wikipedia, <a href="https://en.wikipedia.org/wiki/Pointer_jumping" rel="noopener noreferrer">“Pointer jumping”</a> (CC BY-SA 4.0); Wikipedia, <a href="https://en.wikipedia.org/wiki/Analysis_of_parallel_algorithms" rel="noopener noreferrer">“Analysis of parallel algorithms”</a> (CC BY-SA 4.0). CLRS Ch. 27 uses a different model and is not followed here.</p><p>Scope: balanced-tree and doubling prefix computations, packing, segmented and other associative operators, list ranking by pointer jumping, and running times on p processors. Work-optimal list ranking is stated without proof. Ranking and merging, selection and integer sorting are not covered on this page.</p></section>
+<!-- lesson-sequence --><nav class="lesson-sequence" aria-label="Lesson sequence"><span>Builds on: <a href="./parallel-algorithms.html" rel="prev">Parallel algorithms</a></span></nav><!-- /lesson-sequence -->
+</main><footer><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">RHH<span>.</span></span><span>Independent educational project.<br>Not an official University of Maryland website.</span></div><div class="footer-links"><a href="../">ENEE 641</a><a href="https://rhhanson-umd.github.io/">All courses</a><a href="../resources.html">References</a><a href="https://github.com/RHHanson-UMD/ENEE-641">GitHub</a><a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/blob/main/docs/RIGHTS.md" rel="noopener noreferrer">Rights &amp; takedown</a></div></div></footer><script type="module">
+import {treeScan,concurrentReads,costs,roundProfile,schedule,serialWork,listRank,pack,parseList,makeProblem,grade} from './parallel-prefix-engine.js';
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const DEFAULTS={tree:'5,3,-2,6,4,1,7,2',flags:'1,0,0,1,0,1,0,0',op:'sum',k:4,list:'4,7,1,6,3,8,2,5',layout:'list',packValues:'12,5,9,3,8,14,6,10',packFlags:'0,1,1,0,1,0,0,1',alg:'tree',sk:10,sp:32,prac:'tree'};
+/** Notation used in readouts, kept in one place. */
+const SYM={tree:{W:'4n − 2',T:'2 log n + 2',Terew:'3 log n + 2'},list:{W:'n(⌈log n⌉ + 1)',T:'⌈log n⌉ + 1'}};
+function el(tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e;}
+function clearSvg(svg){const t=svg.querySelector('title');svg.replaceChildren(...(t?[t]:[]));}
+
+// ---------- tree ----------
+let tr=null,ts=0;
+function treeBuild(){
+ try{const op=$('tree-op').value,values=parseList($('tree-values').value),flags=op==='segsum'?parseList($('tree-flags').value):null;
+  tr=treeScan(values,{op,flags,erew:$('tree-erew').checked});ts=0;treeDraw();}
+ catch(e){tr=null;clearSvg($('tree-svg'));$('tree-status').textContent=e.message;$('tree-stats').textContent='';}
+}
+function treeDraw(){
+ if(!tr)return;const svg=$('tree-svg'),W=800,top=36,row=62,k=tr.k,H=top+row*(k+1)+8;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);clearSvg(svg);
+ const r=ts>0?tr.rounds[ts-1]:null,active=new Set((r?r.nodes:[]).map(([h,i])=>h+','+i));
+ const Bs=r?r.B:tr.B.map(l=>l.map(()=>null)),Cs=r?r.C:tr.C.map(l=>l.map(()=>null));
+ const pos=(h,i)=>{const span=W*2**h/tr.n;return {x:(i-0.5)*span,y:top+row*(k-h)};};
+ for(let h=1;h<=k;h++)for(let i=1;i<=tr.n>>h;i++){const p=pos(h,i);for(const c of [2*i-1,2*i]){const q=pos(h-1,c);svg.append(el('line',{class:'edge',x1:p.x,y1:p.y+20,x2:q.x,y2:q.y-20}));}}
+ for(let h=0;h<=k;h++)for(let i=1;i<=tr.n>>h;i++){
+  const p=pos(h,i),span=W*2**h/tr.n,w=Math.min(span-6,92),on=active.has(h+','+i),g=el('g');
+  g.append(el('title',{},`Node (${h},${i}): B = ${Bs[h][i-1]===null?'not yet computed':tr.show(Bs[h][i-1])}; C = ${Cs[h][i-1]===null?'not yet computed':tr.show(Cs[h][i-1])}`));
+  g.append(el('rect',{class:'node'+(on?' active':''),x:p.x-w/2,y:p.y-20,width:w,height:40,rx:6}));
+  const b=Bs[h][i-1],c=Cs[h][i-1];
+  g.append(el('text',{x:p.x,y:p.y-4,'text-anchor':'middle',class:on?'on':''},b===null?'·':'B '+tr.show(b)));
+  g.append(el('text',{x:p.x,y:p.y+14,'text-anchor':'middle',class:on?'on':''},c===null?'':'C '+tr.show(c)));
+  svg.append(g);
+ }
+ for(let h=0;h<=k;h++)svg.append(el('text',{x:4,y:top+row*(k-h)-24,class:'lbl'},'h = '+h));
+ const T=tr.time,Tsym=tr.erew?SYM.tree.Terew:SYM.tree.T;
+ if(!r){$('tree-status').textContent=`Before round 1: n = ${tr.n}, A = ${tr.A.map(tr.show).join(', ')}. Press Next round.`;$('tree-stats').textContent=`W so far = 0 of ${SYM.tree.W} = ${tr.work}. T so far = 0 of ${Tsym} = ${T}.`;return;}
+ const dup=concurrentReads(r).map(s=>s[0]+'('+s.slice(1)+')');
+ $('tree-status').textContent=`Round ${ts} of ${T}: ${r.label}. Active processors: ${r.ops}.`+(ts===T?`\nPrefixes C(0,1..n): ${tr.prefix.map(tr.show).join(', ')}.`:'');
+ $('tree-stats').textContent=`W so far = ${r.work} of ${SYM.tree.W} = ${tr.work}. T so far = ${ts} of ${Tsym} = ${T}. Cells read twice in this round: ${dup.length?dup.join(', '):'none'}.`;
+}
+$('tree-build').addEventListener('click',treeBuild);$('tree-op').addEventListener('change',treeBuild);$('tree-erew').addEventListener('change',treeBuild);
+$('tree-next').addEventListener('click',()=>{if(tr){ts=Math.min(tr.time,ts+1);treeDraw();}});
+$('tree-prev').addEventListener('click',()=>{if(tr){ts=Math.max(0,ts-1);treeDraw();}});
+$('tree-last').addEventListener('click',()=>{if(tr){ts=tr.time;treeDraw();}});
+$('tree-reset').addEventListener('click',()=>{$('tree-values').value=DEFAULTS.tree;$('tree-flags').value=DEFAULTS.flags;$('tree-op').value=DEFAULTS.op;$('tree-erew').checked=false;treeBuild();});
+
+// ---------- work chart ----------
+function workDraw(){
+ const sel=Number($('work-k').value),svg=$('work-svg'),L=56,R=600,Tp=18,B=250,K=12,Y=14;clearSvg(svg);$('work-k-out').textContent=String(sel);
+ const x=k=>L+(k-1)*(R-L)/(K-1),y=v=>B-v*(B-Tp)/Y;
+ for(let v=0;v<=Y;v+=2){svg.append(el('line',{class:'grid',x1:L,x2:R,y1:y(v),y2:y(v)}));svg.append(el('text',{x:L-8,y:y(v)+4,'text-anchor':'end',class:'lbl'},String(v)));}
+ svg.append(el('line',{class:'axis',x1:L,x2:R,y1:B,y2:B}));
+ for(let k=1;k<=K;k++)svg.append(el('text',{x:x(k),y:B+18,'text-anchor':'middle',class:'lbl'},k%2===0||k===1?String(2**k):''));
+ svg.append(el('text',{x:(L+R)/2,y:B+40,'text-anchor':'middle',class:'lbl'},'n (log scale)'));
+ svg.append(el('text',{x:14,y:(Tp+B)/2,'text-anchor':'middle',class:'lbl',transform:`rotate(-90 14 ${(Tp+B)/2})`},'operations per element, W/n'));
+ svg.append(el('line',{class:'sel',x1:x(sel),x2:x(sel),y1:Tp,y2:B}));
+ const series=[['tree','s-tree','m-tree','balanced tree'],['doubling','s-dbl','m-dbl','doubling scan']];
+ for(const [key,line,mark,name] of series){
+  const pts=[];for(let k=1;k<=K;k++){const c=costs(k);pts.push([x(k),y(c[key].work/c.n),c]);}
+  svg.append(el('path',{class:line,d:'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')}));
+  pts.forEach(([px,py,c])=>{const g=el('g',{tabindex:'0'});g.append(el('title',{},`${name}, n = ${c.n}: W = ${c[key].work}, T = ${c[key].time}, W/n = ${(c[key].work/c.n).toFixed(2)}`));
+   g.append(el('circle',{class:mark,cx:px,cy:py,r:c.k===sel?6:4.5}));svg.append(g);});
+  const last=pts.at(-1);svg.append(el('text',{x:last[0],y:last[1]-12,'text-anchor':'end',class:'lbl'},key==='tree'?'tree':'doubling'));
+ }
+ const c=costs(sel);
+ $('work-out').textContent=`n = ${c.n}: balanced tree W = ${c.tree.work}, T = ${c.tree.time}; doubling scan W = ${c.doubling.work}, T = ${c.doubling.time}; serial ${c.serial} operations.\nDoubling/tree work ratio = ${(c.doubling.work/c.tree.work).toFixed(2)}.`;
+}
+$('work-k').addEventListener('input',workDraw);$('work-k').addEventListener('change',workDraw);
+$('work-reset').addEventListener('click',()=>{$('work-k').value=String(DEFAULTS.k);workDraw();});
+
+// ---------- packing ----------
+function packRun(){try{const r=pack(parseList($('pack-values').value),parseList($('pack-flags').value));
+ $('pack-out').textContent=`Prefix counts P(i): ${r.prefix.join(', ')}.\nTarget cell of each element: ${r.positions.map(p=>p===null?'—':p).join(', ')}.\nPacked output: ${r.output.length?r.output.join(', '):'(empty)'}. W = ${r.work}, T = ${r.time}.`;}
+ catch(e){$('pack-out').textContent=e.message;}}
+$('pack-run').addEventListener('click',packRun);$('pack-reset').addEventListener('click',()=>{$('pack-values').value=DEFAULTS.packValues;$('pack-flags').value=DEFAULTS.packFlags;packRun();});
+
+// ---------- pointer jumping ----------
+let lr=null,ls=0;
+function listBuild(){try{lr=listRank(parseList($('list-order').value));ls=0;listDraw();}catch(e){lr=null;clearSvg($('list-svg'));$('list-status').textContent=e.message;$('list-stats').textContent='';}}
+function listDraw(){
+ if(!lr)return;const svg=$('list-svg'),n=lr.n,W=800,base=170;clearSvg(svg);
+ const st=lr.rounds[ls],prev=ls>0?lr.rounds[ls-1]:null,byList=$('list-layout').value==='list';
+ const slot=i=>byList?lr.order.indexOf(i):i-1,gap=(W-60)/Math.max(n-1,1),x=i=>30+slot(i)*gap,rad=Math.min(16,gap/2-2);
+ const defs=el('defs'),marker=el('marker',{id:'ah',viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto-start-reverse'});
+ marker.append(el('path',{class:'arrow',d:'M0 0 L10 5 L0 10 z'}));defs.append(marker);svg.append(defs);
+ for(let i=1;i<=n;i++){
+  const s=st.S[i-1],moved=prev&&prev.S[i-1]!==s,x1=x(i),x2=x(s);
+  if(s===i){svg.append(el('path',{class:'ptr',d:`M${x1-6} ${base-rad} C ${x1-22} ${base-rad-34}, ${x1+22} ${base-rad-34}, ${x1+6} ${base-rad}`,'marker-end':'url(#ah)'}));continue;}
+  const h=Math.min(120,18+Math.abs(x2-x1)*0.32),mid=(x1+x2)/2,dir=x2>x1?1:-1;
+  svg.append(el('path',{class:'ptr'+(moved?' moved':''),d:`M${x1+dir*rad*0.5} ${base-rad} Q ${mid} ${base-rad-h*2+20} ${x2-dir*rad*0.5} ${base-rad}`,'marker-end':'url(#ah)'}));
+ }
+ for(let i=1;i<=n;i++){const g=el('g');g.append(el('title',{},`Node ${i}: S(${i}) = ${st.S[i-1]}, R(${i}) = ${st.R[i-1]}`));
+  g.append(el('circle',{class:'node',cx:x(i),cy:base,r:rad}));g.append(el('text',{x:x(i),y:base+4,'text-anchor':'middle'},String(i)));
+  g.append(el('text',{x:x(i),y:base+rad+20,'text-anchor':'middle',class:'lbl'},'R '+st.R[i-1]));svg.append(g);}
+ $('list-status').textContent=ls===0?`Initialisation: R(tail) = 0 for the tail ${lr.tail}, every other R(i) = 1; S(i) is the successor and S(${lr.tail}) = ${lr.tail}.`
+  :`Round ${ls} of ⌈log n⌉ = ${lr.jumps}: R(i) := R(i) + R(S(i)); S(i) := S(S(i)). Pointers that moved: ${st.moved} of ${n}.`+(ls===lr.jumps?' Every R(i) is now the rank.':'');
+ $('list-stats').textContent=`R(1..${n}) = ${st.R.join(', ')}.\nS(1..${n}) = ${st.S.join(', ')}.\nW so far = ${st.work} of ${SYM.list.W} = ${lr.work}. T so far = ${st.time} of ${SYM.list.T} = ${lr.time}.`;
+}
+$('list-build').addEventListener('click',listBuild);$('list-layout').addEventListener('change',listDraw);
+$('list-next').addEventListener('click',()=>{if(lr){ls=Math.min(lr.jumps,ls+1);listDraw();}});
+$('list-prev').addEventListener('click',()=>{if(lr){ls=Math.max(0,ls-1);listDraw();}});
+$('list-reset').addEventListener('click',()=>{$('list-order').value=DEFAULTS.list;$('list-layout').value=DEFAULTS.layout;listBuild();});
+
+// ---------- schedule ----------
+const ALG_NAMES={tree:'Balanced-tree prefix sums',treeErew:'Balanced tree, EREW split',doubling:'Doubling scan',listRank:'Pointer-jumping list ranking'};
+function schedRun(){try{
+ const alg=$('sched-alg').value,k=Number($('sched-k').value),p=Number($('sched-p').value);
+ if(!Number.isInteger(k)||k<0||k>16)throw new RangeError('k must be an integer from 0 to 16.');
+ const s=schedule(roundProfile(alg,k),p),serial=serialWork(k),speed=serial/s.steps;
+ $('sched-body').replaceChildren(...s.perRound.map((q,i)=>{const tr=document.createElement('tr');for(const v of [i+1,q.ops,q.steps]){const td=document.createElement('td');td.textContent=String(v);tr.append(td);}return tr;}));
+ $('sched-out').textContent=`${ALG_NAMES[alg]}, n = ${2**k}: W = ${s.work}, T = ${s.rounds} rounds.\nWith p = ${p}: Σ⌈xᵢ/p⌉ = ${s.steps} steps ≤ W/p + T = ${s.bound.toFixed(2)}; lower bound max(W/p, T) = ${s.lower.toFixed(2)}.\nSerial: ${serial} operations. Speed-up ${serial}/${s.steps} = ${speed.toFixed(2)}, efficiency ${(speed/p).toFixed(2)}.`;
+}catch(e){$('sched-body').replaceChildren();$('sched-out').textContent=e.message;}}
+$('sched-run').addEventListener('click',schedRun);
+$('sched-reset').addEventListener('click',()=>{$('sched-alg').value=DEFAULTS.alg;$('sched-k').value=String(DEFAULTS.sk);$('sched-p').value=String(DEFAULTS.sp);schedRun();});
+
+// ---------- practice ----------
+let seed=1,problem=null;
+function pracNew(){problem=makeProblem($('prac-kind').value,seed++);$('prac-prompt').textContent=problem.prompt+' Answer: '+problem.format+'.';$('prac-answer').value='';$('prac-out').textContent='';}
+$('prac-new').addEventListener('click',pracNew);$('prac-kind').addEventListener('change',pracNew);
+$('prac-check').addEventListener('click',()=>{if(problem)$('prac-out').textContent=grade(problem,$('prac-answer').value).message;});
+$('prac-show').addEventListener('click',()=>{if(problem)$('prac-out').textContent='Answer: '+problem.answer.join(', ')+'.';});
+$('prac-reset').addEventListener('click',()=>{seed=1;$('prac-kind').value=DEFAULTS.prac;pracNew();});
+
+treeBuild();workDraw();packRun();listBuild();schedRun();pracNew();
+</script></body></html>
