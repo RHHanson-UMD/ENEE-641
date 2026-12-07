@@ -95,6 +95,6 @@ a.topic:hover,a.topic:focus-visible{border-color:var(--mint);background:var(--su
 /* One column: lesson and study pages use the header's 1180 px container, so the main content starts on the same
    left edge as the brand, the study-tools bar and the on-this-page row. Figures, tables and widgets may use the full
    column; paragraph and list lines stay near 75 characters. main#main outranks per-page widths and gutters. */
-main#main.container,main#main.lab,main#main.lesson,main#main.rv,main#main.review,main#main.review-scope{width:min(1180px,calc(100% - 54px));max-width:none;margin-inline:auto;padding-inline:0}
-@media(max-width:700px){main#main.container,main#main.lab,main#main.lesson,main#main.rv,main#main.review,main#main.review-scope{width:min(100% - 32px,1180px)}}
+main#main.container,main#main.lab,main#main.lesson,main#main.rv,main#main.review,main#main.review-scope,main#main.explorer{width:min(1180px,calc(100% - 54px));max-width:none;margin-inline:auto;padding-inline:0}
+@media(max-width:700px){main#main.container,main#main.lab,main#main.lesson,main#main.rv,main#main.review,main#main.review-scope,main#main.explorer{width:min(100% - 32px,1180px)}}
 main#main :is(p,li){max-width:75ch}
