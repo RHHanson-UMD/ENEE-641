@@ -1,6 +1,6 @@
-/** Original mathematical model for upcoming ENEE 641 GPU/TPU tile lesson.
- * Course topic: GPUs and TPUs, matrix tiling.
- * Counts are abstract matrix-element transfers, NOT timing or cache measurements.
+/** Original mathematical model for the GPU/TPU matrix-tiling page.
+ * Product Z = X x Y of n x n matrices, tile side `block`.
+ * Counts are abstract matrix-element fetches, NOT timing or cache measurements.
  */
 export function tiledMatmulModel(n,block) {
   if (!Number.isInteger(n)||n<1||n>5000||!Number.isInteger(block)||block<1||block>n)
@@ -8,7 +8,7 @@ export function tiledMatmulModel(n,block) {
   if(n%block!==0)throw new RangeError('Use a block size that divides n for this complete-tile model');
   const q=n/block;
   // For each triple of output row, output col, inner block:
-  // read two b*b tiles. Arithmetic work is 2? Multiplication terms exactly n^3.
+  // fetch two b*b tiles. Scalar multiplications are exactly n^3.
   const innerProducts=n**3,blockProducts=q**3;
   const naiveInputReads=2*n**3;
   const tiledInputReads=2*q**3*block**2;

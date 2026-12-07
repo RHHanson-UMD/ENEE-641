@@ -1,11 +1,9 @@
 /**
- * Original interactive reconstructions of the mathematical concepts visible
- * for the GPUs and TPUs topic.
- *
- * four named output blocks and eight input-block products.
- * preloaded 2x3 weights and staggered 3-element input
- * (conceptual timing illustration, not an exact vendor hardware simulator).
- * Historical historical 90nm energy figures; descriptive only.
+ * Original interactive models for the GPU/TPU figures page:
+ * - Z = X x Y in 2x2 blocks lettered row-major A, B / C, D: four output blocks, eight block products;
+ * - weight-stationary 2x3 array, y = Wx, with a staggered 3-element input
+ *   (conceptual timing illustration, not an exact vendor hardware simulator);
+ * - rounded order-of-magnitude 90nm energy bands drawn for this page; descriptive only.
  */
 function matrix2x2(a,name){
   if(!Array.isArray(a)||a.length!==2||a.some(r=>!Array.isArray(r)||r.length!==2||r.some(v=>!Number.isFinite(v))))
@@ -48,16 +46,17 @@ export function weightStationaryTrace(W,x){
  return {W,x,outputs,ticks,operations:6,
   assumption:'Two rows of three preloaded weights; input x1,x2,x3 staggered one tick per row, partial sums stream across each row. Simplified educational timing, not a specific TPU wiring model.'};
 }
+// Rounded bands (pJ), one order of magnitude wide at most; not a reproduction of any published table.
 export const HISTORICAL_ENERGY_90NM=[
- {name:'RISC instruction',low:125,high:125},
- {name:'Load/store instruction',low:150,high:150},
- {name:'Single-precision float operation',low:15,high:20},
- {name:'32-bit addition',low:7,high:7},
- {name:'8-bit addition',low:0.2,high:0.5}
+ {name:'Instruction fetch and control',low:100,high:100},
+ {name:'Load/store with memory access',low:100,high:200},
+ {name:'32-bit floating-point operation',low:10,high:20},
+ {name:'32-bit integer addition',low:5,high:10},
+ {name:'8-bit integer addition',low:0.1,high:1}
 ];
 export function historicalRatio(a,b){
  const x=HISTORICAL_ENERGY_90NM[a],y=HISTORICAL_ENERGY_90NM[b];
  if(!x||!y)throw new RangeError('Choose listed 90nm operation indices');
  return {min:x.low/y.high,max:x.high/y.low,
-   note:'Historic 90nm illustrative pJ ratios, not modern GPU/TPU/NPU energy or instruction throughput claims'};
+   note:'Rounded 90nm illustrative pJ ratios, not modern GPU/TPU/NPU energy or instruction throughput claims'};
 }
