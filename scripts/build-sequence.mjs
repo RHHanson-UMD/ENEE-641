@@ -3,7 +3,7 @@
 // the "Builds on / Next" nav of each lesson page. Run with --check to verify only.
 import {readFileSync,writeFileSync} from 'node:fs';
 import path from 'node:path';import {fileURLToPath} from 'node:url';
-import {walk,applyHeader,onPage,migrateAnchors,studyGuide,shell} from './navigation.mjs';
+import {walk,applyHeader,onPage,migrateAnchors,studyGuide,shell,applyCatalogTopics} from './navigation.mjs';
 import {studyPages} from './build-study-pages.mjs';
 import {resources} from './build-resources.mjs';
 import {indexText} from './build-search-index.js';
@@ -71,7 +71,7 @@ export function applyIndex(html){
 
 export function buildCourse(files,registry){
  const result=new Map(files);
- result.set('index.html',applyTopics(applyIndex(result.get('index.html'))).replace(/<section class="course-section alt" id="path">[\s\S]*?<\/section>/,'').replaceAll('href="#path"','href="#topics"').replace(/^[ \t]+$/gm,''));
+ result.set('index.html',applyCatalogTopics(applyTopics(applyIndex(result.get('index.html')))).replace(/<section class="course-section alt" id="path">[\s\S]*?<\/section>/,'').replaceAll('href="#path"','href="#topics"').replace(/^[ \t]+$/gm,''));
  for(const item of SEQUENCE){const name='visualizations/'+item.page;result.set(name,applyNav(result.get(name),item.page));}
  result.set('study-guide.html',studyGuide());
  for(const [name,text] of Object.entries(studyPages()))result.set(name,text);

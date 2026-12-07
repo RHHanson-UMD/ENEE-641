@@ -33,3 +33,7 @@ test('resources cover sources from all HTML pages and reject missing licence ent
  const groups=sourceGroups(files,registry);assert.ok(groups.length>0);assert.ok(groups.some(g=>g.name==='reference.html'));assert.ok(groups.some(g=>g.name==='review.html'));const resources=files.get('resources.html');for(const g of groups){assert.ok(resources.includes(`href="${g.name}"`));for(const s of g.sources){assert.ok(resources.includes(s.url.replaceAll('&','&amp;')));assert.ok(resources.includes(s.license));}}
  const changed=new Map(files);changed.set('extra.html','<a href="https://example.org/unknown">Unknown</a>');assert.throws(()=>sourceGroups(changed,registry),/Missing source entry/);
 });
+
+test('topic config edits update the index and study guide together',()=>{
+ const topic=TOPIC_GROUPS[0].topics[0],old=topic.title;try{topic.title='A changed topic label';const changed=buildCourse(files,registry);assert.ok(changed.get('index.html').includes('<h3>A changed topic label</h3>'));assert.ok(changed.get('study-guide.html').includes('<h3>A changed topic label</h3>'));}finally{topic.title=old;}
+});
