@@ -101,6 +101,7 @@ const sweep=async(page,file)=>{
  };
  await page.setViewportSize({width:375,height:800});
  await page.goto(file,{timeout:15_000});await settle(page);
+ if(page.__w)await page.setViewportSize({width:page.__w,height:800});
  const t0=Date.now();
  for(const [state,act] of await states(page)){
   if(Date.now()-t0>240_000){add('sweep stopped: time budget used up',state);break;}
@@ -123,5 +124,15 @@ for(const file of PAGES){
   const {problems,min,count}=await sweep(page,file);
   const head=`${file}: ${problems.length} problem(s) over ${count} measured states; smallest label ${min===Infinity?'none':min.toFixed(1)+' px'}`;
   expect(problems.slice(0,60),head).toEqual([]);
+ });
+}
+
+// TEMPORARY report (removed in the next commit): smallest label and problem count per page at 375 and 1280 px.
+for(const file of PAGES){
+ test(`REPORT ${file}`,async({page})=>{
+  test.setTimeout(600_000);
+  const a=await sweep(page,file);page.__w=1280;const b=await sweep(page,file);
+  const ov=r=>r.problems.filter(p=>p.includes('overlapping')).length;
+  expect(`REPORT ${file} | 375: min ${a.min.toFixed(1)} px, ${a.problems.length} problems, ${a.count} states | 1280: min ${b.min.toFixed(1)} px, overlaps ${ov(b)}, ${b.count} states`).toBe('');
  });
 }
