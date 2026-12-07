@@ -12,6 +12,10 @@
     {
       "page": "visualizations/probability.html",
       "basis": "syllabus-open-sources"
+    },
+    {
+      "page": "visualizations/logic.html",
+      "basis": "syllabus-open-sources"
     }
   ]
 }

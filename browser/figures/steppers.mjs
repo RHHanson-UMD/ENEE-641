@@ -11,6 +11,7 @@ export const STEPPERS={
  'visualizations/graph-structure.html':[{next:'#dfs-next',prev:'#dfs-prev',restart:'#dfs-reset'},{next:'#next',prev:'#prev',restart:'#reset'},{next:'#euler-next',prev:'#euler-prev',restart:null}],
  'visualizations/graph-traversal.html':[{next:'#next',prev:'#prev',restart:'#reset'}],
  'visualizations/heapsort.html':[{next:'#next',prev:'#prev',restart:'#reset'}],
+ 'visualizations/logic.html':[{next:'#ng-next',prev:'#ng-prev',restart:'#ng-reset'}],
  'visualizations/mst.html':[{next:'#next',prev:'#prev',restart:'#reset'}],
  'visualizations/parallel-algorithms.html':[{next:'#reduce-next',prev:'#reduce-prev',restart:'#reduce-reset'},{setup:['#scan summary','#scan-run'],next:'#scan-next',prev:'#scan-prev',restart:null}],
  'visualizations/parallel-prefix.html':[{next:'#tree-next',prev:'#tree-prev',restart:'#tree-reset'},{next:'#list-next',prev:'#list-prev',restart:'#list-reset'}],

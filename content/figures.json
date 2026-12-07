@@ -303,6 +303,26 @@
         "date": "2026-12-07",
         "by": "Claude Code inventory; owner confirmation pending"
       }
+    },
+    {
+      "figure_id": "visualizations-logic-html-svg-id-fx-tree",
+      "page": "visualizations/logic.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/logic.html; site/visualizations/logic-engine.js",
+      "reviewed": {
+        "date": "2026-12-07",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-logic-html-svg-id-qx-grid",
+      "page": "visualizations/logic.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/logic.html; site/visualizations/logic-engine.js",
+      "reviewed": {
+        "date": "2026-12-07",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
     }
   ]
 }

@@ -19,6 +19,7 @@ import {vertexCoverDefault,tspDefault,setCoverDefault,subsetSumDefault,trimDefau
 import {approxVertexCover,optimumCover} from '../visualizations/vertex-cover-engine.js';
 import {metricTsp,setCover,trim,exactSubsetSum,approxSubsetSum} from '../visualizations/approximation-engine.js';
 import {prefixTrace} from '../visualizations/parallel-algorithms-engine.js';
+import {analyze,parse,cnfSteps,negationSteps,NEGATION_PRESETS,quantifierOrder} from '../visualizations/logic-engine.js';
 import {countSelections,exactMoments,fmtQ,Q,add,mul,sub,div} from '../visualizations/probability-engine.js';
 import {arithmeticSum,squareSum,geometricSeries,kxSeries,integralBounds,ratioTail} from '../visualizations/summations-engine.js';
 import {listRank,costs} from '../visualizations/parallel-prefix-engine.js';
@@ -159,12 +160,16 @@ const X1=approxVertexCover(vertexCoverDefault.n,vertexCoverDefault.edges),X1opt=
 const X2=metricTsp(tspDefault.points),X3=setCover(setCoverDefault.universe,setCoverDefault.sets,setCoverDefault.preferredOrder);
 const X4=approxSubsetSum(subsetSumDefault.values,subsetSumDefault.target,subsetSumDefault.epsilon),X4exact=exactSubsetSum(subsetSumDefault.values,subsetSumDefault.target),X4trim=trim(trimDefault.values,trimDefault.delta);
 const Z2=tableInsertCosts(9),Z3ops=['push','push','push','push','push',{multipop:3},'push','push',{multipop:10},'push'],Z3=multipopCost(Z3ops);
+const K1=Object.fromEntries([['a','(p → q) ∧ (q → ¬r) ∧ p ∧ r'],['b','(p ↔ q) ∨ (q ↔ r) ∨ (p ↔ r)'],['c','(p → q) → (¬q → r)']].map(([k,f])=>{const c=analyze(f).classification;return [k,{kind:c.kind,trueRows:c.trueRows}];}));
+const K2=cnfSteps(parse('(p ↔ q) → r')),K3=negationSteps(NEGATION_PRESETS.find(x=>x.id==='bigo').f).at(-1).formula;
+const K4=quantifierOrder(Array.from({length:4},(_,x)=>Array.from({length:4},(_,y)=>(x+y)%4===3)));
 const U3=integralBounds('square',4,15),U4=ratioTail(2,'3/5',4);
 const L1=prefixTrace(Array.from({length:16},(_,i)=>i%5+1));
 const L6=listRank([3,6,1,5,2,4]),L7=costs(6);
 
 /** Topics in material-progression order. */
 export const TOPICS=[
+ {id:'logic',title:'Logic for algorithms',chapter:'Logic for algorithms; CLRS Ch. 3 and §34.4',page:'visualizations/logic.html'},
  {id:'foundations',title:'Foundations, growth and recurrences',chapter:'CLRS Ch. 1–4',page:'visualizations/foundations.html'},
  {id:'summations',title:'Summations and bounds',chapter:'CLRS App. A',page:'visualizations/summations.html'},
  {id:'probability',title:'Counting, probability and indicators',chapter:'CLRS App. C, Ch. 5',page:'visualizations/probability.html'},
@@ -293,12 +298,21 @@ export const ITEMS=[
  T('C1','probability','CLRS Ch. 5',null,'T','A permutation of 7 distinct items is chosen uniformly at random. Using indicator random variables, find the expected number of fixed points and the expected number of left-to-right maxima.',{fixedPoints:fmtQ(C1.fixed.mean),leftToRightMaxima:fmtQ(C1.records.mean)},{explain:'Position i is a fixed point with probability 1/7, so the fixed points have expectation 7·(1/7) = 1. Position i holds the largest of the first i values with probability 1/i, so the maxima have expectation H₇ = 363/140. Linearity needs no independence.',source:MCS,page:'visualizations/probability.html'}),
  T('C2','probability','CLRS App. C',null,'Q','Three items are chosen from 10 labelled items. Count the choices when (a) order matters and items may repeat, (b) order matters and they may not, (c) order does not matter and they may not, (d) order does not matter and they may.',C2,{explain:'10³ strings; 10·9·8 three-permutations; C(10, 3) subsets; C(12, 3) multisets.',source:MCS,page:'visualizations/probability.html'}),
  R('C3','probability','CLRS App. C, Ch. 5',null,'Indicators and independence','E[I{A}] = Pr{A}, and E[X + Y] = E[X] + E[Y] for any random variables, so the expectation of a count is the sum of the probabilities of its events. Events are mutually independent when every subcollection of two or more multiplies; pairwise independence (every two multiply) is weaker for three or more events. Variances of a sum add when the terms are pairwise independent.',MCS),
- T('C4','probability','CLRS App. C',null,'Q','A fraction 1/50 of parts is defective. An inspection flags a defective part with probability 19/20 and a good part with probability 1/25. What is Pr{defective | flagged}?',{answer:fmtQ(C4),flagged:fmtQ(C4flag)},{explain:'Bayes: Pr{D | F} = Pr{D}Pr{F | D}/Pr{F}, where Pr{F} = (1/50)(19/20) + (49/50)(1/25).',source:MCS,page:'visualizations/probability.html'})
+ T('C4','probability','CLRS App. C',null,'Q','A fraction 1/50 of parts is defective. An inspection flags a defective part with probability 19/20 and a good part with probability 1/25. What is Pr{defective | flagged}?',{answer:fmtQ(C4),flagged:fmtQ(C4flag)},{explain:'Bayes: Pr{D | F} = Pr{D}Pr{F | D}/Pr{F}, where Pr{F} = (1/50)(19/20) + (49/50)(1/25).',source:MCS,page:'visualizations/probability.html'}),
+ // Logic (original formulas; answers computed by site/visualizations/logic-engine.js)
+ T('K1','logic','Logic for algorithms',null,'T','Classify each formula as a tautology, a contradiction or contingent, and count its true rows: (a) (p → q) ∧ (q → ¬r) ∧ p ∧ r; (b) (p ↔ q) ∨ (q ↔ r) ∨ (p ↔ r); (c) (p → q) → (¬q → r).',K1,{explain:'Build the 8-row truth table of each formula. (a) forces p, then q, then ¬r, which clashes with r; (b) among three truth values two must agree; (c) is false only when p, q and r are all false.',source:MCS,page:'visualizations/logic.html'}),
+ T('K2','logic','Logic for algorithms',null,'T','Convert (p ↔ q) → r to CNF by rewriting: eliminate ↔ and →, push ¬ inward, distribute ∨ over ∧ and simplify. How many clauses remain?',{cnf:K2.text,clauses:K2.clauses.length},{explain:'¬((¬p ∨ q) ∧ (¬q ∨ p)) ∨ r becomes (p ∧ ¬q) ∨ (q ∧ ¬p) ∨ r; distributing gives four clauses, two of which contain a complementary pair and are dropped.',source:MCS,page:'visualizations/logic.html#evaluator'}),
+ T('K3','logic','CLRS Ch. 3',null,'Q','Write the negation of f = O(g), that is of ∃c>0 ∃n₀≥1 ∀n≥n₀ (0 ≤ f(n) ≤ c·g(n)), with ¬ pushed all the way in.',K3,{explain:'Each quantifier flips and keeps its bound, then De Morgan turns the conjunction into a disjunction of the complemented comparisons.',source:W('Big O notation','Big_O_notation'),page:'visualizations/logic.html#asymptotic'}),
+ T('K4','logic','Logic for algorithms',null,'Q','On D = {0, 1, 2, 3}, let P(x, y) be “(x + y) mod 4 = 3”. Are ∀x ∃y P(x, y) and ∃y ∀x P(x, y) true? Give the witnesses for the first.',{forallExists:K4.forallExists.value,existsForall:K4.existsForall.value,witnesses:K4.forallExists.witnesses},{explain:'For each x the single witness is y = 3 − x, which changes with x; so no one column is true for every x.',source:MCS,page:'visualizations/logic.html#predicates'})
 ];
 export const PLACEHOLDER={id:'L5',topic:'parallel',title:'Parallel algorithms: further topics',body:'More parallel-algorithm material will be added here.'};
 
 /** Mastery checklist: "I can …" statements per topic, ticked on site/review.html (stored only in the browser). */
 export const MASTERY=[
+ ['logic','truth-tables','build a truth table, classify a formula as a tautology, a contradiction or contingent, and convert it to CNF.'],
+ ['logic','implication','tell an implication from its converse and inverse, and use the contrapositive and De Morgan’s laws.'],
+ ['logic','quantifiers','negate a quantified statement and explain why ∀x ∃y and ∃y ∀x differ.'],
+ ['logic','proof-patterns','write f = O(g) and a loop invariant as quantified statements and choose a proof pattern for a claim.'],
  ['foundations','loop-invariant','state the insertion-sort loop invariant and show initialisation, maintenance and termination.'],
  ['foundations','recurrences','solve divide-and-conquer recurrences with the master theorem, a recursion tree or substitution.'],
  ['summations','closed-forms','evaluate arithmetic, geometric, differentiated geometric, harmonic and telescoping sums in closed form.'],

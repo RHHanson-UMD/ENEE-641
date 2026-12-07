@@ -2,9 +2,11 @@
  * Lesson order, foundations first: the single source of order for the index
  * (parts and chapter groups) and for the "Builds on / Next" links on lesson pages.
  * Regenerate with: node scripts/build-sequence.mjs
+ * A part lists `lead` cards (lessons placed before its chapter groups), `chapters` (CLRS chapter groups) and
+ * `cards` (lessons placed after them), in that order.
  */
 export const PARTS=[
- {id:'part-foundations',title:'Part I: Foundations and analysis tools',chapters:[1,2,3,7,4,9],cards:['summations.html','probability.html']},
+ {id:'part-foundations',title:'Part I: Foundations and analysis tools',lead:['logic.html'],chapters:[1,2,3,7,4,9],cards:['summations.html','probability.html']},
  {id:'part-sorting',title:'Part II: Sorting',chapters:[6,8]},
  {id:'part-data-structures',title:'Part III: Hashing and search trees',chapters:[11,12,13,18,14]},
  {id:'part-design',title:'Part IV: Design techniques',chapters:[15,16]},
@@ -19,6 +21,7 @@ export const REDIRECTS={'gpu-slide-figures.html':'gpu-tpu-figures.html'};
 
 /** Lesson order, foundations first. */
 export const SEQUENCE=[
+ ['logic.html','Logic for algorithms'],
  ['foundations.html','Foundations and recurrences'],
  ['summations.html','Summations and bounds'],
  ['probability.html','Counting, probability and indicators'],
@@ -65,6 +68,12 @@ export const TOPIC_GROUPS=[
     "id": "part-foundations",
     "title": "Part I: Foundations and analysis tools",
     "topics": [
+      {
+        "id": "logic-for-algorithms",
+        "title": "Logic for algorithms",
+        "href": "visualizations/logic.html",
+        "description": "Truth tables, CNF and DNF, satisfiability, quantifiers and their order, negation and the proof patterns behind correctness arguments"
+      },
       {
         "id": "algorithmic-reasoning",
         "title": "Algorithmic reasoning",

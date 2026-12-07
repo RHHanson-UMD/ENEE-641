@@ -16,13 +16,28 @@ test('every item is complete: id, topic, citation, open source, and an answer or
  assert.equal(new Set(ITEMS.map(x=>x.id)).size,ITEMS.length);
  const topics=new Set(TOPICS.map(t=>t.id));
  for(const x of ITEMS){
-  assert.ok(topics.has(x.topic),x.id);assert.match(x.chapter,/CLRS|Parallel|GPUs|2–3/,x.id);
+  assert.ok(topics.has(x.topic),x.id);assert.match(x.chapter,/CLRS|Parallel|GPUs|2–3|Logic/,x.id);
   assert.ok(!('lecture' in x),x.id+' carries no lecture field');
   const src=x.source;assert.ok(src&&/^https:\/\//.test(src.url)&&src.license,x.id+' open source');
   if(x.type==='R')assert.ok(x.title&&x.body.length>40,x.id);else assert.ok(x.prompt&&x.answer!==undefined&&x.explain,x.id);
  }
  for(const t of TOPICS)assert.ok(ITEMS.some(x=>x.topic===t.id),t.id+' has items');
  assert.equal(PLACEHOLDER.topic,'parallel');
+});
+
+test('logic: classifications, CNF, negation and quantifier order recomputed directly',()=>{
+ const rows=f=>{let n=0;for(let m=0;m<8;m++){const p=!(m&4),q=!(m&2),r=!(m&1);if(f(p,q,r))n++;}return n;};
+ const imp=(a,b)=>!a||b,kind=n=>n===8?'tautology':n===0?'contradiction':'contingent';
+ const fa=(p,q,r)=>imp(p,q)&&imp(q,!r)&&p&&r,fb=(p,q,r)=>p===q||q===r||p===r,fc=(p,q,r)=>imp(imp(p,q),imp(!q,r));
+ const k1=item('K1').answer;
+ for(const [k,f] of [['a',fa],['b',fb],['c',fc]])assert.deepEqual(k1[k],{kind:kind(rows(f)),trueRows:rows(f)},k);
+ assert.deepEqual([k1.a.trueRows,k1.b.trueRows,k1.c.trueRows],[0,8,7]);
+ const k2=item('K2').answer;assert.equal(k2.cnf,'(p ∨ q ∨ r) ∧ (¬p ∨ ¬q ∨ r)');assert.equal(k2.clauses,2);
+ const cnf=(p,q,r)=>(p||q||r)&&(!p||!q||r);assert.equal(rows((p,q,r)=>cnf(p,q,r)===imp(p===q,r)),8,'CNF is equivalent to (p ↔ q) → r');
+ assert.equal(item('K3').answer,'∀c>0 ∀n₀≥1 ∃n≥n₀ (f(n) < 0 ∨ f(n) > c·g(n))');
+ const k4=item('K4').answer,D=[0,1,2,3],P=(x,y)=>(x+y)%4===3;
+ assert.equal(k4.forallExists,D.every(x=>D.some(y=>P(x,y))));assert.equal(k4.existsForall,D.some(y=>D.every(x=>P(x,y))));
+ assert.deepEqual(k4.witnesses,D.map(x=>3-x));
 });
 
 test('foundations: insertion-sort state, growth order and recurrences checked numerically',()=>{

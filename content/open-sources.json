@@ -354,6 +354,16 @@
       "url": "https://rhhanson-umd.github.io/math/probability-axioms/",
       "title": "Probability axioms",
       "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/boolean-logic/",
+      "title": "Boolean logic",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/predicate-logic-quantifiers/",
+      "title": "Predicates and quantifiers",
+      "license": "See source"
     }
   ]
 }
