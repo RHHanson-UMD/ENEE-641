@@ -3,11 +3,11 @@
 // the "Builds on / Next" nav of each lesson page. Run with --check to verify only.
 import {readFileSync,writeFileSync} from 'node:fs';
 import path from 'node:path';import {fileURLToPath} from 'node:url';
-import {walk,applyHeader,onPage,migrateAnchors,studyGuide,shell,applyCatalogTopics} from './navigation.mjs';
+import {walk,applyHeader,onPage,onPageProblems,migrateAnchors,studyGuide,shell,applyCatalogTopics} from './navigation.mjs';
 import {studyPages} from './build-study-pages.mjs';
 import {resources} from './build-resources.mjs';
 import {indexText} from './build-search-index.js';
-import {PARTS,REVIEWS,SEQUENCE} from '../site/visualizations/course-sequence.js';
+import {PARTS,REVIEWS,SEQUENCE,TOPIC_GROUPS,LESSON_REVIEWS} from '../site/visualizations/course-sequence.js';
 
 const site=new URL('../site/',import.meta.url);
 const read=f=>readFileSync(new URL(f,site),'utf8');
@@ -18,6 +18,9 @@ export function renderNav(page){
  const i=SEQUENCE.findIndex(x=>x.page===page);
  if(i<0)throw new Error('not in sequence: '+page);
  const parts=[];
+ // The exam review for this lesson, from config: always the first, full-width line of the bar.
+ const review=LESSON_REVIEWS[page];
+ if(review)parts.push(`<span class="lesson-review">Review: <a href="../reviews/exam-${review}.html">Exam ${review}</a></span>`);
  if(i>0)parts.push(`<span>Builds on: <a href="./${SEQUENCE[i-1].page}" rel="prev">${esc(SEQUENCE[i-1].title)}</a></span>`);
  if(i<SEQUENCE.length-1)parts.push(`<span>Next: <a href="./${SEQUENCE[i+1].page}" rel="next">${esc(SEQUENCE[i+1].title)}</a></span>`);
  return `${OPEN}<nav class="lesson-sequence" aria-label="Lesson sequence">${parts.join('')}</nav>${CLOSE}`;
@@ -32,9 +35,9 @@ export function applyNav(html,page){
 }
 
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
-/** The "Subject map" strip above the catalog: one tile per part, numbered like the part. */
-export function renderTopics(){return `<div class="topics">${PARTS.map((p,i)=>`<div class="topic"><span>${ROMAN[i]}</span>${esc(p.title.replace(/^Part [IVX]+: /,''))}</div>`).join('')}</div>`;}
-export function applyTopics(html){const m=html.match(/<div class="topics">(?:<div class="topic">[\s\S]*?<\/div>)*<\/div>/);if(!m)throw new Error('topics strip not found');return html.replace(m[0],()=>renderTopics());}
+/** The "Subject map" strip above the catalog: one card per part, numbered like the part, linking to its part heading. */
+export function renderTopics(){return `<div class="topics">${TOPIC_GROUPS.map((g,i)=>`<a class="topic" href="#${g.id}"><span>${ROMAN[i]}</span>${esc(g.title.replace(/^Part [IVX]+: /,''))}</a>`).join('')}</div>`;}
+export function applyTopics(html){const m=html.match(/<div class="topics">(?:<(div|a) class="topic"[^>]*>[\s\S]*?<\/\1>)*<\/div>/);if(!m)throw new Error('topics strip not found');return html.replace(m[0],()=>renderTopics());}
 const CAT_OPEN='<div class="chapter-catalog" aria-label="Interactive lessons by chapter">';
 export function applyIndex(html){
  const a=html.indexOf(CAT_OPEN);if(a<0)throw new Error('catalog not found');
@@ -76,8 +79,9 @@ export function buildCourse(files,registry){
  result.set('study-guide.html',studyGuide());
  for(const [name,text] of Object.entries(studyPages()))result.set(name,text);
  result.set('search.html',shell('Search','<h1>Search</h1><form id="sr-form" role="search"><label for="sr-q">Search topics</label><input id="sr-q" type="search"><label for="sr-scope">Scope</label><select id="sr-scope"><option value="course">This course</option><option value="all">All courses</option></select><button type="submit">Search</button></form><p id="sr-status" role="status"></p><p id="sr-note" role="status"></p><ol id="sr-results"></ol>','<script type="module" src="visualizations/search.js"></script>'));
- for(const [name,text] of result){const rel=path.posix.relative(path.posix.dirname(name),'resources.html');result.set(name,onPage(applyHeader(migrateAnchors(text.replace(/href="https:\/\/rhhanson-umd\.github\.io\/(?:resources\.html|#resources)"/g,`href="${rel}"`)),name)));}
- result.set('resources.html',onPage(resources(result,registry)));
+ for(const [name,text] of result){const rel=path.posix.relative(path.posix.dirname(name),'resources.html');result.set(name,onPage(applyHeader(migrateAnchors(text.replace(/href="https:\/\/rhhanson-umd\.github\.io\/(?:resources\.html|#resources)"/g,`href="${rel}"`)),name),name));}
+ result.set('resources.html',onPage(resources(result,registry),'resources.html'));
+ const problems=[...result].filter(([name])=>name.endsWith('.html')).flatMap(([name,text])=>onPageProblems(text,name));if(problems.length)throw new Error(problems.join('\n'));
  result.set('search-index.json',indexText(result));return result;
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

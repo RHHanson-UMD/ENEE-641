@@ -51,6 +51,12 @@ export const SEQUENCE=[
  ['parallel-algorithms.html','Parallel algorithms'],
 ].map(([page,title])=>({page,title}));
 
+/** Exam review linked from the lesson-sequence bar at the foot of these lessons. */
+export const LESSON_REVIEWS={
+ 'foundations.html':1,'heapsort.html':1,'linear-sorting.html':1,'hashing.html':1,'bst.html':1,'balanced-deletion.html':1,
+ 'amortized.html':2,'graph-structure.html':2,'reliable-paths.html':2,'hamiltonian-figures.html':2,'tiled-matmul.html':2,
+};
+
 export const TOPIC_GROUPS=[
   {
     "id": "part-foundations",
