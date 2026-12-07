@@ -63,6 +63,14 @@ never from the page's own code. After the input, the figure's reset (or source/p
 the display shown on first load. Each page in `site/visualizations/` must have checks or be listed in `NO_CONTROLS`
 with a reason, so a new figure cannot be missed. A failure prints the selector and the text actually displayed.
 
+`browser/steppers.spec.mjs` checks every step-through widget listed in `browser/figures/steppers.mjs`. Previous must
+return exactly the earlier display, Next must replay the same step, and after the widget's reset or restart control
+the first step must replay exactly. Every "Previous" button in `site/visualizations/` must be listed there.
+
+The `browser` job always reports, so it can be a required check. It installs Chromium and runs the suite only when
+a change touches `site/`, `browser/`, the Playwright config, the package files or the workflow itself; see
+`browser/relevant.mjs`. A newer push to the same pull request cancels the older run.
+
 ## Live site verification
 
 A green deploy does not prove the public site is current, so the `verify-live` job in
