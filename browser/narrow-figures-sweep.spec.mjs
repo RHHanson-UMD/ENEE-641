@@ -127,12 +127,15 @@ for(const file of PAGES){
  });
 }
 
-// TEMPORARY report (removed in the next commit): smallest label and problem count per page at 375 and 1280 px.
-for(const file of PAGES){
- test(`REPORT ${file}`,async({page})=>{
-  test.setTimeout(600_000);
-  const a=await sweep(page,file);page.__w=1280;const b=await sweep(page,file);
+// TEMPORARY report (removed in the next commit): smallest label and problem count at 375 and 1280 px, for the pages
+// whose report the previous run's annotation limit cut off. One test, so it fails once with one line per page.
+test('REPORT',async({page})=>{
+ test.setTimeout(840_000);
+ const lines=[];
+ for(const file of PAGES.filter(p=>/graph-structure|vertex-cover/.test(p))){
+  page.__w=0;const a=await sweep(page,file);page.__w=1280;const b=await sweep(page,file);
   const ov=r=>r.problems.filter(p=>p.includes('overlapping')).length;
-  expect(`REPORT ${file} | 375: min ${a.min.toFixed(1)} px, ${a.problems.length} problems, ${a.count} states | 1280: min ${b.min.toFixed(1)} px, overlaps ${ov(b)}, ${b.count} states`).toBe('');
- });
-}
+  lines.push(`${file} | 375: min ${a.min.toFixed(1)} px, ${a.problems.length} problems, ${a.count} states | 1280: min ${b.min.toFixed(1)} px, overlaps ${ov(b)}, ${b.count} states`);
+ }
+ expect('REPORT '+lines.join(' ;; ')).toBe('');
+});
