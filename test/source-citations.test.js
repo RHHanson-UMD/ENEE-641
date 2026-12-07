@@ -9,10 +9,6 @@ import {join,relative,extname} from 'node:path';
 const site=fileURLToPath(new URL('../site/',import.meta.url));
 const TEXT=new Set(['.html','.js','.mjs','.css','.json','.md','.txt','.svg','.xml','.webmanifest']);
 const FILE_EXTENSION=/\.(pptx?|pdf|docx?)\b/i;
-// Open-source URLs listed in content/open-sources.json are public references, not private files: exactly those
-// URLs are removed from a line before it is checked. Any other PDF or document name is still flagged.
-const REGISTERED=JSON.parse(readFileSync(new URL('../content/open-sources.json',import.meta.url),'utf8')).sources.map(s=>s.url).filter(u=>FILE_EXTENSION.test(u));
-const unregistered=line=>REGISTERED.reduce((l,u)=>l.replaceAll(u,'').replaceAll(u.replaceAll('&','&amp;'),''),line);
 const DECK_NAME=/\b(?:Chapter\d+[A-Za-z]*\d+[a-z]?-20\d\d|Class\d+[A-Z][a-z]+\d+-20\d\d)\b|TPUs \d+[A-Z][a-z]+20\d\d|first classes20\d\d/;
 
 function walk(dir){
@@ -31,15 +27,6 @@ test('citation patterns catch private file names and accept neutral identifiers'
  }
 });
 
-test('only exact registered open-source URLs are exempt from the file-name check',()=>{
- assert.ok(REGISTERED.length>0,'expected a registered PDF open source');
- const url=REGISTERED[0];
- assert.ok(!FILE_EXTENSION.test(unregistered(`<a href="${url}">reading</a>`)),'registered URL is exempt');
- assert.ok(FILE_EXTENSION.test(unregistered(`<a href="${url}">x</a> see notes.pdf`)),'other names on the line are still flagged');
- assert.ok(FILE_EXTENSION.test(unregistered('https://example.org/private/'+url.split('/').pop())),'the same file name elsewhere is flagged');
- assert.ok(FILE_EXTENSION.test(unregistered(url+'x.pdf')),'a longer URL is flagged');
-});
-
 test('no site file names or cites private slide, PDF or document files',()=>{
  const files=walk(site);
  assert.ok(files.length>20,'expected to scan the site tree');
@@ -49,7 +36,7 @@ test('no site file names or cites private slide, PDF or document files',()=>{
   if(FILE_EXTENSION.test(rel)) offenders.push(rel+': file of a restricted type');
   if(!TEXT.has(extname(path).toLowerCase())) continue;
   readFileSync(path,'utf8').split('\n').forEach((line,i)=>{
-   const rest=unregistered(line),hit=rest.match(FILE_EXTENSION)||rest.match(DECK_NAME);
+   const hit=line.match(FILE_EXTENSION)||line.match(DECK_NAME);
    if(hit) offenders.push(`${rel}:${i+1}: ${hit[0]}`);
   });
  }

@@ -159,8 +159,9 @@ test('page: control defaults match the reset defaults and the engine instances t
 test('page: notation matches the parallel-algorithms page, sources are linked, wording is neutral',()=>{
  const conv=markup.match(/<p class="fine" id="conventions">([\s\S]*?)<\/p>/)[1];
  for(const s of ['1-indexed and written A(i)','assignment is “:=”','log means log₂','n = 2ᵏ','W(n) counts operations','T(n) counts rounds','x(n), d(n) and p(n)','CLRS Ch. 27 uses a different, multithreaded model'])assert.ok(conv.includes(s),s);
- for(const url of ['https://en.wikipedia.org/wiki/Prefix_sum','https://en.wikipedia.org/wiki/Pointer_jumping','https://en.wikipedia.org/wiki/Analysis_of_parallel_algorithms','https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf','./parallel-algorithms.html'])assert.ok(markup.includes(`href="${url}"`),url);
+ for(const url of ['https://en.wikipedia.org/wiki/Prefix_sum','https://en.wikipedia.org/wiki/Pointer_jumping','https://en.wikipedia.org/wiki/Analysis_of_parallel_algorithms','./parallel-algorithms.html'])assert.ok(markup.includes(`href="${url}"`),url);
  assert.doesNotMatch(markup,/CLRS (?:Section|§)\s*27/);
+ assert.ok(markup.includes('G. E. Blelloch, “Prefix Sums and Their Applications” (CMU tech report CMU-CS-90-190, 1990)'),'Blelloch cited as plain text');
  const visible=markup.replace(/<(style|script)\b[\s\S]*?<\/\1>/g,'').replace(/<[^>]+>/g,' ');
  assert.doesNotMatch(visible,/\b(?:the course|the instructor|in class|lecture|slides?|homework|HW|exams?|recitation|transcript)\b/i);
  for(const s of ['4n − 2','2 log n + 2','3 log n + 2','n log n + 1','n(⌈log n⌉ + 1)','O(n log n)'])assert.ok(visible.includes(s),s);
