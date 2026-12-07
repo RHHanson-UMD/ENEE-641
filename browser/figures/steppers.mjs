@@ -12,7 +12,7 @@ export const STEPPERS={
  'visualizations/graph-traversal.html':[{next:'#next',prev:'#prev',restart:'#reset'}],
  'visualizations/heapsort.html':[{next:'#next',prev:'#prev',restart:'#reset'}],
  'visualizations/mst.html':[{next:'#next',prev:'#prev',restart:'#reset'}],
- 'visualizations/parallel-algorithms.html':[{next:'#reduce-next',prev:'#reduce-prev',restart:'#reduce-reset'},{setup:['#scan-run'],next:'#scan-next',prev:'#scan-prev',restart:null}],
+ 'visualizations/parallel-algorithms.html':[{next:'#reduce-next',prev:'#reduce-prev',restart:'#reduce-reset'},{setup:['#scan summary','#scan-run'],next:'#scan-next',prev:'#scan-prev',restart:null}],
  'visualizations/red-black-tree.html':[{next:'#next',prev:'#prev',restart:'#reset'}],
  'visualizations/reductions-map.html':[{next:'#next',prev:'#previous',restart:'#restart'}],
  'visualizations/shortest-paths.html':[{next:'#next',prev:'#prev',restart:'#reset'}],
