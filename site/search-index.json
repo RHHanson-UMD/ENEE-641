@@ -6,181 +6,181 @@
       "title": "Recurrences, sorting and selection",
       "url": "visualizations/foundations.html",
       "area": "Part I: Foundations and analysis tools",
-      "text": "Merge sort — Chapter 2 · Lomuto partition — Chapter 7 · Recursion tree — Chapter 4 · Selection — Chapter 9 Original manipulable examples for the opening algorithms and proof techniques: merge sort, quicksort partition, asymptotic bounds and recurrence methods, then randomized selection and median-of-medians. This page uses independent arrays, not copied textbook figures."
+      "text": "The RAM model — Chapters 1–2 · Asymptotic notation and its properties — Chapter 3 · Quicksort and Lomuto PARTITION — Chapter 7 · Solving recurrences — Chapter 4 · Randomized quicksort and expected comparisons — Chapter 7 · Minimum, and minimum with maximum — Chapter 9 · Insertion sort, merge and merge sort — Chapter 2 · Selection: RANDOMIZED-SELECT, then SELECT — Chapter 9 · RANDOMIZED-SELECT · SE"
     },
     {
       "title": "Chapter 6 — Heap sort explorer",
       "url": "visualizations/heapsort.html",
       "area": "Part II: Sorting",
-      "text": "Build and sort a max heap · Proof and complexity This original animation explains heapify, BUILD-MAX-HEAP, and the sorted suffix. CLRS uses 1-based indices; this implementation internally uses 0-based arrays."
+      "text": "Why a heap: insertion keeps shifting · Shape: a nearly complete tree in an array · Key invariant: the max-heap property · MAX-HEAPIFY: repairing an infringement · BUILD-MAX-HEAP · BUILD is linear, proved twice · HEAPSORT · Build and sort a max heap · Priority queues A heap answers &ldquo;what is the largest key?&rdquo; at once and repairs itself in O(log n) time after each change. It is built in t"
     },
     {
       "title": "Chapter 8 — Linear-time sorting lab",
       "url": "visualizations/linear-sorting.html",
       "area": "Part II: Sorting",
-      "text": "Stable counting sort · Least-significant-digit radix sort · Bucket sorting and assumptions · Key proof obligations This lab contrasts comparison decision-tree lower bounds against integer-key counting and radix sorting, then studies bucket sorting under distribution assumptions. All demonstration arrays below are original practice data."
+      "text": "The lower bound: Theorem 8.1 · Stable counting sort · Least-significant-digit radix sort · Bucket sorting and assumptions · Summary and pitfalls This lab starts from the decision-tree lower bound for comparison sorting and then shows three sorts that escape it by using the keys themselves: counting sort and radix sort for integer keys, and bucket sort under a distribution assumption."
     },
     {
       "title": "Hashing, collisions and universal families",
       "url": "visualizations/hashing.html",
       "area": "Part III: Hashing and search trees",
-      "text": "Separate chaining · Open addressing · Universal hashing · Additional coverage Based on CLRS Chapter 11. This site uses original text and computations, not copyrighted textbook diagrams. Chaining and probing are distinct collision-resolution methods. The load factor is α=n/m."
+      "text": "Separate chaining · SUH is a yardstick, not an assumption you can implement · Hash functions in practice: division and multiplication · Universal hashing · Open addressing (reading level) · Perfect hashing (reading level) Based on CLRS 3e Chapter 11. A hash table answers a stream of INSERT, SEARCH and DELETE requests in O(1) expected time each, by giving up any order among the keys. Chaining and o"
     },
     {
       "title": "Chapter 12 — Binary search tree explorer",
       "url": "visualizations/bst.html",
       "area": "Part III: Hashing and search trees",
-      "text": "Editable search tree · Invariant and deletion cases Explore search paths, inorder traversal and the successor-based deletion cases from CLRS Chapter 12. Duplicates are allowed here: left keys ≤ node and right keys ≥ node. This independent engine inserts duplicate keys on the right."
+      "text": "Editable search tree · The binary-search-tree property · INORDER-TREE-WALK is O(n): strong induction · Successor: two cases · Deletion: four cases with TRANSPLANT · FYI: randomly built trees Explore search paths, inorder traversal, successors and the deletion cases from CLRS 3e Chapter 12. A binary search tree is built in two layers: first the combinatorial shape, a binary tree whose nodes carry k"
     },
     {
       "title": "Rebalance with colors and rotations.",
       "url": "visualizations/red-black-tree.html",
       "area": "Part III: Hashing and search trees",
-      "text": "Tree after this insertion · Repair events · Invariants and the logarithmic height guarantee Insert keys into a red-black binary search tree. Watch repairs for a red uncle, an inside child, and an outside child. Black NIL leaves are implicit at missing child pointers."
+      "text": "Fields and the NIL sentinel · Black height, height and Lemma 13.1 · Rotations, before any colors · Insertion as one case analysis · Why the cases are exhaustive · Correctness by induction on the iterations · Cost · Insertion lab · Tree after this insertion · Repair events · Deletion A red-black tree is a binary search tree that keeps one extra bit per node, a color, and uses it to hold the height "
     },
     {
-      "title": "When a node fills, a key rises.",
+      "title": "Four children? Split, and pass the problem up.",
       "url": "visualizations/two-three-tree.html",
       "area": "Part III: Hashing and search trees",
-      "text": "Current tree · Insertion events · Why the tree remains balanced A 2–3 tree stores one or two keys in each node, every internal node has two or three children, and all leaves remain at the same depth. Insert keys and watch full nodes split and promote their middle keys upward."
+      "text": "Current tree · Insertion steps · The shape first, then the keys · search(a) · Insert by absorb(a, b) · Why the tree stays balanced: the infringement climbs · Pitfalls · Which 2–3 tree this is, and B-trees This page uses the leaf-oriented 2–3 tree: the keys sit only at the leaves, increasing from left to right, and every internal node has two or three children and stores the largest key below each "
     },
     {
       "title": "Delete, repair, verify",
       "url": "visualizations/balanced-deletion.html",
       "area": "Part III: Hashing and search trees",
-      "text": "Tree and scenario · Deletion steps · Invariants and correctness Step through red-black deletion and its fix-up cases, and 2–3-tree deletion with its borrow, merge and root-contraction repairs. Each tree family has an original default scenario and two practice scenarios that isolate other cases. Every tree and key sequence here is this site's own."
+      "text": "Tree and scenario · Deletion steps · discard(a) · Why it works: the same climbing infringement · The alternative to RB-DELETE · Pitfalls Deleting from a balanced search tree can be done without RB-DELETE. This page deletes from the leaf-oriented 2–3 tree of the insertion page, using the same engine: discard(a) removes a leaf, and a node left with one child (the infringement) is repaired by a borro"
     },
     {
       "title": "Small extra fields. Powerful queries.",
       "url": "visualizations/augmented-trees.html",
       "area": "Part III: Hashing and search trees",
-      "text": "Order statistics — i-th smallest element · Interval tree — search for any overlap · Augmentation versus rebalancing Subtree sizes enable order statistics, while the maximum upper endpoint in an interval subtree lets a search skip branches safely. These are static balanced search trees illustrating the augmentation invariants—not full dynamic red-black tree insertion/deletion implementations."
+      "text": "Order statistics — i-th smallest element · Six ways two intervals can sit · Interval tree — search for any overlap · Why INTERVAL-SEARCH is correct · Augmentation versus rebalancing Data structures are raw material: take a standard structure and add a field so that it answers a new query. Here the base is a red-black tree, standing for any balanced binary search tree. For each added field ask two "
     },
     {
       "title": "Make subproblems visible.",
       "url": "visualizations/dynamic-programming.html",
       "area": "Part IV: Design techniques",
-      "text": "Matrix-chain multiplication · Longest common subsequence · Optimal substructure and complexity Two classic examples: choose the cheapest parenthesization of a matrix product, and find the longest common subsequence (LCS) of two strings. Advance the table one layer at a time to understand how previous subproblems determine later answers."
+      "text": "Why “programming”? · Optimal substructure: the license for DP · Matrix-chain multiplication · Longest common subsequence · Correctness and running time Notation. This page uses 1-based indices as in CLRS 3e: a chain is A1A2…An, and Xi is the prefix ⟨x1,…,xi⟩ of X, with X0 empty. log means log2. Bounds are written with O; Θ is kept for theorem statements."
     },
     {
       "title": "Take the locally best choice.",
       "url": "visualizations/greedy.html",
       "area": "Part IV: Design techniques",
-      "text": "1. Activity selection — earliest finish first · 2. Huffman coding — merge the two least frequent · Frequency queue and merge · Final symbol codes · Why the greedy choice is safe Two independent Chapter 16 examples: finish-time greedy interval scheduling and least-frequency-first Huffman coding. Every decision can be inspected, and the results are compared against exact small-instance computations."
+      "text": "Greedy versus dynamic programming · 1. Activity selection: earliest finish first · 2. Huffman coding: merge the two least frequent · Frequency queue and merge · Final symbol codes · Why the greedy choice is safe Notation. This page uses 1-based indices as in CLRS 3e: events a1,…,an, characters c in an alphabet C. log means log2. Bounds are written with O; Θ is kept for theorem statements."
     },
     {
       "title": "Build the same minimum tree two ways.",
       "url": "visualizations/mst.html",
       "area": "Part V: Graph algorithms and amortized analysis",
-      "text": "Weighted undirected graph · Current result · Decision explanation · The cut property Kruskal chooses low-weight edges and skips those that close a cycle. Prim grows a connected visited set by taking its lightest outgoing edge. Compare their steps and final minimum weights."
+      "text": "Weighted undirected graph · Current result · Decision explanation · Trees, cuts and why the greedy choice is safe · What a tree is · The cut property · Kruskal and Prim, by induction · Union–find, simplest form · Running times A spanning tree of a connected undirected graph is a set of edges that reaches every vertex and contains no simple cycle; a minimum spanning tree (MST) is one of least total"
     },
     {
       "title": "Amortized analysis",
       "url": "visualizations/amortized.html",
       "area": "Part V: Graph algorithms and amortized analysis",
-      "text": "Dynamic array doubling · Binary-counter increment: a second independent example CLRS 3rd-edition Sections 17.1–17.2 introduce aggregate and accounting analysis. This original worked example illustrates both viewpoints. A similar credit argument bounds BUILD-MAX-HEAP in Chapter 6."
+      "text": "First amortized example: BUILD-MAX-HEAP is linear · Dynamic array doubling · Binary-counter increment: a second independent example CLRS 3rd-edition Chapter 17 introduces aggregate, accounting and potential analysis. The first example below is a token (accounting) argument for BUILD-MAX-HEAP from Chapter 6; two original worked examples follow, each analysed from more than one viewpoint."
     },
     {
       "title": "What the queue knows.",
       "url": "visualizations/graph-traversal.html",
       "area": "Part V: Graph algorithms and amortized analysis",
-      "text": "Graph and state · Queue (front first) · Distances / indegrees · Traversal record · Why the approaches work Switch between breadth-first search (BFS) on an undirected graph and topological sorting on a directed acyclic graph. Each step records the work queue, discovered vertices, and changes to distance or indegree."
+      "text": "Graph and state · Queue (front first) · Distances / in-degrees · Traversal record · Representing a graph · Breadth-first search · Pseudocode · Correctness · Running time · Printing a shortest path · Pitfalls · Topological order Switch between breadth-first search (BFS) on an undirected graph and topological sorting on a directed acyclic graph. Each step records the work queue, discovered vertices,"
     },
     {
       "title": "From DFS timestamps to graph structure",
       "url": "visualizations/graph-structure.html",
       "area": "Part V: Graph algorithms and amortized analysis",
-      "text": "Depth-first search, step by step · Undirected graph explorer · DFS event trace (low values) · Remove a vertex or an edge · Euler tours and trails · Proof checklist CLRS Chapter 22 covers DFS discovery and finish times, tree/back/forward/cross edges, articulation points, bridges, biconnected components and Euler tours. Step through a depth-first search first, then analyse an undirected graph's low-"
+      "text": "Depth-first search: the procedure · 1. The outer loop and the visit · 2. The stack and the active intervals · 3. Intuition: exploring a maze · Depth-first search, step by step · Edge types, running time and topological order · The forest, redrawn · Undirected graphs have only T and B edges · Running time · Topological order from finish times · Undirected graph explorer · DFS event trace (low value"
     },
     {
       "title": "How distance estimates converge.",
       "url": "visualizations/shortest-paths.html",
       "area": "Part V: Graph algorithms and amortized analysis",
-      "text": "Directed graph · Distance and predecessor table · Recent relaxations · What the algorithms guarantee Examine how relaxation changes distance estimates from source vertex 1. Bellman–Ford allows negative edges and detects reachable negative cycles; Dijkstra requires nonnegative edge weights and finalizes the currently closest tentative vertex."
+      "text": "Scope and structure · Directed graph · Distance and predecessor table · Recent relaxations · Bellman–Ford · Directed acyclic graphs: shortest and longest paths · Dijkstra's algorithm The setting is a directed graph G(V,E) with a weight function w: E → ℝ and a single source s, here vertex 1. An edge from u to v is written u→v. δ(s,v) is the true shortest-path distance and d(v) is the current estima"
     },
     {
-      "title": "Reliable paths: a Dijkstra transformation",
+      "title": "Reliable paths: products become sums",
       "url": "visualizations/reliable-paths.html",
       "area": "Part V: Graph algorithms and amortized analysis",
-      "text": "Change probabilities and inspect each finalized vertex · Step-by-step selection · Why the method works This original practice module illustrates a shortest-path transformation: turn a product objective into an additive one, or adapt Dijkstra to finalize the largest product. The graph below is original."
+      "text": "Setting · The −log transform · Change probabilities and inspect each finalized vertex · Step-by-step selection · Edge cases and pitfalls This original practice page shows one shortest-path transformation. Taking −log of every edge value turns a product objective into an additive one, and ordinary Dijkstra then solves it. The setting and graphs are original."
     },
     {
       "title": "Floyd–Warshall, one intermediary at a time.",
       "url": "visualizations/floyd-warshall.html",
       "area": "Part V: Graph algorithms and amortized analysis",
-      "text": "Distance matrix D⁽ᵏ⁾ · Path query · Directed weighted graph · Current updates · The dynamic programming recurrence At iteration k, every shortest path is allowed to use the first k vertices as internal intermediate vertices. Advance the recursion and inspect exactly which distance entries improve. This is an original illustration, not the book's Figure 25.1."
+      "text": "From matrix products to Floyd–Warshall · Distance matrix D⁽ᵏ⁾ · Path query · Directed weighted graph · Current updates · The Floyd–Warshall recurrence All-pairs shortest paths: for every ordered pair of vertices i, j in a directed weighted graph on vertices 1, …, n, find δ(i,j). This page builds up to Floyd–Warshall in three steps: a min-plus matrix product, then repeated squaring, then the Floyd–"
     },
     {
       "title": "Figure 34.13 — follow the reductions.",
       "url": "visualizations/reductions-map.html",
       "area": "Part VI: Hardness and approximation",
-      "text": "Choose a reduction graph · Why the direction of an arrow matters Source: Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Figure 34.13; CLRS Chapter 34. The default graph uses the source reduction structure but has been drawn independently."
+      "text": "1. Look-alike pairs · 2. Decision versus optimization · 3. Reductions · 3b. The direction of a reduction · 4. Languages and encodings · 5. P, NP, co-NP and NPC · 6. CIRCUIT-SAT and the recipe · 7. SAT and 3-CNF-SAT · 8. The graph branch, then the number branch · 9. Recap: the reduction tree · Trace a route Source: Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 3rd ed., Figure 34.13"
     },
     {
-      "title": "Figure 34.14 — from clauses to clique witnesses.",
+      "title": "§34.5.1 — from clauses to clique witnesses.",
       "url": "visualizations/clique-cover.html",
       "area": "Part VI: Hardness and approximation",
-      "text": "Truth assignment · Proof: both directions matter Original example in the style of CLRS, Introduction to Algorithms, 2nd ed., Figure 34.14; CLRS Chapter 34. The default is this site's own satisfiable three-clause formula, drawn in an original layout. Explore two linked polynomial-time reductions. Each clause supplies three literal-vertices. Edges connect vertices from different clauses when their l"
+      "text": "Definitions, side by side · Truth assignment · Proof: both directions matter Original example in the style of CLRS, Introduction to Algorithms, 3rd ed., §34.5.1; CLRS Chapter 34. The default is this site's own satisfiable three-clause formula, drawn in an original layout. Explore two linked polynomial-time reductions. Each clause supplies three literal-vertices. Edges connect vertices from differe"
     },
     {
       "title": "Figure 34.15 — Clique becomes vertex cover.",
       "url": "visualizations/figure34-15.html",
       "area": "Part VI: Hardness and approximation",
-      "text": "Select vertices as a proposed clique in G · G — original graph · Complement of G · Why the equivalence holds for every subset Original example in the style of Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Figure 34.15; CLRS Chapter 34. The default is this site's own six-vertex graph with a four-vertex clique, drawn in an original layout."
+      "text": "Select vertices as a proposed clique in G · G — original graph · Complement of G · Why the equivalence holds for every subset Original example in the style of Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 3rd ed., Figure 34.15; CLRS Chapter 34. The default is this site's own seven-vertex graph with a four-vertex clique, drawn in an original layout."
     },
     {
       "title": "Vertex cover, Hamiltonian cycle and TSP",
       "url": "visualizations/hamiltonian-figures.html",
       "area": "Part VI: Hardness and approximation",
-      "text": "Figure 34.16 — Edge widget · Figure 34.17 — VERTEX-COVER to HAM-CYCLE · Figure 34.18 — Weighted traveling-salesperson tour Three independently drawn interactive lessons for CLRS Chapter 34, using the CLRS second-edition Figure 34.16, 34.17 and 34.18 numbering. The 34.16 gadget is the standard construction; the default instances for 34.17 and 34.18 are original examples in the style of those figure"
+      "text": "Hamilton cycles · §34.5.3 — Widget (gadget) Wuv · §34.5.3 — VERTEX-COVER to HAM-CYCLE · §34.5.4 — Weighted traveling-salesperson tour Three independently drawn interactive lessons for CLRS 3e Chapter 34: the widget and the VERTEX-COVER to HAM-CYCLE construction of §34.5.3, and a weighted tour for the traveling-salesman problem of §34.5.4. The widget is the standard construction; the default instan"
     },
     {
       "title": "A tour with cost zero?",
       "url": "visualizations/ham-tsp.html",
       "area": "Part VI: Hardness and approximation",
-      "text": "Original graph G · Complete TSP instance · Why the reduction is correct The polynomial-time reduction from HAM-CYCLE to decision TSP uses a complete graph. Original edges get weight 0; missing edges get weight 1. A tour with total cost at most 0 exists exactly when the original graph has a Hamiltonian cycle."
+      "text": "The travelling-salesperson problem · Original graph G · Complete TSP instance · Why the reduction is correct The polynomial-time reduction from HAM-CYCLE to decision TSP uses a complete graph. Original edges get weight 0; missing edges get weight 1. A tour with total cost at most 0 exists exactly when the original graph has a Hamiltonian cycle."
     },
     {
       "title": "From logic to arithmetic.",
       "url": "visualizations/subset-sum.html",
       "area": "Part VI: Hardness and approximation",
-      "text": "Change the truth assignment. · Constructed numbers · The original formula · Why the construction works. · Choose one literal per variable · Use slack to reach 4 · Detect an unsatisfied clause Explore how a satisfying assignment for a 3-CNF formula becomes a subset of decimal numbers with an exact target sum."
+      "text": "The problem and the table. · Change the truth assignment. · Constructed numbers · The original formula · Why the construction works. · Choose one literal per variable · Use fillers to reach 4 · Detect an unsatisfied clause Explore how a satisfying assignment for a 3-CNF formula becomes a subset of decimal numbers with an exact target sum."
     },
     {
       "title": "Figure 35.1 — Vertex cover: why two is enough.",
       "url": "visualizations/vertex-cover.html",
       "area": "Part VI: Hardness and approximation",
-      "text": "Graph and matching · Walk through the algorithm · Try changing the tie-break · Why this guarantees a 2-approximation Original example in the style of CLRS, Introduction to Algorithms, 2nd ed., Figure 35.1; CLRS Chapter 35. The default graph is this site's own seven-vertex, eight-edge example, chosen so the same idea shows: the algorithm's cover is twice the optimum. Follow the approximation algori"
+      "text": "Start with trees: an exact greedy method · APPROX-VERTEX-COVER · Graph and matching · Walk through the algorithm · Try changing the tie-break · Theorem 35.1: why this guarantees a 2-approximation · Pitfall: a worst-case factor is bad publicity Original example in the style of CLRS, Introduction to Algorithms, 3rd ed., Figure 35.1; CLRS Chapter 35. The default graph is this site's own seven-vertex,"
     },
     {
       "title": "Approximate. Compare. Prove.",
       "url": "visualizations/approximation-lab.html",
       "area": "Part VI: Hardness and approximation",
-      "text": "Figure 35.2 — Metric traveling salesman: MST preorder · Figure 35.3 — Set cover: greedy versus optimal · Available sets · SUBSET-SUM FPTAS and TRIM · Candidate lists after each item · Interactive TRIM Three original manipulable demonstrations for CLRS Chapter 35. Exact solvers here are deliberately restricted to small inputs so you can compare answers; the polynomial-time approximation procedures "
+      "text": "Section 35.1: vertex cover · Approximation ratio · Figure 35.2 — Metric traveling salesman: MST doubling · Theorem 35.2 · Beyond the core · Figure 35.3 — Set cover: greedy versus optimal · Available sets · SUBSET-SUM FPTAS and TRIM · Candidate lists after each item · Interactive TRIM The core of CLRS Chapter 35 here is Section 35.1, vertex cover (on its own page), and Section 35.2: the approximati"
     },
     {
       "title": "GPU/TPU algorithms: blocking matrix multiplication",
       "url": "visualizations/tiled-matmul.html",
       "area": "Part VII: Accelerators and parallel algorithms",
-      "text": "Why tiles matter · Source example and boundary reasoning Blocking (tiling) a matrix product lets each tile be reused from fast memory. This explorer works through a 1000×1000 matrix multiplication with 100×100 tiles in a constrained cache."
+      "text": "Counting fetches · Comparing tile sides Blocking (tiling) a matrix product lets each tile be reused from fast memory. This explorer counts memory fetches for an n×n product cut into b×b tiles; the default is an original 1200×1200 product with 240×240 tiles."
     },
     {
       "title": "GPU/TPU figures: blocks, energy and systolic flow",
       "url": "visualizations/gpu-tpu-figures.html",
       "area": "Part VII: Accelerators and parallel algorithms",
-      "text": "Four-block matrix multiplication · Input X · Input Y · Output Z · Historical energy-cost motivation · Preloaded-weight systolic example · Figure/source boundary Original, interactive diagrams for three GPU and TPU ideas: four-block matrix multiplication, the energy cost of data movement, and a weight-stationary systolic array. This page separates exact mathematical examples from illustrative timin"
+      "text": "Vocabulary · Four-block matrix multiplication · Input X · Input Y · Output Z · Energy: instructions and data movement cost more than arithmetic · The argument, in order · Weight-stationary systolic example · Sources Original, interactive diagrams for three GPU and TPU ideas: four-block matrix multiplication, the energy cost of data movement, and a weight-stationary systolic array. This page separa"
     },
     {
       "title": "Systolic arrays: computation flows through the grid",
       "url": "visualizations/systolic-array.html",
       "area": "Part VII: Accelerators and parallel algorithms",
-      "text": "What the processing elements do · How this relates to the GPU block model Domain-specific architectures such as TPUs and NPUs move data through grids of multiply–accumulate cells. For a weight-stationary matrix-vector example, see the GPU and TPU figures. This separate lab explores a different output-stationary matrix-matrix architecture. Not every NPU uses the same hardware. This page illustrates"
+      "text": "Weight-stationary dataflow · How this relates to the GPU block model Domain-specific architectures such as TPUs and NPUs move data through grids of multiply–accumulate cells. This page develops the weight-stationary array for y = Wx; its interactive version is in the GPU and TPU figures. The array described here is a simplified original model; it is not the actual datapath of any commercial TPU, N"
     },
     {
-      "title": "Think in parallel: work, depth, and prefix sums",
+      "title": "Think in parallel: PRAM, work and depth",
       "url": "visualizations/parallel-algorithms.html",
       "area": "Part VII: Accelerators and parallel algorithms",
-      "text": "PRAM and the work–depth model · Parallel summation: PRAM form and work–depth form · Two ways to count the same summation · From work–depth to PRAM: the scheduling theorem · Breadth-first search in parallel · Prefix sums and stable compaction · When parallelism helps—and when it doesn't This page introduces parallel algorithms: the PRAM model and its read/write conventions, summation in PRAM form a"
+      "text": "The PRAM model · Work, time and speed-up · Summation, first with explicit processors · Two drawbacks · The same summation in work–depth form · Two ways to count the same summation · The WD-presentation sufficiency theorem · Breadth-first search in parallel · When parallelism helps, and when it doesn't · Coming next This page begins parallel algorithms: the PRAM model, summation written first with "
     },
     {
       "title": "Study guide",
@@ -210,7 +210,7 @@
       "title": "Resources",
       "url": "resources.html",
       "area": "Study tools",
-      "text": "Textbooks · Open sources used · Balanced Tree Deletion | ENEE 641 · DFS, Bridges and Euler Tours | ENEE 641 · Reliable Paths — ENEE 641 Independent Practice · Figure 34.13 — NP-completeness reduction map | ENEE 641 · Figure 34.14 — 3-CNF-SAT to CLIQUE | ENEE 641 · 3-CNF-SAT to SUBSET-SUM | ENEE 641 Learning Lab · GPU/TPU Tiling — ENEE 641 · GPU/TPU — Interactive figures | ENEE 641 · NPU/TPU Systol"
+      "text": "Textbooks · Open sources used · Red-black tree insertion | ENEE 641 · 2–3 Tree Insertion | ENEE 641 · Balanced Tree Deletion | ENEE 641 · Augmented Search Trees | ENEE 641 · Dynamic Programming Lab | ENEE 641 · Greedy activity selection and Huffman coding | ENEE 641 · Minimum spanning trees | ENEE 641 · Chapter 22 Graph Traversal | ENEE 641 · DFS, Bridges and Euler Tours | ENEE 641 · Reliable Path"
     }
   ]
 }

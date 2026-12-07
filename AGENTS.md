@@ -18,7 +18,7 @@ For every interactive source-inspired figure, provide an independently drawn vis
 
 ## Topics, textbook and citations
 
-Lessons follow the topics and order of the course syllabus. Explanations, examples and figures are original work based on CLRS (2nd, 3rd or 4th edition) and the open sources listed on each page.
+Lessons follow the topics and order of the course syllabus. Explanations, examples and figures are original work based on CLRS, 3rd edition, and the open sources listed on each page.
 
 Figure and section numbers differ between CLRS editions: cite the edition you checked.
 

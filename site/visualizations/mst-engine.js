@@ -13,12 +13,14 @@ export function validateMst(n,edges){
   const k=Math.min(u,v)+':'+Math.max(u,v);if(seen.has(k))throw Error('Duplicate undirected edge');seen.add(k);
  });
 }
-function dsu(n){
- const parent=Array.from({length:n},(_,i)=>i),rank=Array(n).fill(0);
- function find(x){while(parent[x]!==x){parent[x]=parent[parent[x]];x=parent[x]}return x}
+// Union by height: T(v) is the parent array; FIND climbs to the root without changing the tree,
+// and UNION hooks the lower root under the higher one (ties: the second root goes under the first).
+export function dsu(n){
+ const parent=Array.from({length:n},(_,i)=>i),height=Array(n).fill(0);
+ function find(x){while(parent[x]!==x)x=parent[x];return x}
  function join(a,b){let u=find(a),v=find(b);if(u===v)return false;
-  if(rank[u]<rank[v])[u,v]=[v,u];parent[v]=u;if(rank[u]===rank[v])rank[u]++;return true;}
- return {find,join,parent};
+  if(height[u]<height[v])[u,v]=[v,u];parent[v]=u;if(height[u]===height[v])height[u]++;return true;}
+ return {find,join,parent,height};
 }
 export function kruskal(n,edges){
  validateMst(n,edges);const sets=dsu(n),sorted=edges.map((e,i)=>({u:e[0],v:e[1],w:e[2],id:i})).sort((a,b)=>a.w-b.w||a.id-b.id);

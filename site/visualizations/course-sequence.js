@@ -246,7 +246,7 @@ export const TOPIC_GROUPS=[
         "id": "clique-vertex-cover",
         "title": "CLIQUE → VERTEX-COVER",
         "href": "visualizations/figure34-15.html",
-        "description": "Select clique vertices, construct the complementary graph, and verify an original six-vertex example or practice graphs."
+        "description": "Select clique vertices, construct the complementary graph, and verify an original seven-vertex example or practice graphs."
       },
       {
         "id": "edge-gadget",

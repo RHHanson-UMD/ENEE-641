@@ -6,8 +6,8 @@ import {LITERALS,DEFAULT_ASSIGNMENT,PROVENANCE,TARGET,NUMBERS,CLAUSES,evaluateSu
 const holds=(c,a)=>c.some(l=>(a[Math.abs(l)-1]===1)===(l>0));
 const assignments=Array.from({length:8},(_,n)=>[n&1,(n>>1)&1,(n>>2)&1]);
 
-test('default formula: an original 3-variable, 4-clause example in the style of Fig. 34.19',()=>{
- assert.match(PROVENANCE,/^Original example in the style of CLRS Fig\. 34\.19/);
+test('default formula: an original 3-variable, 4-clause example in the style of CLRS 3e §34.5.5',()=>{
+ assert.match(PROVENANCE,/^Original example in the style of CLRS 3e, §34\.5\.5$/);
  assert.equal(LITERALS.length,4);
  assert.ok(LITERALS.every(c=>c.length===3&&new Set(c.map(Math.abs)).size===3));
  const sat=assignments.filter(a=>LITERALS.every(c=>holds(c,a)));

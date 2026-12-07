@@ -16,3 +16,19 @@ test('binary counter exact flips and bounded amortized cost',async()=>{
  }
  assert.throws(()=>binaryCounterTrace(3,8));assert.throws(()=>binaryCounterTrace(0,1));
 });
+
+test('BUILD-MAX-HEAP token argument comes first and points to the heapsort page',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const page=readFileSync(new URL('../site/visualizations/amortized.html',import.meta.url),'utf8');
+ const text=page.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<[^>]+>/g,' ');
+ const first=page.indexOf('<section');assert.equal(first,page.indexOf('<section class="panel" id="build-heap-tokens">'));
+ assert.ok(text.includes('First amortized example: BUILD-MAX-HEAP is linear'));
+ assert.ok(page.includes('href="./heapsort.html"'));
+ for(const s of ['$2 on each internal node','at least $h remains','2h + 2','at most h + 1','1-based arrays','base 2'])assert.ok(text.includes(s),s);
+ assert.ok(page.includes('id="binary-counter"'));
+});
+test('independent check: total MAX-HEAPIFY heights never exceed the $2-per-internal-node deposit',()=>{
+ const height=(i,n)=>{let h=0;while(2*i<=n){i*=2;h++;}return h;};
+ for(let n=1;n<=600;n++){let spent=0;for(let i=1;i<=Math.floor(n/2);i++)spent+=height(i,n);assert.ok(spent<=2*Math.floor(n/2),String(n));}
+ for(let H=0;H<=9;H++){const n=2**(H+1)-1;let spent=0;for(let i=1;i<=n;i++)spent+=height(i,n);assert.equal(2*Math.floor(n/2)-spent,H);}
+});

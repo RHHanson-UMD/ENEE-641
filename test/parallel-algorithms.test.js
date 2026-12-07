@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {reductionTrace,prefixTrace,compactByFlag,workDepthBound,summationForms,scheduleRounds} from '../site/visualizations/parallel-algorithms-engine.js';
-test('lecture eight-element summation model: two n operations, log n plus two rounds',()=>{
+test('eight-element summation: 2n operations, log n + 2 rounds',()=>{
  const a=[3,-1,4,1,5,9,-2,6],r=reductionTrace(a);
  assert.equal(r.sum,25);assert.equal(r.work,2*a.length);assert.equal(r.additionWork,a.length-1);
  assert.equal(r.depth,Math.log2(a.length)+2);
@@ -46,7 +46,7 @@ test('summation in two forms: work-depth totals 2n; PRAM holds n processors, n l
   assert.ok(g.rounds.every(r=>r.active+r.idle===n&&r.active>=1));
  }
 });
-test('scheduling theorem: ceil(x_i/p) per round matches brute-force simulation and stays within x/p + t',()=>{
+test('sufficiency theorem: ceil(x_i/p) per round matches brute-force simulation and stays within x/p + t',()=>{
  const brute=(x,p)=>{let left=x,steps=0;while(left>0){left-=Math.min(p,left);steps++;}return steps;};
  let state=7;const rnd=m=>{state=(Math.imul(state,1103515245)+12345)>>>0;return state%m;};
  for(let trial=0;trial<300;trial++){

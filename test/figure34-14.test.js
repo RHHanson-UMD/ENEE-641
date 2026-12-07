@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {formulaExamples,formulaSatisfied,reductionGraph,selectedCompatible,findClique,isClique,enumerateAssignments,complementGraph,isVertexCover} from '../site/visualizations/reduction-engine.js';
 
-test('default formula: an original three-clause example in the style of Figure 34.14, with its witness',()=>{
+test('default formula: an original three-clause example in the style of CLRS 3e §34.5.1, with its witness',()=>{
  const d=formulaExamples.default,graph=reductionGraph(d.clauses);
  assert.equal(d.id,'original-3cnf');
- assert.match(d.provenance,/^Original example in the style of CLRS 2nd ed\., Fig\. 34\.14/);
+ assert.match(d.provenance,/^Original example in the style of CLRS 3e, §34\.5\.1$/);
  assert.equal(d.clauses.length,3);assert.ok(d.clauses.every(c=>c.length===3&&new Set(c.map(l=>l.variable)).size===3));
  assert.equal(formulaSatisfied(d.clauses,d.assignment),true);
  const witness=selectedCompatible(graph,d.assignment,d.preferredLiteralIndices);

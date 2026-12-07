@@ -6,10 +6,10 @@ const summary=document.getElementById('result-state');
 const resultNumber=document.getElementById('result-number');
 const assignmentResult=document.querySelector('.assignment-result');
 const explanations=[
-  'One true literal contributes 1. Select both slack numbers (1 + 2) to reach 4.',
-  'Two true literals contribute 2. Select the 2-valued slack number to reach 4.',
-  'Three true literals contribute 3. Select the 1-valued slack number to reach 4.',
-  'No true literals: both slack numbers add at most 3, so this digit cannot reach 4.'
+  'One true literal contributes 1. Select both fillers (1 + 2) to reach 4.',
+  'Two true literals contribute 2. Select the filler worth 2 to reach 4.',
+  'Three true literals contribute 3. Select the filler worth 1 to reach 4.',
+  'No true literals: both fillers add at most 3, so this digit cannot reach 4.'
 ];
 function prettyLabel(label) {
   const s=document.createElement('span');
@@ -56,8 +56,8 @@ function draw() {
   andGate.classList.toggle('false',!sat);
   const failed=result.clauseCounts.findIndex(c=>c===0);
   const text=failed===-1
-    ? `All four clauses are satisfied. True literal counts are ${result.clauseCounts.join(', ')}; the chosen slack numbers complete every clause digit to 4.`
-    : `Clause C${failed+1} has no true literals. It contributes 0, and its two slack numbers add only 1 + 2 = 3. The selected sum cannot equal ${TARGET}.`;
+    ? `All four clauses are satisfied. True literal counts are ${result.clauseCounts.join(', ')}; the chosen fillers complete every clause digit to 4.`
+    : `Clause C${failed+1} has no true literals. It contributes 0, and its two fillers add only 1 + 2 = 3. The selected sum cannot equal ${TARGET}.`;
   document.getElementById('explanation').textContent=text;
 }
 controls.forEach(el=>el.addEventListener('change',draw));

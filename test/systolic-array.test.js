@@ -1,9 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {systolicMatmul,referenceMatmul} from '../site/visualizations/systolic-array-engine.js';
 test('output stationary 2x2 systolic model has four products per output',()=>{
- const A=[[1,2],[3,4]],B=[[5,6],[7,8]];
+ const A=[[3,1],[2,5]],B=[[1,4],[2,-1]];
  const s=systolicMatmul(A,B);
- assert.deepEqual(s.result,[[19,22],[43,50]]);
+ assert.deepEqual(s.result,[[5,11],[12,3]]);assert.deepEqual(s.result,referenceMatmul(A,B));
  assert.equal(s.ticks,4);assert.equal(s.multiplications,8);
  assert.deepEqual(s.rounds.map(r=>r.products.length),[1,3,3,1]);
  assert.equal(s.rounds[0].products[0].row,0);

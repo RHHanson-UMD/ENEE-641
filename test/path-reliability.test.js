@@ -32,6 +32,14 @@ test('zero-probability feasible walk differs from unreachable destination',()=>{
 });
 test('log transform nonnegative for positive probabilities and correctly handles zero',()=>{
  let e=logarithmicWeights([['a','b',1],['b','c',.5],['a','c',0]]);
- assert.equal(e[0][2],0);assert.ok(Math.abs(e[1][2]-Math.log(2))<1e-12);assert.equal(e[2][2],Infinity);
+ assert.equal(e[0][2],0);assert.ok(Math.abs(e[1][2]-1)<1e-12);assert.equal(e[2][2],Infinity);
  assert.throws(()=>logarithmicWeights([['a','b',1.2]]));assert.throws(()=>reliablePath(['a','b'],[['a','b',-1]],'a','b'));
+});
+test('Dijkstra on −log weights: finalized distances never decrease and map back to products',()=>{
+ const v=['a','b','c','d'],e=[['a','b',.8],['b','d',.8],['a','c',.9],['c','d',.6],['b','c',.95]];
+ const r=reliablePath(v,e,'a','d');
+ for(let i=1;i<r.trace.length;i++)assert.ok(r.trace[i].distance>=r.trace[i-1].distance);
+ for(const t of r.trace)assert.ok(Math.abs(t.reliability-2**-t.distance)<1e-12);
+ const sum=logarithmicWeights(r.edges.map(x=>[x.from,x.to,x.reliability])).reduce((x,w)=>x+w[2],0);
+ assert.ok(Math.abs(sum-r.distance)<1e-12);assert.ok(Math.abs(2**-r.distance-r.reliability)<1e-12);
 });
