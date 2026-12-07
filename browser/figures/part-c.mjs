@@ -167,6 +167,23 @@ function minCover(n, edges) {
 const VC_PATH = [[0,1],[1,2],[2,3],[3,4]];                          // "Practice — path (5 vertices)"
 const VC_APPROX = approxCover(VC_PATH, [0, 1, 2, 3]), VC_OPT = minCover(5, VC_PATH);   // 4 vs 2
 
+// ---------- Summations (CLRS 3e App. A), own fractions and sums ----------
+/** The page's display rule, restated: whole values as integers, others to 6 significant digits. */
+const showNum = v => (Number.isInteger(v) && Math.abs(v) < 1e15 ? String(v) : String(Number(v.toPrecision(6)))).replace(/^-/, '−');
+const fgcd = (a, b) => (b ? fgcd(b, a % b) : Math.abs(a));
+const frac = (n, d) => { const g = fgcd(n, d); return [n / g, d / g]; };
+const fsum = (x, y) => frac(x[0] * y[1] + y[0] * x[1], x[1] * y[1]);
+const showFrac = ([n, d]) => (d === 1 ? String(n) : `${n}/${d} ≈ ${showNum(n / d)}`);
+// Σ k (3/4)^k: ratio at k0 = 4 is (5/4)(3/4) = 15/16; head k = 1..3; tail bound a_4/(1 − 15/16); exact x/(1 − x)².
+let SUM_HEAD = [0, 1];
+for (let k = 1; k <= 3; k++) SUM_HEAD = fsum(SUM_HEAD, frac(k * 3 ** k, 4 ** k));
+const SUM_A4 = frac(4 * 3 ** 4, 4 ** 4), SUM_TAIL = frac(SUM_A4[0] * 16, SUM_A4[1]);
+// Σ_{k=3}^{10} k² and the integrals of x² over [2, 10] and [3, 11].
+let SUM_SQ = 0; for (let k = 3; k <= 10; k++) SUM_SQ += k * k;
+const SQ_LO = (10 ** 3 - 2 ** 3) / 3, SQ_HI = (11 ** 3 - 3 ** 3) / 3;
+// Σ_{k=1}^{20} k, kept terms k = 11..20 each ≥ 11, largest term 20.
+let SUM_LIN = 0; for (let k = 1; k <= 20; k++) SUM_LIN += k;
+
 export const FIGURES_C = {
   'visualizations/parallel-algorithms.html': [
     {
@@ -268,6 +285,38 @@ export const FIGURES_C = {
         '#gate-1': 'OR 0',
       },
       reset: [{ click: '#reset-assignment' }],
+    },
+  ],
+  'visualizations/summations.html': [
+    {
+      name: `splitting Σ_{k=1}^{20} k at s = 10: sum ${SUM_LIN}, lower bound 10 × 11, upper bound 20 × 20`,
+      readouts: ['#split-sum', '#split-lower', '#split-upper', '#split-ratio'],
+      input: [{ select: '#split-f', value: 'linear' }, { fill: '#split-n', value: '20' }, { range: '#split-s', value: 10 }],
+      expect: { '#split-sum': showNum(SUM_LIN), '#split-lower': showNum(10 * 11), '#split-upper': showNum(20 * 20), '#split-ratio': showNum(SUM_LIN / 110) },
+      reset: [{ click: '#split-reset' }],
+    },
+    {
+      name: 'ratio bound for k(3/4)^k from k₀ = 4: r = 15/16, exact sum 12',
+      readouts: ['#tail-r', '#tail-head', '#tail-bound', '#tail-total', '#tail-exact'],
+      input: [{ select: '#tail-p', value: '1' }, { select: '#tail-x', value: '3/4' }, { fill: '#tail-k0', value: '4' }],
+      expect: { '#tail-r': showFrac(frac(15, 16)), '#tail-head': showFrac(SUM_HEAD), '#tail-bound': showFrac(SUM_TAIL),
+        '#tail-total': showFrac(fsum(SUM_HEAD, SUM_TAIL)), '#tail-exact': showFrac(frac(3 * 16, 4)) },
+      reset: [{ click: '#tail-reset' }],
+    },
+    {
+      name: `integral bounds for Σ_{k=3}^{10} k²: ${SUM_SQ} between ∫_2^10 and ∫_3^11 of x²`,
+      readouts: ['#int-sum', '#int-lower', '#int-upper', '#int-gap'],
+      input: [{ select: '#int-f', value: 'square' }, { fill: '#int-m', value: '3' }, { fill: '#int-n', value: '10' }],
+      expect: { '#int-sum': showNum(SUM_SQ), '#int-lower': showNum(SQ_LO), '#int-upper': showNum(SQ_HI), '#int-gap': showNum(SQ_HI - SQ_LO),
+        '#int-status': t => t.includes('lie above the curve') && t.includes('the lower bound') },
+      reset: [{ click: '#int-reset' }],
+    },
+    {
+      name: 'practice rejects an answer that is not a number',
+      readouts: ['#practice-prompt', '#practice-feedback'],
+      input: [{ fill: '#practice-input', value: 'abc' }, { click: '#practice-check' }],
+      expect: { '#practice-feedback': 'Enter a whole number, a fraction such as 7/12, or a decimal.' },
+      reset: [{ click: '#practice-reset' }],
     },
   ],
   'visualizations/systolic-array.html': [
