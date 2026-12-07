@@ -142,6 +142,7 @@ test('page: every control has a label, ids are unique, figures have titles, stat
  for(const id of ['tree-svg','work-svg','list-svg'])assert.match(markup,new RegExp(`<svg id="${id}"[^>]*aria-labelledby="${id}-title"><title id="${id}-title">`),id);
  for(const id of ['tree-status','tree-stats','work-out','pack-out','list-status','list-stats','sched-out','prac-out'])assert.match(markup,new RegExp(`id="${id}"[^>]*role="status"`),id);
  assert.match(markup,/<main id="main" class="lab" data-basis="syllabus-open-sources">/);
+ for(const id of ['tree-svg','work-svg','list-svg'])assert.match(markup,new RegExp(`<div class="fig-scroll" tabindex="0" role="region" aria-label="[^"]+"><svg id="${id}"`),id+' sits in a focusable scroll region');
  for(const m of markup.matchAll(/<div class="controls">([\s\S]*?)<\/div>/g))assert.doesNotMatch(m[1],/<button/,'buttons sit in .actions rows');
 });
 
@@ -158,7 +159,7 @@ test('page: control defaults match the reset defaults and the engine instances t
 test('page: notation matches the parallel-algorithms page, sources are linked, wording is neutral',()=>{
  const conv=markup.match(/<p class="fine" id="conventions">([\s\S]*?)<\/p>/)[1];
  for(const s of ['1-indexed and written A(i)','assignment is “:=”','log means log₂','n = 2ᵏ','W(n) counts operations','T(n) counts rounds','x(n), d(n) and p(n)','CLRS Ch. 27 uses a different, multithreaded model'])assert.ok(conv.includes(s),s);
- for(const url of ['https://en.wikipedia.org/wiki/Prefix_sum','https://en.wikipedia.org/wiki/Pointer_jumping','https://en.wikipedia.org/wiki/Analysis_of_parallel_algorithms','./parallel-algorithms.html'])assert.ok(markup.includes(`href="${url}"`),url);
+ for(const url of ['https://en.wikipedia.org/wiki/Prefix_sum','https://en.wikipedia.org/wiki/Pointer_jumping','https://en.wikipedia.org/wiki/Analysis_of_parallel_algorithms','https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf','./parallel-algorithms.html'])assert.ok(markup.includes(`href="${url}"`),url);
  assert.doesNotMatch(markup,/CLRS (?:Section|§)\s*27/);
  const visible=markup.replace(/<(style|script)\b[\s\S]*?<\/\1>/g,'').replace(/<[^>]+>/g,' ');
  assert.doesNotMatch(visible,/\b(?:the course|the instructor|in class|lecture|slides?|homework|HW|exams?|recitation|transcript)\b/i);
