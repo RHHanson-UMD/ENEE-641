@@ -1,9 +1,9 @@
 /**
  * Independent demonstrations for the ENEE 641 parallel-algorithms lesson.
  * Topics: the PRAM model, summation in PRAM and work–depth form, the
- * work–depth-to-PRAM scheduling theorem, the work and depth of BFS, prefix sums
- * and compaction. All examples here are original. Arrays use JS 0-based positions
- * while PRAM pseudocode conventionally uses 1-based indexing.
+ * WD-presentation sufficiency theorem, the work and depth of BFS, and an early
+ * prefix-sum/compaction preview. All examples here are original. Arrays use JS
+ * 0-based positions; the page's pseudocode and displays use 1-based A(i).
  */
 function check(values) {
   if (!Array.isArray(values) || !values.length || values.length>128 ||
@@ -83,7 +83,7 @@ export function summationForms(values) {
     workDepthWork:r.work,pramProcessors:n,pramWork:n*r.depth,pramAdditionWork:n*additionRounds,idleSlots:n*r.depth-r.work};
 }
 /**
- * Scheduling theorem: a work–depth algorithm whose round i performs x_i operations runs
+ * WD-presentation sufficiency theorem: a work–depth algorithm whose round i performs x_i operations runs
  * on p PRAM processors with round i taking ceil(x_i/p) steps, and ceil(x_i/p) <= x_i/p + 1. Summing over the
  * t rounds gives at most x/p + t steps for total work x, i.e. O(W/p + T).
  */

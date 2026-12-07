@@ -33,18 +33,100 @@
 <main id="main" class="lesson">
 <div class="section-label">CHAPTER 34 / NP-COMPLETENESS / REDUCTION STRUCTURE</div>
 <h1>Figure 34.13 — follow the reductions.</h1>
-<p>Source: Cormen, Leiserson, Rivest &amp; Stein, <em>Introduction to Algorithms</em>, 2nd ed., <strong>Figure 34.13</strong>; CLRS Chapter 34. The default graph uses the source reduction structure but has been drawn independently.</p> <p class="reference">Each reduction in this chain is a standard result. Open proofs: Jeff Erickson, <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/" rel="noopener noreferrer"><em>Algorithms</em></a>, Chapter 12, “NP-Hardness” (CC BY 4.0, as stated on the book’s home page), sometimes by an equivalent route (3SAT → independent set → clique; vertex cover → subset sum).</p>
+<p>Source: Cormen, Leiserson, Rivest &amp; Stein, <em>Introduction to Algorithms</em>, 3rd ed., <strong>Figure 34.13</strong>; CLRS Chapter 34. The default graph uses the source reduction structure but has been drawn independently.</p> <p class="reference">Each reduction in this chain is a standard result. Open proofs: Jeff Erickson, <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/" rel="noopener noreferrer"><em>Algorithms</em></a>, Chapter 12, “NP-Hardness” (CC BY 4.0, as stated on the book’s home page), sometimes by an equivalent route (3SAT → independent set → clique; vertex cover → subset sum).</p>
+<p class="note"><strong>Notation.</strong> This page uses Σ for an alphabet, Σ* for the set of finite strings over it and L ⊆ {0,1}* for a language. ⟨G⟩, ⟨C⟩ and ⟨G,k⟩ are the encodings of a graph, a circuit and a graph with a number. Problem names are in capitals, and L′ ≤<sub>P</sub> L means that L′ reduces to L in polynomial time. Graphs are G(V,E) with n = |V| and m = |E|; the length of an input string x is |x|. log means base 2, and bounds are written with O. Theorem and lemma numbers are those of CLRS 3e.</p>
+<p>The ideas build in this order: look-alike problems, decision versus optimization, reductions, languages and encodings, the classes P, NP, co-NP and NPC, CIRCUIT-SAT and the five-step recipe, SAT and 3-CNF-SAT, and then the graph and number branches. The <a href="#tree">reduction tree</a> at the end collects every step.</p>
+<section class="panel" id="look-alikes">
+<h2>1. Look-alike pairs</h2>
+<p>A small change in a problem statement can move it from easy to (as far as anyone knows) hard. Three pairs to keep side by side:</p>
+<ul>
+<li><strong>Shortest versus longest simple path.</strong> Shortest paths from one source take O(nm) time with Bellman–Ford, even with negative edges, provided there is no negative cycle. Deciding whether a graph has a simple path with at least k edges is NP-complete.</li>
+<li><strong>Euler tour versus Hamilton cycle.</strong> An Euler tour uses every <em>edge</em> exactly once; a connected graph has one exactly when every vertex has even degree, which is checked in O(n + m) time. A Hamilton cycle visits every <em>vertex</em> exactly once, and HAM-CYCLE is NP-complete.</li>
+<li><strong>2-CNF versus 3-CNF satisfiability.</strong> With at most two literals per clause, satisfiability is decided in polynomial time (each clause a ∨ b is the pair of implications ¬a → b and ¬b → a). With three literals per clause, 3-CNF-SAT is NP-complete.</li>
+</ul>
+<p>Nobody has proved that the second problem of any pair needs more than polynomial time. What is known is that each is NP-complete, so a polynomial-time algorithm for any one of them would give one for every problem in NP.</p>
+</section>
+<section class="panel" id="decision">
+<h2>2. Decision versus optimization</h2>
+<p>An <em>optimization problem</em> asks for a best value: the largest clique, the cheapest tour. A <em>decision problem</em> asks a yes/no question, usually with a threshold k: does G have a clique of size at least k? NP-completeness is a theory of decision problems.</p>
+<p>The two are close. An optimizer answers the decision question by comparing its value with k, so the decision version is no harder. Conversely, if the optimum is an integer between 0 and U, binary search on k finds it with O(log U) calls to a decision algorithm; for a clique, U ≤ n, so O(log n) calls suffice. A polynomial-time decision algorithm therefore gives the optimum value in polynomial time.</p>
+</section>
+<section class="panel" id="reductions">
+<h2>3. Reductions</h2>
+<p>Engineers reuse solvers all the time: to handle a new problem, translate its input into the input of a problem that already has a good program, run that program and read off the answer. A reduction is such a translation, with a guarantee.</p>
+<p><strong>Definition.</strong> L′ ≤<sub>P</sub> L when there is a function f, computable in polynomial time, such that for every string x, x ∈ L′ ⇔ f(x) ∈ L. Yes-instances map to yes-instances and no-instances map to no-instances; a proof must establish both directions of the ⇔.</p>
+<p><strong>Lemma 34.3.</strong> If L′ ≤<sub>P</sub> L and L ∈ P, then L′ ∈ P: compute f(x), then run the polynomial-time algorithm for L on it. The total time is polynomial because |f(x)| is at most polynomial in |x|.</p>
+</section>
+<section class="panel" id="proof">
+<h2>3b. The direction of a reduction</h2>
+<p class="note"><strong>The rule to remember.</strong> To prove that a new language L is NP-hard, reduce a <em>known</em> NP-complete language L′ <em>to</em> L, that is, show L′ ≤<sub>P</sub> L. The arrow points from the known hard problem to the new one. Reducing L to a known hard problem proves nothing about L: every language in P also reduces to SAT.</p>
+<p>If <strong>A ≤ₚ B</strong>, then a polynomial-time algorithm for B would also solve A in polynomial time: transform an A instance into B, solve it, and reuse the answer. Conversely, if A is already NP-hard, this reduction helps establish NP-hardness of B. Membership of B in NP must also be proved before concluding that B is NP-complete.</p>
+<p>Polynomial-time reductions compose: if A ≤ₚ B and B ≤ₚ C, then A ≤ₚ C. A chain in the graph represents this composition. The highlighted path is one route to a result, not a proof that its individual arrows are valid; those reductions require separate mathematical constructions.</p>
+<p><strong>Reverse use.</strong> As an algorithm, L′ ≤<sub>P</sub> L is used left to right: solve L′ by calling a solver for L. As a hardness proof it is read right to left: if L were easy, L′ would be too. Practice often runs the algorithmic direction with SAT: a problem is translated into a SAT formula and handed to an engineered SAT solver, which frequently succeeds on real instances even though no polynomial worst-case bound is known.</p>
+</section>
+<section class="panel" id="languages">
+<h2>4. Languages and encodings</h2>
+<p>An alphabet Σ is a finite set of symbols, and Σ* is the set of all finite strings over Σ, including the empty string. A <em>language</em> is any set L ⊆ Σ*; this page takes Σ = {0,1}. A decision problem becomes a language through an encoding: CLIQUE is the set of strings ⟨G,k⟩ such that G has a clique of size k. An algorithm <em>decides</em> L when it outputs 1 on every string in L and 0 on every other string.</p>
+<p><strong>Polynomial means polynomial in the encoded length.</strong> Testing whether N is prime by trial division tries every divisor up to √N, about √N divisions. That looks polynomial, but ⟨N⟩ has only about log N bits, and √N = 2<sup>(log N)/2</sup> is exponential in that length. Reasonable encodings (binary or decimal numbers, adjacency lists or matrices) change input lengths only polynomially, so they agree on what is in P; writing numbers in unary does not.</p>
+</section>
+<section class="panel" id="classes">
+<h2>5. P, NP, co-NP and NPC</h2>
+<p><strong>P</strong> is the class of languages decided in polynomial time, O(|x|<sup>c</sup>) for some constant c.</p>
+<p><strong>Verification and NP.</strong> A verifier is a two-argument algorithm A(x, y); the certificate y is a candidate solution, such as a clique, a tour or a satisfying assignment. L ∈ NP when there are a polynomial-time verifier A and a constant c such that x ∈ L exactly when some certificate y with |y| = O(|x|<sup>c</sup>) gives A(x, y) = 1. Verification concerns yes-instances only: when x ∉ L, no certificate is accepted, but nothing promises a short proof that x is a no-instance. The name stands for “nondeterministic polynomial time” (this page does not use the nondeterministic model); NP does <em>not</em> mean “non-polynomial”. Every language in P is in NP, since the verifier can ignore y and decide x directly.</p>
+<p><strong>co-NP</strong> is the class of languages whose complement is in NP: their no-instances have short certificates. P is closed under complement, so P ⊆ NP ∩ co-NP.</p>
+<p><strong>NPC.</strong> L is NP-complete when (1) L ∈ NP and (2) L′ ≤<sub>P</sub> L for every L′ ∈ NP. A language that satisfies (2), whether or not it satisfies (1), is NP-hard. By Theorem 34.4, if any NP-complete language is in P, then P = NP; equivalently, if any language in NP is not in P, then no NP-complete language is in P. NP-completeness is evidence of hardness, not a proof of it: a fast algorithm for one NP-complete problem would settle the P versus NP question.</p>
+<p><strong>Four possible pictures.</strong> Nobody knows how P, NP and co-NP relate. The possibilities are (a) P = NP = co-NP; (b) P ≠ NP but NP = co-NP; (c) NP ≠ co-NP but P = NP ∩ co-NP; (d) NP ≠ co-NP and P ≠ NP ∩ co-NP. The widely believed picture is (d). Sketch of why these are all the cases: if P = NP, then co-NP = co-P = P, which is (a). Otherwise P ≠ NP; if NP = co-NP, that is (b); if NP ≠ co-NP, then P either equals NP ∩ co-NP, which is (c), or is a proper subset of it, which is (d).</p>
+</section>
+<section class="panel" id="circuit-sat">
+<h2>6. CIRCUIT-SAT and the recipe</h2>
+<p>CIRCUIT-SAT = {⟨C⟩ : C is a satisfiable Boolean combinational circuit}. The circuit has AND, OR and NOT gates and one output; it is satisfiable when some assignment to its inputs makes the output 1.</p>
+<p><strong>Lemma 34.5: CIRCUIT-SAT ∈ NP.</strong> The certificate gives a value to every wire. The verifier checks every gate against its input wires and checks that the output is 1, in time linear in the size of the circuit.</p>
+<p><strong>Lemma 34.6: CIRCUIT-SAT is NP-hard (sketch).</strong> Let L ∈ NP have a verifier A that runs in time T = O(|x|<sup>c</sup>). Write the whole state of the computer running A (program, program counter, registers and working memory) as one bit string: a <em>configuration</em>, or instantaneous description. One step of the computer is a fixed combinational circuit M that maps a configuration to the next one. Chain T copies of M. Hard-wire the bits of x into the first configuration, leave the certificate bits y as the circuit’s free inputs, and take as the output the bit where A writes its answer. The circuit is satisfiable exactly when some y gives A(x, y) = 1, that is, exactly when x ∈ L, and its size is polynomial in |x|.</p>
+<p><strong>Theorem 34.7.</strong> CIRCUIT-SAT is NP-complete. This is the one problem proved hard from first principles; every other proof here is a reduction. The first result of this kind was proved for SAT by Cook and, independently, by Levin, and is commonly called the Cook–Levin theorem; Karp then showed that a long list of familiar combinatorial problems are NP-complete.</p>
+<p><strong>The recipe (Lemma 34.8).</strong> If L′ is NP-complete and L′ ≤<sub>P</sub> L, then L is NP-hard, because ≤<sub>P</sub> is transitive; if also L ∈ NP, then L is NP-complete. Every proof that follows has five steps:</p>
+<ol>
+<li>Prove L ∈ NP: give a certificate and a polynomial-time verifier.</li>
+<li>Pick a known NP-complete language L′ that is close to L.</li>
+<li>Give the map f from instances of L′ to instances of L.</li>
+<li>Prove x ∈ L′ ⇔ f(x) ∈ L, in both directions.</li>
+<li>Prove that f runs in polynomial time.</li>
+</ol>
+</section>
+<section class="panel" id="sat-3cnf">
+<h2>7. SAT and 3-CNF-SAT</h2>
+<p>SAT asks whether a Boolean formula is satisfiable. Formulas combine variables with AND (∧), OR (∨), NOT (¬), implication (→) and if-and-only-if (↔, which as a gate is XNOR). CIRCUIT-SAT, SAT and 3-CNF-SAT form one family of satisfiability problems. A 3-CNF formula is an AND of clauses, each an OR of exactly three literals.</p>
+<p><strong>CIRCUIT-SAT ≤<sub>P</sub> SAT (Theorem 34.9).</strong> Give every wire of the circuit a fresh variable. Each gate becomes a small formula stating that its output wire equals the gate applied to its input wires, such as x<sub>out</sub> ↔ (x<sub>a</sub> ∧ x<sub>b</sub>). The formula is the AND of the output wire’s variable and all the gate formulas. A satisfying assignment is a consistent set of wire values with output 1, and conversely.</p>
+<p class="note"><strong>Question: why name the wires instead of substituting?</strong> Substituting each gate’s formula into the gates that read it copies a subformula once for every reader. If wires fan out to two gates at each of d levels, the formula grows like 2<sup>d</sup>. A fresh variable per wire keeps the formula linear in the size of the circuit.</p>
+<p><strong>SAT ≤<sub>P</sub> 3-CNF-SAT (Theorem 34.10).</strong></p>
+<ol>
+<li>Parse the formula into a binary tree and give each internal node a fresh variable y<sub>i</sub>. The formula becomes the root’s variable ANDed with one small formula φ<sub>i</sub> per internal node, of the form y<sub>i</sub> ↔ (left child op right child). Each φ<sub>i</sub> mentions at most three variables.</li>
+<li>Write the truth table of each φ<sub>i</sub>. It has at most <strong>8 rows</strong>, because φ<sub>i</sub> has at most three variables. This is the key point: the table has constant size however large the original formula is.</li>
+<li>The rows where φ<sub>i</sub> is false give a DNF formula for ¬φ<sub>i</sub>, one AND-term per false row.</li>
+<li>Negate it with De Morgan’s laws: φ<sub>i</sub> becomes a CNF formula with one three-literal OR-clause per false row.</li>
+</ol>
+<p>Each node yields at most 8 clauses, so the result is linear in the size of the formula. CLRS also pads clauses with fewer than three literals up to exactly three using auxiliary variables; this page does not cover that step.</p>
+</section>
+<section class="panel" id="branches">
+<h2>8. The graph branch, then the number branch</h2>
+<p>From 3-CNF-SAT the tree splits.</p>
+<ul>
+<li><strong>Graph branch.</strong> 3-CNF-SAT ≤<sub>P</sub> CLIQUE (Theorem 34.11) ≤<sub>P</sub> VERTEX-COVER (Theorem 34.12) ≤<sub>P</sub> HAM-CYCLE (Theorem 34.13) ≤<sub>P</sub> TSP (Theorem 34.14). Lessons: <a href="./clique-cover.html">3-CNF-SAT to CLIQUE</a>, <a href="./figure34-15.html">CLIQUE to VERTEX-COVER</a>, <a href="./hamiltonian-figures.html">VERTEX-COVER to HAM-CYCLE</a> and <a href="./ham-tsp.html">HAM-CYCLE to TSP</a>.</li>
+<li><strong>Number branch.</strong> 3-CNF-SAT ≤<sub>P</sub> SUBSET-SUM (Theorem 34.15): <a href="./subset-sum.html">3-CNF-SAT to SUBSET-SUM</a>.</li>
+</ul>
+</section>
+<section class="panel" id="tree" aria-label="Interactive reduction tree">
+<h2>9. Recap: the reduction tree</h2>
+<p>Every NP-completeness proof on these pages hangs from one tree. CIRCUIT-SAT is proved hard directly; SAT and 3-CNF-SAT follow; then the graph branch runs CLIQUE → VERTEX-COVER → HAM-CYCLE → TSP and the number branch goes to SUBSET-SUM. Each box carries the CLRS 3e theorem that proves its problem NP-complete; each arrow’s tooltip and step message name the key idea of that reduction.</p>
 <p>A directed arrow <strong>A → B</strong> means that an instance of problem A can be transformed into an instance of B in polynomial time, preserving the yes/no answer. Follow arrows to see how NP-hardness results are transferred between problems.</p>
-<section class="panel" aria-label="Interactive reduction diagram">
-<h2>Choose a reduction graph</h2>
+<h3>Trace a route</h3>
 <div class="controls">
 <label for="example">Example</label>
 <select id="example">
-<option value="source">Default (standard reduction chain)</option>
+<option value="source">Default (the reduction tree)</option>
 <option value="chain">Practice — abstract reduction chain</option>
 <option value="fork">Practice — abstract fork and join</option>
 </select>
-<button id="reset-source" type="button">Reset to Figure 34.13</button>
+<button id="reset-source" type="button">Reset to the reduction tree</button>
 </div>
 <p class="reference" id="provenance">Textbook example — original rendering</p>
 <div class="controls">
@@ -63,13 +145,7 @@
 <div class="key"><span style="color:#2dd4bf">■ Highlighted path</span><span style="color:#c1cedf">■ Other reductions</span><span style="color:#fbbf24">■ Current arrow</span></div>
 <div class="note" role="status" aria-live="polite" id="state"></div>
 <p id="path-details"></p>
-</section>
-<section class="panel" id="proof">
-<h2>Why the direction of an arrow matters</h2>
-<p>If <strong>A ≤ₚ B</strong>, then a polynomial-time algorithm for B would also solve A in polynomial time: transform an A instance into B, solve it, and reuse the answer. Conversely, if A is already NP-hard, this reduction helps establish NP-hardness of B. Membership of B in NP must also be proved before concluding that B is NP-complete.</p>
-<p>Polynomial-time reductions compose: if A ≤ₚ B and B ≤ₚ C, then A ≤ₚ C. A chain in the graph represents this composition. The highlighted path is one route to a result, not a proof that its individual arrows are valid; those reductions require separate mathematical constructions.</p>
-<p>The two additional graphs are deliberately <em>abstract exercises</em>, not statements that named problems are NP-complete. Try selecting a destination that cannot be reached from the start to see why reversing an arrow is generally invalid.</p>
-<p>Continue with the <a href="./clique-cover.html">CLIQUE / VERTEX-COVER reductions</a> or the <a href="./subset-sum.html">3-CNF-SAT → SUBSET-SUM construction</a>.</p>
+<p>The two practice graphs are deliberately <em>abstract exercises</em>, not statements that named problems are NP-complete. Pick a destination that cannot be reached from the start to see why an arrow cannot be reversed without a new proof.</p>
 </section>
 <!-- lesson-sequence --><nav class="lesson-sequence" aria-label="Lesson sequence"><span>Builds on: <a href="./floyd-warshall.html" rel="prev">All-pairs shortest paths</a></span><span>Next: <a href="./clique-cover.html" rel="next">3-CNF-SAT to CLIQUE to VERTEX-COVER</a></span></nav><!-- /lesson-sequence -->
 </main><footer><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">RH<span>.</span></span><span>Independent educational project.<br>Not an official University of Maryland website.</span></div><div class="footer-links"><a href="../">ENEE 641</a><a href="https://rhhanson-umd.github.io/">All courses</a><a href="https://rhhanson-umd.github.io/resources.html">References</a><a href="https://github.com/RHHanson-UMD/ENEE-641">GitHub</a><a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/blob/main/docs/RIGHTS.md" rel="noopener noreferrer">Rights &amp; takedown</a></div></div></footer>
@@ -109,7 +185,8 @@ function draw(){
   const x1=a.x+dx/len*marginA,y1=a.y+dy/len*marginA,x2=b.x-dx/len*marginB,y2=b.y-dy/len*marginB;
   const isMarked=highlightedEdges.has(from+':'+to),isNow=current?.from===from&&current?.to===to;
   const line=element('line',{x1,y1,x2,y2,stroke:isNow?'#fbbf24':isMarked?'#2dd4bf':'#8696ab','stroke-width':isNow?6:isMarked?5:2.7,'marker-end':isNow?'url(#arrow-active)':'url(#arrow)'},root);
-  element('title',{},line).textContent=nodeName(from)+' reduces to '+nodeName(to);
+  const note=graph.notes?.[from+':'+to];
+  element('title',{},line).textContent=nodeName(from)+' reduces to '+nodeName(to)+(note?' ('+note+')':'');
  }
  const activeNodes=new Set(path.slice(0,step+1));
  for(const node of graph.nodes){
@@ -117,6 +194,7 @@ function draw(){
   const rect=element('rect',{x:node.x-width/2,y:node.y-26,width,height:52,rx:12,fill:active?'#0f766e':'#243e5e',stroke:active?'#a7f3d0':'#d7e0f0','stroke-width':active?3:2},root);
   element('title',{},rect).textContent=node.label;
   const text=element('text',{x:node.x,y:node.y+6,'font-size':18,'text-anchor':'middle',fill:'#fff','font-weight':600},root);text.textContent=node.label;
+  if(node.tag){const tag=element('text',{x:node.x,y:node.y+46,'font-size':14,'text-anchor':'middle',fill:'#c8d3e1'},root);tag.textContent=node.tag;}
  }
  $('previous').disabled=step===0;
  $('next').disabled=path.length<2||step===steps.length;
@@ -125,7 +203,7 @@ function draw(){
   $('state').textContent='No directed reduction path from '+nodeName($('from').value)+' to '+nodeName($('to').value)+'. Arrows cannot be reversed without a separate reduction proof.';
   $('path-details').textContent='Try changing the start or destination.';
  }else{
-  $('state').textContent=step===0?'Initial: choose Next arrow to trace a polynomial-time reduction path.':('Step '+step+'/'+steps.length+': '+nodeName(steps[step-1].from)+' ≤ₚ '+nodeName(steps[step-1].to)+'.');
+  $('state').textContent=step===0?'Initial: choose Next arrow to trace a polynomial-time reduction path.':('Step '+step+'/'+steps.length+': '+nodeName(steps[step-1].from)+' ≤ₚ '+nodeName(steps[step-1].to)+(graph.notes?.[steps[step-1].from+':'+steps[step-1].to]?' — '+graph.notes[steps[step-1].from+':'+steps[step-1].to]:'')+'.');
   $('path-details').textContent='Path: '+path.map(nodeName).join(' → ')+'. '+(step===steps.length?'All arrows along this route highlighted. Polynomial-time reducibility composes.': 'Highlighted arrows: '+step+' of '+steps.length+'.');
  }
 }

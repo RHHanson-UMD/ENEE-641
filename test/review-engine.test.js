@@ -169,8 +169,9 @@ test('NP-completeness and approximation items checked from scratch',()=>{
  assert.equal(item('N2').answer.answer,'A ≤p B');assert.deepEqual(item('N2').choices.filter(c=>c===item('N2').answer.answer).length,1);
  const lits=item('N3').answer.vertices;assert.equal(lits.length,3);assert.deepEqual(lits.map(s=>s.slice(0,2)),['C1','C2','C3']);
  const assign={x1:1,x2:1,x3:0};for(const s of lits){const neg=s.includes('¬'),v=s.match(/x\d/)[0];assert.equal(assign[v],neg?0:1,s+' is true');}
- const fe=[[0,2],[0,3],[0,5],[2,3],[2,5],[3,5],[0,1],[1,2],[1,4],[3,4]],cover=item('N4').answer.cover.map(l=>'abcdef'.indexOf(l));
- for(let u=0;u<6;u++)for(let v=u+1;v<6;v++)if(!fe.some(([a,b])=>(a===u&&b===v)||(a===v&&b===u)))assert.ok(cover.includes(u)||cover.includes(v),'complement edge '+u+v+' covered');
+ const fe=[[1,2],[1,4],[1,6],[2,4],[2,6],[4,6],[0,1],[0,2],[0,5],[2,3],[3,4],[5,6]],cover=item('N4').answer.cover.map(l=>'abcdefg'.indexOf(l));
+ assert.deepEqual(item('N4').answer.cover,['a','d','f']);
+ for(let u=0;u<7;u++)for(let v=u+1;v<7;v++)if(!fe.some(([a,b])=>(a===u&&b===v)||(a===v&&b===u)))assert.ok(cover.includes(u)||cover.includes(v),'complement edge '+u+v+' covered');
  assert.deepEqual(item('N5').answer.clauseCounts.map(c=>c>0),[true,true,true,true]);
  const x1=item('X1').answer;assert.equal(x1.cover,2*x1.optimum);
  const vc=[[0,1],[2,3],[4,5],[1,2],[1,6],[3,4],[5,6],[3,6]];let opt=99;for(const s of subsets(7))if(vc.every(([a,b])=>s.includes(a)||s.includes(b)))opt=Math.min(opt,s.length);assert.equal(x1.optimum,opt);
@@ -179,8 +180,9 @@ test('NP-completeness and approximation items checked from scratch',()=>{
  assert.equal(item('X2').answer.optimum,+bt.toFixed(2));assert.ok(item('X2').answer.approx<=2*bt);
  const U=[1,2,3,4,5,6,7,8,9,10,11,12],S=[[1,2,5,6,9,10],[1,2,3,4],[5,6,7,8],[9,10,11,12],[3,7],[4,8,12]];let so=99;for(const s of subsets(6))if(U.every(x=>s.some(i=>S[i].includes(x))))so=Math.min(so,s.length);
  assert.equal(item('X3').answer.optimum,so);assert.ok(U.every(x=>item('X3').answer.picked.some(l=>S[+l.slice(1)-1].includes(x))));
- const V=[96,95,198,98];let ex=0;for(const s of subsets(4)){const t=s.reduce((a,i)=>a+V[i],0);if(t<=300)ex=Math.max(ex,t);}
- const x4=item('X4').answer;assert.equal(x4.exact,ex);assert.ok(x4.approx<=ex&&ex<=x4.approx*1.4);
+ const V=[38,60,75,109,120],T4=293,eps4=0.25;let ex=0;for(const s of subsets(5)){const t=s.reduce((a,i)=>a+V[i],0);if(t<=T4)ex=Math.max(ex,t);}
+ assert.equal(item('X4').prompt,'On the approximation lab’s defaults: TRIM 20, 21, 23, 25, 30, 32, 33, 40, 41, 46 with δ = 0.1, and APPROX-SUBSET-SUM on 38, 60, 75, 109, 120 with t = 293 and ε = 0.25.');
+ const x4=item('X4').answer;assert.equal(ex,293);assert.equal(x4.exact,ex);assert.equal(x4.approx,282);assert.ok(x4.approx<ex&&ex<=x4.approx*(1+eps4));
  const tr=[x4.trimmed[0]];for(const y of [20,21,23,25,30,32,33,40,41,46].slice(1))if(y>tr.at(-1)*1.1)tr.push(y);assert.deepEqual(x4.trimmed,tr);
 });
 

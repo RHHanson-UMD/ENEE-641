@@ -37,7 +37,7 @@
       "page": "visualizations/approximation-lab.html",
       "basis": "original-computed",
       "generator": "site/visualizations/approximation-lab.html; site/visualizations/approximation-engine.js; site/visualizations/ch35-default-examples.js",
-      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 35.2",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 3rd ed., Fig. 35.2",
       "reviewed": {
         "date": "2026-12-06",
         "by": "Claude Code inventory; owner confirmation pending"
@@ -48,7 +48,7 @@
       "page": "visualizations/clique-cover.html",
       "basis": "original-computed",
       "generator": "site/visualizations/clique-cover.html; site/visualizations/reduction-engine.js",
-      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 34.14",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 3rd ed., §34.5.1",
       "reviewed": {
         "date": "2026-12-06",
         "by": "Claude Code inventory; owner confirmation pending"
@@ -59,7 +59,7 @@
       "page": "visualizations/figure34-15.html",
       "basis": "original-computed",
       "generator": "site/visualizations/figure34-15.html; site/visualizations/figure34-15-engine.js",
-      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 34.15",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 3rd ed., Fig. 34.15",
       "reviewed": {
         "date": "2026-12-06",
         "by": "Claude Code inventory; owner confirmation pending"
@@ -70,7 +70,7 @@
       "page": "visualizations/figure34-15.html",
       "basis": "original-computed",
       "generator": "site/visualizations/figure34-15.html; site/visualizations/figure34-15-engine.js",
-      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 34.15",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 3rd ed., Fig. 34.15",
       "reviewed": {
         "date": "2026-12-06",
         "by": "Claude Code inventory; owner confirmation pending"
@@ -141,7 +141,7 @@
       "page": "visualizations/hamiltonian-figures.html",
       "basis": "original-computed",
       "generator": "site/visualizations/hamiltonian-figures.html; site/visualizations/hamiltonian-figures-engine.js",
-      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 34.16",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 3rd ed., §34.5.3 (widget)",
       "reviewed": {
         "date": "2026-12-06",
         "by": "Claude Code inventory; owner confirmation pending"
@@ -152,7 +152,7 @@
       "page": "visualizations/hamiltonian-figures.html",
       "basis": "original-computed",
       "generator": "site/visualizations/hamiltonian-figures.html; site/visualizations/hamiltonian-figures-engine.js",
-      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 34.17",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 3rd ed., §34.5.3",
       "reviewed": {
         "date": "2026-12-06",
         "by": "Claude Code inventory; owner confirmation pending"
@@ -163,7 +163,7 @@
       "page": "visualizations/hamiltonian-figures.html",
       "basis": "original-computed",
       "generator": "site/visualizations/hamiltonian-figures.html; site/visualizations/hamiltonian-figures-engine.js",
-      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 34.18",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 3rd ed., §34.5.4",
       "reviewed": {
         "date": "2026-12-06",
         "by": "Claude Code inventory; owner confirmation pending"
@@ -184,7 +184,7 @@
       "page": "visualizations/reductions-map.html",
       "basis": "original-computed",
       "generator": "site/visualizations/reductions-map.html; site/visualizations/reductions-map-engine.js",
-      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 34.13",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 3rd ed., Fig. 34.13",
       "reviewed": {
         "date": "2026-12-06",
         "by": "Claude Code inventory; owner confirmation pending"
@@ -205,7 +205,7 @@
       "page": "visualizations/vertex-cover.html",
       "basis": "original-computed",
       "generator": "site/visualizations/vertex-cover.html; site/visualizations/ch35-default-examples.js; site/visualizations/vertex-cover-engine.js",
-      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Fig. 35.1",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 3rd ed., Fig. 35.1",
       "reviewed": {
         "date": "2026-12-06",
         "by": "Claude Code inventory; owner confirmation pending"

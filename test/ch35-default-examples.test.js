@@ -18,7 +18,7 @@ function bruteSubset(V,t){let best=0;for(let m=0;m<1<<V.length;m++){const s=V.re
 test('every Chapter 35 default is an original example labelled with the figure it is in the style of',()=>{
   const all=Object.values(defaults).filter(x=>x&&typeof x==='object');
   assert.equal(all.length,5);
-  for(const d of all){assert.match(d.provenance,/^Original example in the style of CLRS 2nd ed\., /,d.id);assert.match(d.id,/^original-/);assert.ok(!('figure' in d),d.id+': no exact-figure claim');}
+  for(const d of all){assert.match(d.provenance,/^Original example in the style of CLRS 3e, /,d.id);assert.match(d.id,/^original-/);assert.ok(!('figure' in d),d.id+': no exact-figure claim');}
 });
 
 test('vertex cover default: the matching doubles the optimum (6 against 3)',()=>{

@@ -28,6 +28,16 @@ test('reduction direction matters: subset sum does not reduce to TSP on this sou
  assert.deepEqual(reductionPath(scenarios.source,'clique','clique'),['clique']);
 });
 
+test('every box of the reduction tree carries its CLRS 3e theorem and every arrow its key idea',()=>{
+ const graph=scenarios.source;
+ assert.deepEqual(graph.nodes.map(n=>n.tag),['Th. 34.7','Th. 34.9','Th. 34.10','Th. 34.11','Th. 34.12','Th. 34.13','Th. 34.14','Th. 34.15']);
+ assert.deepEqual(Object.keys(graph.notes).sort(),graph.edges.map(([a,b])=>a+':'+b).sort());
+ for(const [a,b] of graph.edges){
+  const target=graph.nodes.find(n=>n.id===b);
+  assert.ok(graph.notes[a+':'+b].startsWith('Theorem '+target.tag.slice(4)+': '),a+' -> '+b);
+ }
+});
+
 test('two original practice DAGs are valid and trace expected paths',()=>{
  for(const id of ['chain','fork'])assert.equal(validateDAG(scenarios[id]),true);
  assert.deepEqual(reductionPath(scenarios.chain,'A','D'),['A','B','C','D']);
