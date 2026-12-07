@@ -180,8 +180,9 @@ test('NP-completeness and approximation items checked from scratch',()=>{
  assert.equal(item('X2').answer.optimum,+bt.toFixed(2));assert.ok(item('X2').answer.approx<=2*bt);
  const U=[1,2,3,4,5,6,7,8,9,10,11,12],S=[[1,2,5,6,9,10],[1,2,3,4],[5,6,7,8],[9,10,11,12],[3,7],[4,8,12]];let so=99;for(const s of subsets(6))if(U.every(x=>s.some(i=>S[i].includes(x))))so=Math.min(so,s.length);
  assert.equal(item('X3').answer.optimum,so);assert.ok(U.every(x=>item('X3').answer.picked.some(l=>S[+l.slice(1)-1].includes(x))));
- const V=[96,95,198,98];let ex=0;for(const s of subsets(4)){const t=s.reduce((a,i)=>a+V[i],0);if(t<=300)ex=Math.max(ex,t);}
- const x4=item('X4').answer;assert.equal(x4.exact,ex);assert.ok(x4.approx<=ex&&ex<=x4.approx*1.4);
+ const V=[38,60,75,109,120],T4=293,eps4=0.25;let ex=0;for(const s of subsets(5)){const t=s.reduce((a,i)=>a+V[i],0);if(t<=T4)ex=Math.max(ex,t);}
+ assert.equal(item('X4').prompt,'On the approximation lab’s defaults: TRIM 20, 21, 23, 25, 30, 32, 33, 40, 41, 46 with δ = 0.1, and APPROX-SUBSET-SUM on 38, 60, 75, 109, 120 with t = 293 and ε = 0.25.');
+ const x4=item('X4').answer;assert.equal(ex,293);assert.equal(x4.exact,ex);assert.equal(x4.approx,282);assert.ok(x4.approx<ex&&ex<=x4.approx*(1+eps4));
  const tr=[x4.trimmed[0]];for(const y of [20,21,23,25,30,32,33,40,41,46].slice(1))if(y>tr.at(-1)*1.1)tr.push(y);assert.deepEqual(x4.trimmed,tr);
 });
 

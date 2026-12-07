@@ -52,9 +52,11 @@ export const subsetSumDefault = {
   id: 'original-subset-sum',
   styleOf: 'the Section 35.5 approximation-scheme example',
   provenance: style('Section 35.5 (approximation-scheme example)'),
-  values: [96,95,198,98],
-  target: 300,
-  epsilon: 0.4
+  // Five items with a wide spread. With ε = 0.25, δ = ε/2n = 0.025: TRIM drops 173 after 109 and
+  // 184, 222, 233, 289 after 120, so the scheme returns 282 while the optimum is 293 = t.
+  values: [38,60,75,109,120],
+  target: 293,
+  epsilon: 0.25
 };
 
 export const trimDefault = {

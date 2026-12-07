@@ -23,10 +23,21 @@ test('set cover: uncoverable universe rejects',()=>assert.throws(()=>setCover([1
 test('trim keeps exactly the values the delta rule selects on the default list',()=>assert.deepEqual(trim(trimDefault.values,trimDefault.delta),[20,23,30,40,46]));
 test('default subset-sum example: independent optimum',()=>{
  const v=subsetSumDefault.values,t=subsetSumDefault.target;
- assert.equal(exactSubsetSum(v,t),296);
- const r=approxSubsetSum(v,t,0.4);
- assert.equal(r.delta,0.05);
- assert.ok(r.best<=t);assert.ok(296/r.best<=1.4);
+ assert.deepEqual(v,[38,60,75,109,120]);assert.equal(t,293);assert.equal(subsetSumDefault.epsilon,0.25);
+ assert.equal(exactSubsetSum(v,t),293);
+ const r=approxSubsetSum(v,t,0.25);
+ assert.equal(r.delta,0.025);
+ assert.equal(r.best,282);assert.ok(r.best<=t);assert.ok(293/r.best<=1.25);
+ // Entries TRIM drops at each step: the merged list (sums <= t) minus the kept list.
+ let prev=[0];const removed=r.steps.map(({x,values})=>{const merged=[...new Set([...prev,...prev.map(y=>y+x)])].filter(y=>y<=t).sort((a,b)=>a-b);prev=values;return merged.filter(y=>!values.includes(y));});
+ assert.deepEqual(removed,[[],[],[],[173],[184,222,233,289]]);
+});
+test('approximation lab: SUBSET-SUM controls start at the default example',()=>{
+ const html=readFileSync(new URL('../site/visualizations/approximation-lab.html',import.meta.url),'utf8');
+ assert.ok(html.includes('<option value="default">Default: '+subsetSumDefault.values.join(', ')+'; t = '+subsetSumDefault.target+'</option>'));
+ assert.ok(html.includes('id="epsilon" type="range" min="0.05" max="1" step="0.05" value="'+subsetSumDefault.epsilon+'"><strong id="epsilon-label">'+subsetSumDefault.epsilon.toFixed(2)+'</strong>'));
+ assert.match(html,/function subsetReset\(\)\{\$\('subset-data'\)\.value='default';\$\('epsilon'\)\.value=String\(subsetSumDefault\.epsilon\);subsetDraw\(\)\}/);
+ assert.ok(html.includes("$('subset-reset').addEventListener('click',subsetReset)"));
 });
 test('subset-sum FPTAS: exhaustive oracle on small instances',()=>{
  const cases=[[2,3,5,7],[10,12,15,20],[6,8,11,14],[1,2,3,4,5],[30,35,41,57]];
