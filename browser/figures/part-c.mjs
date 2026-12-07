@@ -275,9 +275,10 @@ export const FIGURES_C = {
       // The output-stationary widget sits in a closed <details>; open it first and close it again on reset.
       name: '3×3 signed example: final beat 3n−2 = 7 and C = A·B',
       readouts: ['#status'],
-      input: [{ click: '#model summary' }, { select: '#preset', value: 'three' }, { click: '#final' }],
+      setup: [{ click: '#model summary' }], // the widget is in a closed <details>
+      input: [{ select: '#preset', value: 'three' }, { click: '#final' }],
       expect: { '#status': norm(systolicFinalText(SYS_A, SYS_B)) },
-      reset: [{ select: '#preset', value: 'base' }, { click: '#reset' }, { click: '#model summary' }],
+      reset: [{ select: '#preset', value: 'base' }, { click: '#reset' }],
     },
   ],
   'visualizations/tiled-matmul.html': [

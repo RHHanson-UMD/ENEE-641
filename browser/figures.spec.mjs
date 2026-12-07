@@ -1,5 +1,6 @@
 // Per-figure checks (issue #26): for each interactive figure, one known input must give the expected displayed
 // output, computed independently in browser/figures/*.mjs, and the figure's reset must restore the default display.
+// A check may list `setup` actions (such as opening a closed <details>) that run before the default display is read.
 // Assertions read displayed text, not screenshots.
 import {test,expect} from '@playwright/test';
 import {readdirSync} from 'node:fs';
@@ -40,7 +41,9 @@ for(const [file,checks] of Object.entries(FIGURES))for(const c of checks){
   await page.waitForLoadState('networkidle');
   const sels=[...new Set([...c.readouts,...Object.keys(c.expect)])];
   const read=async()=>Object.fromEntries(await Promise.all(sels.map(async s=>[s,norm(await page.locator(s).first().innerText())])));
+  for(const a of c.setup??[])await act(page,a); // e.g. open a closed <details> so its readouts are visible
   const before=await read();
+  expect(Object.values(before).filter(t=>t===''),`${file}: ${c.name}: readouts must be visible and non-empty at load`).toEqual([]);
   for(const a of c.input)await act(page,a);
   await expect.poll(async()=>mismatches(await read(),c.expect),{message:`${file}: ${c.name}: displayed output after the input`,timeout:5000}).toEqual([]);
   if(c.reset){

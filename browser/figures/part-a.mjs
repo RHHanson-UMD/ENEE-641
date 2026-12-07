@@ -219,6 +219,7 @@ export const FIGURES_A = {
     {
       name: 'greedy set cover on the smaller universe uses 2 sets, minimum is 2',
       readouts: ['#set-output', '#set-details', '#set-provenance'],
+      setup: [{ click: '#beyond summary' }], // the widget is in a closed <details>
       input: [{ select: '#set-example', value: 'small' }, { click: '#set-all' }],
       expect: {
         '#set-output': `Greedy selected ${SC.picks.length} set(s); covered 6/6 elements. Exact minimum: ${SC.opt} sets; ratio ${SC.ratio.toFixed(2)}.`,
@@ -229,6 +230,7 @@ export const FIGURES_A = {
     {
       name: 'APPROX-SUBSET-SUM on 6,8,11,14 (t = 25) with ε = 0.6',
       readouts: ['#subset-output', '#subset-details', '#epsilon-label'],
+      setup: [{ click: '#beyond summary' }], // the widget is in a closed <details>
       input: [{ select: '#subset-data', value: 'tight' }, { range: '#epsilon', value: SS_EPS }],
       expect: {
         '#epsilon-label': SS_EPS.toFixed(2),
