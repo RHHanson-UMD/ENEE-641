@@ -48,7 +48,10 @@ test('the sweep finds pages with figures, and none of them is also checked by an
  expect(PAGES.filter(p=>COVERED.has(p))).toEqual([]);
 });
 
-const settle=async page=>{await page.waitForLoadState('networkidle');await page.waitForTimeout(200);};
+// Waits for the redraw after a change. Actions dispatch the click in the page so a sticky header cannot block them.
+const settle=async page=>{await page.waitForLoadState('networkidle',{timeout:10_000}).catch(()=>{});await page.waitForTimeout(200);};
+const within=(p,ms,what)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error(`${what} took over ${ms/1000} s`)),ms))]);
+const press=(page,i)=>page.locator('main button').nth(i).evaluate(b=>b.click(),null,{timeout:5_000});
 
 const measure=page=>page.evaluate(({MIN,TOL})=>{
  const shown=e=>{for(let n=e;n&&n.nodeType===1;n=n.parentElement){const s=getComputedStyle(n);if(s.display==='none'||s.visibility==='hidden'||parseFloat(s.opacity)===0)return false;}return e.getClientRects().length>0;};
@@ -78,36 +81,39 @@ const states=async page=>{
   preset:b.hasAttribute('data-preset')||!!b.closest('.preset, .presets')||b.classList.contains('preset')||[...(b.closest('fieldset')?.querySelectorAll(':scope > legend')??[])].some(l=>/preset/i.test(l.textContent))})).filter(b=>b.preset));
  const out=[['default',async()=>{}]];
  for(const s of selects.filter(s=>s.usable))for(const o of s.options.filter(o=>o.value!==s.value))
-  out.push([`select #${s.id} = "${o.label}"`,async()=>{await page.locator('main select').nth(s.i).selectOption(o.value);}]);
- for(const b of presets)out.push([`preset "${b.label}"`,async()=>{await page.locator('main button').nth(b.i).click();}]);
+  out.push([`select #${s.id} = "${o.label}"`,async()=>{await page.locator('main select').nth(s.i).selectOption(o.value,{timeout:5_000});}]);
+ for(const b of presets)out.push([`preset "${b.label}"`,()=>press(page,b.i)]);
  return out;
 };
 
+// Problems are grouped by figure and label, each with the number of states it occurs in and the first such state.
 const sweep=async(page,file)=>{
- const problems=[];let min=Infinity,count=0;
+ const problems=new Map();let min=Infinity,count=0;
+ const add=(key,state)=>{if(!problems.has(key))problems.set(key,[]);problems.get(key).push(state);};
  const check=async state=>{
-  const r=await measure(page);count++;min=Math.min(min,r.min);
+  const r=await within(measure(page),20_000,'measuring');count++;min=Math.min(min,r.min);
   for(const f of r.figs){
-   for(const s of f.small)problems.push(`[${state}] ${f.fig} label ${s} (below ${MIN} px)`);
-   for(const o of f.overlaps)problems.push(`[${state}] ${f.fig} overlapping labels ${o}`);
+   for(const o of f.overlaps)add(`${f.fig} overlapping labels ${o}`,state);
+   for(const s of f.small)add(`${f.fig} label ${s} (below ${MIN} px)`,state);
   }
-  if(r.overflow>0)problems.push(`[${state}] page overflows horizontally by ${r.overflow} px`);
+  if(r.overflow>0)add(`page overflows horizontally by ${r.overflow} px`,state);
  };
  await page.setViewportSize({width:375,height:800});
- await page.goto(file);await settle(page);
+ await page.goto(file,{timeout:15_000});await settle(page);
+ const t0=Date.now();
  for(const [state,act] of await states(page)){
-  await page.goto(file);await settle(page);
-  await act();await settle(page);
-  await check(state);
-  const finals=await page.locator('main button').evaluateAll((bs,src)=>bs.map((b,i)=>({i,label:b.textContent.trim()})).filter(b=>new RegExp(src,'i').test(b.label)),FINAL.source);
-  for(const b of finals){
-   const btn=page.locator('main button').nth(b.i);
-   if(!(await btn.isVisible())||!(await btn.isEnabled()))continue;
-   await btn.click();await settle(page);
-   await check(`${state}, after "${b.label}"`);
-  }
+  if(Date.now()-t0>240_000){add('sweep stopped: time budget used up',state);break;}
+  try{
+   await page.goto(file,{timeout:15_000});await settle(page);
+   await act();await settle(page);
+   await check(state);
+   const finals=await page.locator('main button').evaluateAll((bs,src)=>bs.map((b,i)=>({i,label:b.textContent.trim(),ok:!b.disabled&&b.getClientRects().length>0})).filter(b=>b.ok&&new RegExp(src,'i').test(b.label)),FINAL.source);
+   for(const b of finals){await press(page,b.i);await settle(page);await check(`${state}, after "${b.label}"`);}
+  }catch(e){add(`could not measure: ${String(e.message).split('\n')[0].slice(0,120)}`,state);}
  }
- return {problems:[...new Set(problems)],min,count};
+ const lines=[...problems].sort((a,b)=>(b[0].includes('overlapping')-a[0].includes('overlapping'))||a[0].localeCompare(b[0]))
+  .map(([k,st])=>`${k}; in ${st.length} state(s), first [${st[0]}]`);
+ return {problems:lines,min,count};
 };
 
 for(const file of PAGES){
@@ -115,6 +121,6 @@ for(const file of PAGES){
   test.setTimeout(300_000);
   const {problems,min,count}=await sweep(page,file);
   const head=`${file}: ${problems.length} problem(s) over ${count} measured states; smallest label ${min===Infinity?'none':min.toFixed(1)+' px'}`;
-  expect(problems.slice(0,40),head).toEqual([]);
+  expect(problems.slice(0,60),head).toEqual([]);
  });
 }
