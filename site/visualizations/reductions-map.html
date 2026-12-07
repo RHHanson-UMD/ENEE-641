@@ -15,13 +15,13 @@
 .controls select,.controls button{background:#263f5a;border:1px solid #a9b4c5;border-radius:9px;padding:10px 12px;color:white}
 .controls button{cursor:pointer}.controls button:disabled{opacity:.45;cursor:default}
 .controls button:focus-visible,.controls select:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
-.canvas{overflow:auto;background:#101d32;border-radius:11px;padding:10px}
+.canvas{overflow:auto;background:#101d32;border-radius:11px;padding:10px}.canvas:focus-visible{outline:3px solid var(--mint,#2dd4bf)}
 .canvas svg{width:100%;min-width:670px;display:block}
 .note{padding:12px;border:1px solid #72869e;border-radius:9px;line-height:1.55;margin:10px 0}
 .reference{font-size:.92rem;color:var(--muted,#c8d3e1)}
 .key{display:flex;gap:15px;flex-wrap:wrap}
 .key span{font-size:.9rem}
-@media(max-width:760px){.panel{padding:13px}.canvas svg{min-width:660px}}
+@media(max-width:760px){.panel{padding:13px}.canvas svg{min-width:790px}}
 </style></head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -136,7 +136,7 @@
 <button type="button" id="show-all">Trace full path</button>
 <button type="button" id="restart">Restart path</button>
 </div>
-<div class="canvas">
+<div class="canvas" tabindex="0" role="region" aria-label="Reduction graph, scrolls sideways on narrow screens">
 <svg id="graph" viewBox="0 0 1080 390" role="img" aria-label="Directed graph of polynomial-time reductions; highlighted arrows show the selected path"></svg>
 </div>
 <div class="key"><span style="color:#2dd4bf">■ Highlighted path</span><span style="color:#c1cedf">■ Other reductions</span><span style="color:#fbbf24">■ Current arrow</span></div>
