@@ -59,7 +59,7 @@ export const TOPIC_GROUPS=[
       {
         "id": "algorithmic-reasoning",
         "title": "Algorithmic reasoning",
-        "href": "visualizations/foundations.html#growth",
+        "href": "visualizations/foundations.html#ram",
         "description": "Introduction, proof foundations and algorithmic methods"
       },
       {
@@ -71,7 +71,7 @@ export const TOPIC_GROUPS=[
       {
         "id": "asymptotic-analysis",
         "title": "Asymptotic analysis",
-        "href": "visualizations/foundations.html#growth",
+        "href": "visualizations/foundations.html#asymptotics",
         "description": "Growth of functions and careful complexity bounds"
       },
       {
