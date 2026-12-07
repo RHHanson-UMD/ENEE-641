@@ -101,7 +101,6 @@ const sweep=async(page,file)=>{
  };
  await page.setViewportSize({width:375,height:800});
  await page.goto(file,{timeout:15_000});await settle(page);
- if(page.__w)await page.setViewportSize({width:page.__w,height:800});
  const t0=Date.now();
  for(const [state,act] of await states(page)){
   if(Date.now()-t0>240_000){add('sweep stopped: time budget used up',state);break;}
@@ -126,16 +125,3 @@ for(const file of PAGES){
   expect(problems.slice(0,60),head).toEqual([]);
  });
 }
-
-// TEMPORARY report (removed in the next commit): smallest label and problem count at 375 and 1280 px, for the pages
-// whose report the previous run's annotation limit cut off. One test, so it fails once with one line per page.
-test('REPORT',async({page})=>{
- test.setTimeout(840_000);
- const lines=[];
- for(const file of PAGES.filter(p=>/graph-structure|vertex-cover/.test(p))){
-  page.__w=0;const a=await sweep(page,file);page.__w=1280;const b=await sweep(page,file);
-  const ov=r=>r.problems.filter(p=>p.includes('overlapping')).length;
-  lines.push(`${file} | 375: min ${a.min.toFixed(1)} px, ${a.problems.length} problems, ${a.count} states | 1280: min ${b.min.toFixed(1)} px, overlaps ${ov(b)}, ${b.count} states`);
- }
- expect('REPORT '+lines.join(' ;; ')).toBe('');
-});
