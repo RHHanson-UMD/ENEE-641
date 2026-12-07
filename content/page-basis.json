@@ -4,6 +4,10 @@
     {
       "page": "visualizations/parallel-prefix.html",
       "basis": "syllabus-open-sources"
+    },
+    {
+      "page": "visualizations/summations.html",
+      "basis": "syllabus-open-sources"
     }
   ]
 }

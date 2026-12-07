@@ -4,7 +4,7 @@
  * Regenerate with: node scripts/build-sequence.mjs
  */
 export const PARTS=[
- {id:'part-foundations',title:'Part I: Foundations and analysis tools',chapters:[1,2,3,7,4,9]},
+ {id:'part-foundations',title:'Part I: Foundations and analysis tools',chapters:[1,2,3,7,4,9],cards:['summations.html']},
  {id:'part-sorting',title:'Part II: Sorting',chapters:[6,8]},
  {id:'part-data-structures',title:'Part III: Hashing and search trees',chapters:[11,12,13,18,14]},
  {id:'part-design',title:'Part IV: Design techniques',chapters:[15,16]},
@@ -20,6 +20,7 @@ export const REDIRECTS={'gpu-slide-figures.html':'gpu-tpu-figures.html'};
 /** Lesson order, foundations first. */
 export const SEQUENCE=[
  ['foundations.html','Foundations and recurrences'],
+ ['summations.html','Summations and bounds'],
  ['heapsort.html','Heaps and heapsort'],
  ['linear-sorting.html','Linear-time sorting'],
  ['hashing.html','Hash tables'],
@@ -98,6 +99,12 @@ export const TOPIC_GROUPS=[
         "title": "Order statistics",
         "href": "visualizations/foundations.html#select",
         "description": "Deterministic median-of-medians selection"
+      },
+      {
+        "id": "summations",
+        "title": "Summations and bounds",
+        "href": "visualizations/summations.html",
+        "description": "Closed forms, bounding a sum and the integral test, with computed figures"
       }
     ]
   },

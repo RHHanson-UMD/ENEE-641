@@ -19,11 +19,13 @@ import {vertexCoverDefault,tspDefault,setCoverDefault,subsetSumDefault,trimDefau
 import {approxVertexCover,optimumCover} from '../visualizations/vertex-cover-engine.js';
 import {metricTsp,setCover,trim,exactSubsetSum,approxSubsetSum} from '../visualizations/approximation-engine.js';
 import {prefixTrace} from '../visualizations/parallel-algorithms-engine.js';
+import {arithmeticSum,squareSum,geometricSeries,kxSeries,integralBounds,ratioTail} from '../visualizations/summations-engine.js';
 import {listRank,costs} from '../visualizations/parallel-prefix-engine.js';
 
 // ---------- open sources ----------
 const W=(title,slug)=>({title:'Wikipedia, "'+title+'"',url:'https://en.wikipedia.org/wiki/'+slug,license:'CC BY-SA 4.0'});
 const ERICKSON=ch=>({title:'Jeff Erickson, Algorithms'+(ch?', '+ch:''),url:'https://jeffe.cs.illinois.edu/teaching/algorithms/',license:'CC BY 4.0'});
+const MCS={title:'Lehman, Leighton & Meyer, Mathematics for Computer Science (MIT OCW 6.042J)',url:'https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/',license:'CC BY-NC-SA 4.0'};
 const ODS=ch=>({title:'Pat Morin, Open Data Structures'+(ch?', '+ch:''),url:'https://opendatastructures.org/',license:'CC BY 2.5'});
 
 // ---------- foundations ----------
@@ -156,12 +158,14 @@ const X1=approxVertexCover(vertexCoverDefault.n,vertexCoverDefault.edges),X1opt=
 const X2=metricTsp(tspDefault.points),X3=setCover(setCoverDefault.universe,setCoverDefault.sets,setCoverDefault.preferredOrder);
 const X4=approxSubsetSum(subsetSumDefault.values,subsetSumDefault.target,subsetSumDefault.epsilon),X4exact=exactSubsetSum(subsetSumDefault.values,subsetSumDefault.target),X4trim=trim(trimDefault.values,trimDefault.delta);
 const Z2=tableInsertCosts(9),Z3ops=['push','push','push','push','push',{multipop:3},'push','push',{multipop:10},'push'],Z3=multipopCost(Z3ops);
+const U3=integralBounds('square',4,15),U4=ratioTail(2,'3/5',4);
 const L1=prefixTrace(Array.from({length:16},(_,i)=>i%5+1));
 const L6=listRank([3,6,1,5,2,4]),L7=costs(6);
 
 /** Topics in material-progression order. */
 export const TOPICS=[
  {id:'foundations',title:'Foundations, growth and recurrences',chapter:'CLRS Ch. 1–4',page:'visualizations/foundations.html'},
+ {id:'summations',title:'Summations and bounds',chapter:'CLRS App. A',page:'visualizations/summations.html'},
  {id:'sorting',title:'Heaps, sorting and selection',chapter:'CLRS Ch. 6–9',page:'visualizations/heapsort.html'},
  {id:'hashing',title:'Hash tables',chapter:'CLRS Ch. 11',page:'visualizations/hashing.html'},
  {id:'trees',title:'Search trees and balanced trees',chapter:'CLRS Ch. 12, 13, 18',page:'visualizations/balanced-deletion.html'},
@@ -190,6 +194,16 @@ export const ITEMS=[
   {bound:'Θ(n)',levelRatio:3/4},{explain:'Level i costs at most (3/4)^i · n, a geometric series bounded by 4n; the root alone costs n.',source:W('Master theorem (analysis of algorithms)','Master_theorem_(analysis_of_algorithms)')}),
  T('F5','foundations','CLRS Ch. 4',null,'T','Solve T(n) = 3T(n/3) + n lg n. Why does the basic case 3 not apply?',
   masterTheorem(3,3,1,1),{explain:'n^(log₃3) = n, and n lg n is larger but not by a polynomial factor n^ε, so case 3 does not apply. The extended case 2 with k = 1 gives Θ(n lg² n), which substitution confirms.',source:W('Master theorem (analysis of algorithms)','Master_theorem_(analysis_of_algorithms)')}),
+ // Summations
+ T('U1','summations','CLRS App. A',null,'T','Evaluate Σ_{k=5}^{24} (4k − 3) and Σ_{k=1}^{12} k².',
+  {linear:Number(arithmeticSum(5,24).mul(4).sub(3*20).n),squares:Number(squareSum(1,12).n)},{explain:'Linearity: 4·Σk − 3·(number of terms), with 20 terms and Σ_{k=5}^{24} k = 300 − 10 = 290. Squares: n(n+1)(2n+1)/6 at n = 12.',source:MCS}),
+ T('U2','summations','CLRS App. A',null,'T','Evaluate Σ_{k=0}^{∞} (3/7)^k and Σ_{k=1}^{∞} k(3/7)^k.',
+  {geometric:geometricSeries('3/7').toString(),differentiated:kxSeries('3/7').toString()},{explain:'|x| < 1, so 1/(1 − x) applies; differentiating the geometric series and multiplying by x gives x/(1 − x)².',source:MCS}),
+ T('U3','summations','CLRS App. A',null,'T','k² is increasing for k ≥ 0. Bracket Σ_{k=4}^{15} k² between two integrals and compare with the exact sum.',
+  {lower:Math.round(U3.lower),exact:U3.sum,upper:Math.round(U3.upper)},{explain:'For increasing f, ∫_{m−1}^{n} f ≤ Σ_{k=m}^{n} f(k) ≤ ∫_{m}^{n+1} f: here (15³ − 3³)/3 and (16³ − 4³)/3.',source:MCS}),
+ T('U4','summations','CLRS App. A',null,'T','Let a_k = k²(3/5)^k. From which k₀ (the smallest) is a_{k+1}/a_k ≤ r < 1 for all k ≥ k₀ with r = a_{k₀+1}/a_{k₀}, and what does the ratio bound give for Σ_{k≥k₀} a_k?',
+  {start:U4.firstStart,r:ratioTail(2,'3/5',U4.firstStart).r.toString(),tailBound:ratioTail(2,'3/5',U4.firstStart).tailBound.toString(),exactTail:ratioTail(2,'3/5',U4.firstStart).tailExact.toString()},{explain:'The ratio ((k+1)/k)²·(3/5) decreases in k and first drops below 1 at k = 4, where it is 15/16. Then a_k ≤ a_4·(15/16)^(k−4), so the tail is at most a_4/(1 − 15/16) = 16·a_4.',source:MCS}),
+ R('U5','summations','CLRS App. A',null,'Integral approximation','If f is increasing on [m − 1, n + 1], then ∫_{m−1}^{n} f ≤ Σ_{k=m}^{n} f(k) ≤ ∫_{m}^{n+1} f; if f is decreasing, ∫_{m}^{n+1} f ≤ Σ ≤ ∫_{m−1}^{n} f. For 1/k this gives ln(n + 1) ≤ H_n ≤ 1 + ln n.',MCS),
  // Sorting, heaps, selection
  T('S1','sorting','CLRS Ch. 6',null,'Q','Is the array 42, 30, 37, 12, 28, 35, 9 a max-heap?',isMaxHeap([42,30,37,12,28,35,9]),{explain:'Check each parent at index i against children 2i+1 and 2i+2 (0-based): 42 ≥ 30, 37; 30 ≥ 12, 28; 37 ≥ 35, 9.',source:ODS('Chapter 10, Heaps')}),
  T('S2','sorting','CLRS Ch. 6',null,'T','Run BUILD-MAX-HEAP on 11, 26, 8, 30, 19, 4, 21, 15. List the swaps and the final array.',{heap:S2.heap,swaps:S2.swaps},{explain:'Sift down from the last internal node (index ⌊n/2⌋ − 1, 0-based) back to the root.',source:ODS('Chapter 10, Heaps')}),
@@ -275,6 +289,9 @@ export const PLACEHOLDER={id:'L5',topic:'parallel',title:'Parallel algorithms: f
 export const MASTERY=[
  ['foundations','loop-invariant','state the insertion-sort loop invariant and show initialisation, maintenance and termination.'],
  ['foundations','recurrences','solve divide-and-conquer recurrences with the master theorem, a recursion tree or substitution.'],
+ ['summations','closed-forms','evaluate arithmetic, geometric, differentiated geometric, harmonic and telescoping sums in closed form.'],
+ ['summations','bounds','bound a sum by induction with a named constant, by its largest term, by splitting, and by a ratio bound with a geometric tail.'],
+ ['summations','integral','bracket a monotone sum between two integrals and use H_n = ln n + O(1) in a running-time bound.'],
  ['sorting','heaps','build a max-heap and run heapsort steps by hand.'],
  ['sorting','quicksort','partition an array and explain quicksort’s expected running time.'],
  ['sorting','linear-sorts','run counting sort and radix sort and explain why stability matters.'],

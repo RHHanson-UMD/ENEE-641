@@ -186,6 +186,21 @@ test('NP-completeness and approximation items checked from scratch',()=>{
  const tr=[x4.trimmed[0]];for(const y of [20,21,23,25,30,32,33,40,41,46].slice(1))if(y>tr.at(-1)*1.1)tr.push(y);assert.deepEqual(x4.trimmed,tr);
 });
 
+test('summations items by direct summation and exact fractions',()=>{
+ let lin=0;for(let k=5;k<=24;k++)lin+=4*k-3;let sq=0;for(let k=1;k<=12;k++)sq+=k*k;
+ assert.deepEqual(item('U1').answer,{linear:lin,squares:sq});
+ // Partial sums of (3/7)^k and k(3/7)^k converge to the stated fractions.
+ let g=0,d=0;for(let k=0;k<400;k++){g+=(3/7)**k;d+=k*(3/7)**k;}
+ const u2=item('U2').answer,val=s=>{const [a,b]=s.split('/').map(Number);return a/(b??1);};
+ assert.ok(Math.abs(val(u2.geometric)-g)<1e-12&&Math.abs(val(u2.differentiated)-d)<1e-12);assert.deepEqual(u2,{geometric:'7/4',differentiated:'21/16'});
+ let ex=0;for(let k=4;k<=15;k++)ex+=k*k;
+ assert.deepEqual(item('U3').answer,{lower:(15**3-3**3)/3,exact:ex,upper:(16**3-4**3)/3});
+ const u4=item('U4').answer;let k0=1;while((k0+1)**2*3>=k0**2*5)k0++;
+ assert.equal(u4.start,k0);assert.equal(u4.r,'15/16');
+ const a=k=>k*k*0.6**k;let tail=0;for(let k=k0;k<3000;k++)tail+=a(k);
+ assert.ok(Math.abs(val(u4.exactTail)-tail)<1e-9);assert.ok(Math.abs(val(u4.tailBound)-a(k0)*16)<1e-9);assert.ok(tail<=val(u4.tailBound));
+});
+
 test('amortized and parallel items by direct simulation',()=>{
  let bits=0,flips=0;for(let i=0;i<13;i++){const next=bits+1;flips+=(bits^next).toString(2).split('').filter(c=>c==='1').length;bits=next;}assert.equal(item('Z1').answer.flips,flips);assert.ok(flips<=item('Z1').answer.bound);
  const z2=item('Z2').answer;let size=0,num=0,phi=0;for(const r of z2){let c=1;if(num===size){c+=num;size=Math.max(1,2*size);}num++;const np=2*num-size;assert.equal(r.cost,c);assert.equal(r.amortized,c+np-phi);phi=np;}

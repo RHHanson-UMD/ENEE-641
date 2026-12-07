@@ -299,6 +299,31 @@
       "url": "https://rhhanson-umd.github.io/math/parallel-work-depth/",
       "title": "Parallel work and depth",
       "license": "See source"
+    },
+    {
+      "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+      "title": "Lehman, Leighton & Meyer, Mathematics for Computer Science (MIT OCW 6.042J)",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/series-and-sums/",
+      "title": "Series and sums",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/summation-bounds/",
+      "title": "Summation bounds",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/arithmetic-geometric-sequences/",
+      "title": "Arithmetic and geometric sequences",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/series-convergence-tests/",
+      "title": "Tests for series convergence",
+      "license": "See source"
     }
   ]
 }

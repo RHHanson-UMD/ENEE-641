@@ -240,6 +240,39 @@
         "date": "2026-12-07",
         "by": "Claude Code inventory; owner confirmation pending"
       }
+    },
+    {
+      "figure_id": "visualizations-summations-html-svg-id-split-svg",
+      "page": "visualizations/summations.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/summations.html; site/visualizations/summations-engine.js",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 3rd ed., §A.2 (splitting summations)",
+      "reviewed": {
+        "date": "2026-12-07",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-summations-html-svg-id-tail-svg",
+      "page": "visualizations/summations.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/summations.html; site/visualizations/summations-engine.js",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 3rd ed., §A.2 (bounding the terms by a geometric series)",
+      "reviewed": {
+        "date": "2026-12-07",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-summations-html-svg-id-int-svg",
+      "page": "visualizations/summations.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/summations.html; site/visualizations/summations-engine.js",
+      "illustrates": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 3rd ed., §A.2 (approximation by integrals)",
+      "reviewed": {
+        "date": "2026-12-07",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
     }
   ]
 }
