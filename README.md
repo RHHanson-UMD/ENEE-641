@@ -55,6 +55,14 @@ step lists every failed test with its first error lines. On failure, the
 `playwright-report` artifact holds the HTML report, traces and screenshots.
 Automated checks don't replace a human accessibility review.
 
+### Per-figure checks
+
+`browser/figures.spec.mjs` runs in the same job. For each interactive figure, `browser/figures/` defines a known input and
+the displayed output it must produce. The expected values come from small independent implementations in those files,
+never from the page's own code. After the input, the figure's reset (or source/preset) control must restore exactly
+the display shown on first load. Each page in `site/visualizations/` must have checks or be listed in `NO_CONTROLS`
+with a reason, so a new figure cannot be missed. A failure prints the selector and the text actually displayed.
+
 ## Live site verification
 
 A green deploy does not prove the public site is current, so the `verify-live` job in
