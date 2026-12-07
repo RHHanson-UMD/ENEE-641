@@ -186,7 +186,7 @@
       "title": "Study guide",
       "url": "study-guide.html",
       "area": "Study tools",
-      "text": "Part I: Foundations and analysis tools · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary search trees · INSERTION & ROTATIONS · Deletion with invariant verification · INSERTION & SPLITS · Deletion with invariant ve"
+      "text": "Part I: Foundations and analysis tools · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary search trees · INSERTION & ROTATIONS · Red-black deletion (beyond the core) · INSERTION & SPLITS · 2–3-tree deletion · ORDER "
     },
     {
       "title": "Mixed review",
@@ -198,7 +198,7 @@
       "title": "Reference sheet",
       "url": "reference.html",
       "area": "Study tools",
-      "text": "Part I: Foundations and analysis tools · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary search trees · INSERTION & ROTATIONS · Deletion with invariant verification · INSERTION & SPLITS · Deletion with invariant ve"
+      "text": "Part I: Foundations and analysis tools · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary search trees · INSERTION & ROTATIONS · Red-black deletion (beyond the core) · INSERTION & SPLITS · 2–3-tree deletion · ORDER "
     },
     {
       "title": "Mastery checks",

@@ -142,7 +142,7 @@ export const TOPIC_GROUPS=[
       },
       {
         "id": "deletion-with-invariant-verification",
-        "title": "Deletion with invariant verification",
+        "title": "Red-black deletion (beyond the core)",
         "href": "visualizations/balanced-deletion.html",
         "description": "Red-black successor transplant, color fix-up and mirrored rotations."
       },
@@ -154,7 +154,7 @@ export const TOPIC_GROUPS=[
       },
       {
         "id": "deletion-with-invariant-verification-2",
-        "title": "Deletion with invariant verification",
+        "title": "2–3-tree deletion",
         "href": "visualizations/balanced-deletion.html",
         "description": "2–3-tree borrow, merge, redistribution and root contraction."
       },

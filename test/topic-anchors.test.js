@@ -38,3 +38,23 @@ test('index cards and study guide use the topic lesson links',()=>{
   assert.ok(row.includes(`href="${t.href}">Lesson</a>`),t.id);
  }
 });
+
+// Topics that deliberately share one lesson link. Any other shared link fails.
+const SHARED=[
+ ['visualizations/balanced-deletion.html',['deletion-with-invariant-verification','deletion-with-invariant-verification-2']],
+ ['visualizations/approximation-lab.html#subset',['trim-candidate-sums','subset-sum-approximation']],
+];
+
+test('every topic has its own lesson link, apart from the listed shared pairs',()=>{
+ const by=new Map();
+ for(const t of topics){if(!by.has(t.href))by.set(t.href,[]);by.get(t.href).push(t.id);}
+ const shared=[...by].filter(([,ids])=>ids.length>1).map(([href,ids])=>[href,ids.slice().sort()]);
+ assert.deepEqual(new Map(shared),new Map(SHARED.map(([href,ids])=>[href,ids.slice().sort()])));
+});
+
+test('the two deletion topics have distinct titles',()=>{
+ const title=id=>topics.find(t=>t.id===id).title;
+ assert.equal(title('deletion-with-invariant-verification'),'Red-black deletion (beyond the core)');
+ assert.equal(title('deletion-with-invariant-verification-2'),'2–3-tree deletion');
+ assert.equal(new Set(topics.map(t=>t.title)).size,topics.length);
+});
