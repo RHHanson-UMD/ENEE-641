@@ -19,6 +19,7 @@ import {vertexCoverDefault,tspDefault,setCoverDefault,subsetSumDefault,trimDefau
 import {approxVertexCover,optimumCover} from '../visualizations/vertex-cover-engine.js';
 import {metricTsp,setCover,trim,exactSubsetSum,approxSubsetSum} from '../visualizations/approximation-engine.js';
 import {prefixTrace} from '../visualizations/parallel-algorithms-engine.js';
+import {countSelections,exactMoments,fmtQ,Q,add,mul,sub,div} from '../visualizations/probability-engine.js';
 import {arithmeticSum,squareSum,geometricSeries,kxSeries,integralBounds,ratioTail} from '../visualizations/summations-engine.js';
 import {listRank,costs} from '../visualizations/parallel-prefix-engine.js';
 
@@ -166,6 +167,7 @@ const L6=listRank([3,6,1,5,2,4]),L7=costs(6);
 export const TOPICS=[
  {id:'foundations',title:'Foundations, growth and recurrences',chapter:'CLRS Ch. 1–4',page:'visualizations/foundations.html'},
  {id:'summations',title:'Summations and bounds',chapter:'CLRS App. A',page:'visualizations/summations.html'},
+ {id:'probability',title:'Counting, probability and indicators',chapter:'CLRS App. C, Ch. 5',page:'visualizations/probability.html'},
  {id:'sorting',title:'Heaps, sorting and selection',chapter:'CLRS Ch. 6–9',page:'visualizations/heapsort.html'},
  {id:'hashing',title:'Hash tables',chapter:'CLRS Ch. 11',page:'visualizations/hashing.html'},
  {id:'trees',title:'Search trees and balanced trees',chapter:'CLRS Ch. 12, 13, 18',page:'visualizations/balanced-deletion.html'},
@@ -181,6 +183,11 @@ export const TOPICS=[
  {id:'parallel',title:'Parallel algorithms and accelerators',chapter:'Parallel algorithms',page:'visualizations/parallel-algorithms.html'},
  {id:'prefix',title:'Prefix sums and list ranking',chapter:'Parallel algorithms',page:'visualizations/parallel-prefix.html'}
 ];
+
+// Probability: original instances, values from the lesson engine (site/visualizations/probability-engine.js).
+const C1={fixed:exactMoments('fixed',7),records:exactMoments('records',7)};
+const C2=Object.fromEntries([['strings',true,true],['permutations',true,false],['combinations',false,false],['multisets',false,true]].map(([k,o,r])=>[k,Number(countSelections(10,3,o,r).count)]));
+const C4prior=Q(1,50),C4hit=Q(19,20),C4false=Q(1,25),C4flag=add(mul(C4prior,C4hit),mul(sub(Q(1),C4prior),C4false)),C4=div(mul(C4prior,C4hit),C4flag);
 
 export const ITEMS=[
  // Foundations
@@ -281,7 +288,12 @@ export const ITEMS=[
  // Prefix sums and list ranking
  T('L6','prefix','Parallel algorithms',null,'T','Positions 1–6 hold the list 3 → 6 → 1 → 5 → 2 → 4 (the tail 4 points to itself). Run pointer jumping with R(4) = 0 and every other R(i) = 1. Give R(1), …, R(6) after one round and after two rounds.',{afterOne:L6.rounds[1].R,afterTwo:L6.rounds[2].R},{explain:'After round j, R(i) = min(2^j, d(i)), where d(i) counts the nodes after i; S(i) jumps to the node that many places ahead. Two rounds already give the final ranks for every node with d(i) ≤ 4.',source:W('Pointer jumping','Pointer_jumping'),page:'visualizations/parallel-prefix.html'}),
  T('L7','prefix','Parallel algorithms',null,'Q','The balanced-tree prefix sum (copy, upsweep, downsweep) on n = 64 values: give W and T, the bound W/p + T on p = 8 processors, and the work of the doubling scan.',{work:L7.tree.work,time:L7.tree.time,bound:L7.tree.work/8+L7.tree.time,doublingWork:L7.doubling.work},{explain:'W = n + (n − 1) + (2n − 1) = 4n − 2 and T = 1 + log n + (log n + 1) = 2 log n + 2; the doubling scan does n + Σ (n − 2^j) = n log n + 1 operations.',source:W('Prefix sum','Prefix_sum'),page:'visualizations/parallel-prefix.html'}),
- R('L8','prefix','Parallel algorithms',null,'Prefix sums and list ranking','Balanced tree: upsweep B(h,i) := B(h−1,2i−1) ∗ B(h−1,2i), downsweep C(h,i) from C(h+1,·); W = 4n − 2, T = 2 log n + 2 for any associative ∗ (EREW with each downsweep round split in two). Doubling scan: log n + 1 rounds, n log n + 1 work. Pointer jumping ranks a list in ⌈log n⌉ + 1 rounds with O(n log n) work; O(n)-work, O(log n)-time ranking exists.',W('Prefix sum','Prefix_sum'))
+ R('L8','prefix','Parallel algorithms',null,'Prefix sums and list ranking','Balanced tree: upsweep B(h,i) := B(h−1,2i−1) ∗ B(h−1,2i), downsweep C(h,i) from C(h+1,·); W = 4n − 2, T = 2 log n + 2 for any associative ∗ (EREW with each downsweep round split in two). Doubling scan: log n + 1 rounds, n log n + 1 work. Pointer jumping ranks a list in ⌈log n⌉ + 1 rounds with O(n log n) work; O(n)-work, O(log n)-time ranking exists.',W('Prefix sum','Prefix_sum')),
+ // Probability
+ T('C1','probability','CLRS Ch. 5',null,'T','A permutation of 7 distinct items is chosen uniformly at random. Using indicator random variables, find the expected number of fixed points and the expected number of left-to-right maxima.',{fixedPoints:fmtQ(C1.fixed.mean),leftToRightMaxima:fmtQ(C1.records.mean)},{explain:'Position i is a fixed point with probability 1/7, so the fixed points have expectation 7·(1/7) = 1. Position i holds the largest of the first i values with probability 1/i, so the maxima have expectation H₇ = 363/140. Linearity needs no independence.',source:MCS,page:'visualizations/probability.html'}),
+ T('C2','probability','CLRS App. C',null,'Q','Three items are chosen from 10 labelled items. Count the choices when (a) order matters and items may repeat, (b) order matters and they may not, (c) order does not matter and they may not, (d) order does not matter and they may.',C2,{explain:'10³ strings; 10·9·8 three-permutations; C(10, 3) subsets; C(12, 3) multisets.',source:MCS,page:'visualizations/probability.html'}),
+ R('C3','probability','CLRS App. C, Ch. 5',null,'Indicators and independence','E[I{A}] = Pr{A}, and E[X + Y] = E[X] + E[Y] for any random variables, so the expectation of a count is the sum of the probabilities of its events. Events are mutually independent when every subcollection of two or more multiplies; pairwise independence (every two multiply) is weaker for three or more events. Variances of a sum add when the terms are pairwise independent.',MCS),
+ T('C4','probability','CLRS App. C',null,'Q','A fraction 1/50 of parts is defective. An inspection flags a defective part with probability 19/20 and a good part with probability 1/25. What is Pr{defective | flagged}?',{answer:fmtQ(C4),flagged:fmtQ(C4flag)},{explain:'Bayes: Pr{D | F} = Pr{D}Pr{F | D}/Pr{F}, where Pr{F} = (1/50)(19/20) + (49/50)(1/25).',source:MCS,page:'visualizations/probability.html'})
 ];
 export const PLACEHOLDER={id:'L5',topic:'parallel',title:'Parallel algorithms: further topics',body:'More parallel-algorithm material will be added here.'};
 
@@ -322,5 +334,8 @@ export const MASTERY=[
  ['parallel','work-span','compute work, span and Brent’s bound for a parallel algorithm.'],
  ['parallel','models','describe the PRAM memory models, matrix tiling and systolic arrays.'],
  ['prefix','tree-scan','run the balanced-tree prefix computation by hand and state its O(n) work and O(log n) time.'],
- ['prefix','pointer-jumping','rank a linked list by pointer jumping and explain why its O(n log n) work is not work-optimal.']
+ ['prefix','pointer-jumping','rank a linked list by pointer jumping and explain why its O(n log n) work is not work-optimal.'],
+ ['probability','counting','choose between strings, permutations, combinations and multisets, and bound C(n, k) between (n/k)^k and (en/k)^k.'],
+ ['probability','independence','apply conditional probability and Bayes’s theorem, and give events that are pairwise but not mutually independent.'],
+ ['probability','indicators','write a count as a sum of indicator random variables and find its expectation by linearity, without assuming independence.']
 ].map(([topic,key,text])=>({id:topic+'-'+key,topic,text:'I can '+text}));

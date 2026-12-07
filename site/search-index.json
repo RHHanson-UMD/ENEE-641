@@ -15,6 +15,12 @@
       "text": "What this page covers · You will be able to · Builds on · Refreshers · Closed forms · Linearity · Arithmetic series and powers · Geometric series · Differentiated geometric series · Harmonic series · Telescoping · Products via logarithms · Bounding a sum · Induction with an explicit constant · Bound each term by the largest · Split the sum · The ratio bound and geometric tails · Integral approxima"
     },
     {
+      "title": "Counting, probability and indicator random variables",
+      "url": "visualizations/probability.html",
+      "area": "Part I: Foundations and analysis tools",
+      "text": "Goals and prerequisites · Counting — App. C.1 · Counting explorer · Probability on a finite sample space — App. C.2 · Pairwise versus mutual independence · Discrete random variables, expectation and variance — App. C.3 · Indicator random variables and linearity — §5.2 · Linearity-of-expectation lab · Expected updates of a running best — §5.2 · Common mistakes · Practice: counts, probabilities and "
+    },
+    {
       "title": "Chapter 6 — Heap sort explorer",
       "url": "visualizations/heapsort.html",
       "area": "Part II: Sorting",
@@ -198,7 +204,7 @@
       "title": "Study guide",
       "url": "study-guide.html",
       "area": "Study tools",
-      "text": "Part I: Foundations and analysis tools · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Summations and bounds · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary search trees · INSERTION & ROTATIONS · Red-black deletion (beyond the core) · INSERTION & SPLITS · 2–"
+      "text": "Part I: Foundations and analysis tools · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Summations and bounds · Probability and indicator random variables · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary search trees · INSERTION & ROTATIONS · Red-black deletio"
     },
     {
       "title": "Mixed review",
@@ -210,7 +216,7 @@
       "title": "Reference sheet",
       "url": "reference.html",
       "area": "Study tools",
-      "text": "Part I: Foundations and analysis tools · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Summations and bounds · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary search trees · INSERTION & ROTATIONS · Red-black deletion (beyond the core) · INSERTION & SPLITS · 2–"
+      "text": "Part I: Foundations and analysis tools · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Summations and bounds · Probability and indicator random variables · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary search trees · INSERTION & ROTATIONS · Red-black deletio"
     },
     {
       "title": "Mastery checks",
@@ -222,7 +228,7 @@
       "title": "Resources",
       "url": "resources.html",
       "area": "Study tools",
-      "text": "Textbooks · Open sources used · Summations: Closed Forms, Bounds and the Integral Test | ENEE 641 · Red-black tree insertion | ENEE 641 · 2–3 Tree Insertion | ENEE 641 · Balanced Tree Deletion | ENEE 641 · Augmented Search Trees | ENEE 641 · Dynamic Programming Lab | ENEE 641 · Greedy activity selection and Huffman coding | ENEE 641 · Minimum spanning trees | ENEE 641 · Chapter 22 Graph Traversal "
+      "text": "Textbooks · Open sources used · Summations: Closed Forms, Bounds and the Integral Test | ENEE 641 · Counting, probability and indicator random variables | ENEE 641 · Red-black tree insertion | ENEE 641 · 2–3 Tree Insertion | ENEE 641 · Balanced Tree Deletion | ENEE 641 · Augmented Search Trees | ENEE 641 · Dynamic Programming Lab | ENEE 641 · Greedy activity selection and Huffman coding | ENEE 641"
     }
   ]
 }

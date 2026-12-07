@@ -60,10 +60,11 @@ test('index: every lesson page in the sequence is linked from the course index',
 
 test('index: Part I cards follow its chapter groups and precede Part II',()=>{
  const part=PARTS.find(p=>p.id==='part-foundations'),at=s=>main.indexOf(s);
- assert.deepEqual(part.cards,['summations.html']);
- const card=at('href="./visualizations/summations.html"');
- assert.ok(at(`id="chapter-${part.chapters.at(-1)}"`)<card&&card<at('id="part-sorting"'));
- assert.equal(SEQUENCE[SEQUENCE.findIndex(x=>x.page==='foundations.html')+1].page,'summations.html');
+ assert.deepEqual(part.cards,['summations.html','probability.html']);
+ const cards=part.cards.map(c=>at(`href="./visualizations/${c}"`));
+ assert.ok(at(`id="chapter-${part.chapters.at(-1)}"`)<cards[0]&&cards[0]<cards[1]&&cards[1]<at('id="part-sorting"'));
+ const f=SEQUENCE.findIndex(x=>x.page==='foundations.html');
+ assert.deepEqual(SEQUENCE.slice(f+1,f+3).map(x=>x.page),['summations.html','probability.html']);
 });
 
 test('lesson pages: "Builds on" and "Next" link the neighbouring pages of the sequence',()=>{
@@ -87,7 +88,7 @@ test('generated content is up to date (run node scripts/build-sequence.mjs)',()=
 });
 
 test('review topics and the Midterm II explorer list follow the progression',()=>{
- assert.deepEqual(TOPICS.map(t=>t.id),['foundations','summations','sorting','hashing','trees','augmented','dp','greedy','mst','amortized','graphs','paths','np','approx','parallel','prefix']);
+ assert.deepEqual(TOPICS.map(t=>t.id),['foundations','summations','probability','sorting','hashing','trees','augmented','dp','greedy','mst','amortized','graphs','paths','np','approx','parallel','prefix']);
  const e2=read('reviews/exam-2.html'),order=SEQUENCE.map(x=>x.page);
  const links=[...e2.matchAll(/<a href="\.\.\/visualizations\/([\w-]+\.html)">/g)].map(m=>m[1]);
  assert.ok(links.length>=6);

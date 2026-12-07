@@ -324,6 +324,36 @@
       "url": "https://rhhanson-umd.github.io/math/series-convergence-tests/",
       "title": "Tests for series convergence",
       "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/binomial-theorem/",
+      "title": "The binomial theorem",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/combinatorics/",
+      "title": "Combinatorics",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/conditional-probability/",
+      "title": "Conditional probability",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/expectation/",
+      "title": "Expectation",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/indicator-random-variables/",
+      "title": "Indicator random variables",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/probability-axioms/",
+      "title": "Probability axioms",
+      "license": "See source"
     }
   ]
 }

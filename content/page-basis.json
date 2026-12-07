@@ -8,6 +8,10 @@
     {
       "page": "visualizations/summations.html",
       "basis": "syllabus-open-sources"
+    },
+    {
+      "page": "visualizations/probability.html",
+      "basis": "syllabus-open-sources"
     }
   ]
 }

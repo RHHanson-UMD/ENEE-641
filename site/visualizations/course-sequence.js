@@ -4,7 +4,7 @@
  * Regenerate with: node scripts/build-sequence.mjs
  */
 export const PARTS=[
- {id:'part-foundations',title:'Part I: Foundations and analysis tools',chapters:[1,2,3,7,4,9],cards:['summations.html']},
+ {id:'part-foundations',title:'Part I: Foundations and analysis tools',chapters:[1,2,3,7,4,9],cards:['summations.html','probability.html']},
  {id:'part-sorting',title:'Part II: Sorting',chapters:[6,8]},
  {id:'part-data-structures',title:'Part III: Hashing and search trees',chapters:[11,12,13,18,14]},
  {id:'part-design',title:'Part IV: Design techniques',chapters:[15,16]},
@@ -21,6 +21,7 @@ export const REDIRECTS={'gpu-slide-figures.html':'gpu-tpu-figures.html'};
 export const SEQUENCE=[
  ['foundations.html','Foundations and recurrences'],
  ['summations.html','Summations and bounds'],
+ ['probability.html','Counting, probability and indicators'],
  ['heapsort.html','Heaps and heapsort'],
  ['linear-sorting.html','Linear-time sorting'],
  ['hashing.html','Hash tables'],
@@ -105,6 +106,12 @@ export const TOPIC_GROUPS=[
         "title": "Summations and bounds",
         "href": "visualizations/summations.html",
         "description": "Closed forms, bounding a sum and the integral test, with computed figures"
+      },
+      {
+        "id": "probability-and-indicators",
+        "title": "Probability and indicator random variables",
+        "href": "visualizations/probability.html",
+        "description": "Counting rules, conditional probability and independence, expectation, and linearity with indicators"
       }
     ]
   },
