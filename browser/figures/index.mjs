@@ -1,0 +1,15 @@
+// Registry for browser/figures.spec.mjs. Every page in site/visualizations/ must appear in FIGURES or in
+// NO_CONTROLS; the spec fails on a page that is in neither, so a new figure cannot be skipped silently.
+import {FIGURES_A} from './part-a.mjs';
+import {FIGURES_B} from './part-b.mjs';
+import {FIGURES_C} from './part-c.mjs';
+
+export const FIGURES={...FIGURES_A,...FIGURES_B,...FIGURES_C};
+
+/** Pages whose checks cannot test a reset, because the page has no reset, source or preset control. */
+export const NO_RESET=['visualizations/augmented-trees.html','visualizations/linear-sorting.html'];
+
+/** Pages with nothing to operate, and why. */
+export const NO_CONTROLS={
+ 'visualizations/gpu-slide-figures.html':'static figures with no controls',
+};

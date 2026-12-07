@@ -55,6 +55,14 @@ step lists every failed test with its first error lines. On failure, the
 `playwright-report` artifact holds the HTML report, traces and screenshots.
 Automated checks don't replace a human accessibility review.
 
+### Per-figure checks
+
+`browser/figures.spec.mjs` runs in the same job. For each interactive figure, `browser/figures/` defines a known input and
+the displayed output it must produce. The expected values come from small independent implementations in those files,
+never from the page's own code. After the input, the figure's reset (or source/preset) control must restore exactly
+the display shown on first load. Each page in `site/visualizations/` must have checks or be listed in `NO_CONTROLS`
+with a reason, so a new figure cannot be missed. A failure prints the selector and the text actually displayed.
+
 ## Source precedence
 
 Lessons follow the topics and order of the course syllabus. Explanations, examples and figures are original work based on CLRS, 3rd edition, and the open sources listed on each page. Pages cite the CLRS chapter or section plus an open source and carry no dates or lecture numbers; the lesson order is set in `site/visualizations/course-sequence.js`. Independently authored practice is labeled as such.
