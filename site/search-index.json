@@ -1,0 +1,216 @@
+{
+  "course": "ENEE 641",
+  "base": "/ENEE-641/",
+  "entries": [
+    {
+      "title": "Recurrences, sorting and selection",
+      "url": "visualizations/foundations.html",
+      "area": "Part I: Foundations and analysis tools",
+      "text": "Merge sort — Chapter 2 · Lomuto partition — Chapter 7 · Recursion tree — Chapter 4 · Selection — Chapter 9 Original manipulable examples for the opening algorithms and proof techniques: merge sort, quicksort partition, asymptotic bounds and recurrence methods, then randomized selection and median-of-medians. This page uses independent arrays, not copied textbook figures."
+    },
+    {
+      "title": "Chapter 6 — Heap sort explorer",
+      "url": "visualizations/heapsort.html",
+      "area": "Part II: Sorting",
+      "text": "Build and sort a max heap · Proof and complexity This original animation explains heapify, BUILD-MAX-HEAP, and the sorted suffix. CLRS uses 1-based indices; this implementation internally uses 0-based arrays."
+    },
+    {
+      "title": "Chapter 8 — Linear-time sorting lab",
+      "url": "visualizations/linear-sorting.html",
+      "area": "Part II: Sorting",
+      "text": "Stable counting sort · Least-significant-digit radix sort · Bucket sorting and assumptions · Key proof obligations This lab contrasts comparison decision-tree lower bounds against integer-key counting and radix sorting, then studies bucket sorting under distribution assumptions. All demonstration arrays below are original practice data."
+    },
+    {
+      "title": "Hashing, collisions and universal families",
+      "url": "visualizations/hashing.html",
+      "area": "Part III: Hashing and search trees",
+      "text": "Separate chaining · Open addressing · Universal hashing · Additional coverage Based on CLRS Chapter 11. This site uses original text and computations, not copyrighted textbook diagrams. Chaining and probing are distinct collision-resolution methods. The load factor is α=n/m."
+    },
+    {
+      "title": "Chapter 12 — Binary search tree explorer",
+      "url": "visualizations/bst.html",
+      "area": "Part III: Hashing and search trees",
+      "text": "Editable search tree · Invariant and deletion cases Explore search paths, inorder traversal and the successor-based deletion cases from CLRS Chapter 12. Duplicates are allowed here: left keys ≤ node and right keys ≥ node. This independent engine inserts duplicate keys on the right."
+    },
+    {
+      "title": "Rebalance with colors and rotations.",
+      "url": "visualizations/red-black-tree.html",
+      "area": "Part III: Hashing and search trees",
+      "text": "Tree after this insertion · Repair events · Invariants and the logarithmic height guarantee Insert keys into a red-black binary search tree. Watch repairs for a red uncle, an inside child, and an outside child. Black NIL leaves are implicit at missing child pointers."
+    },
+    {
+      "title": "When a node fills, a key rises.",
+      "url": "visualizations/two-three-tree.html",
+      "area": "Part III: Hashing and search trees",
+      "text": "Current tree · Insertion events · Why the tree remains balanced A 2–3 tree stores one or two keys in each node, every internal node has two or three children, and all leaves remain at the same depth. Insert keys and watch full nodes split and promote their middle keys upward."
+    },
+    {
+      "title": "Delete, repair, verify",
+      "url": "visualizations/balanced-deletion.html",
+      "area": "Part III: Hashing and search trees",
+      "text": "Tree and scenario · Deletion steps · Invariants and correctness Step through red-black deletion and its fix-up cases, and 2–3-tree deletion with its borrow, merge and root-contraction repairs. Each tree family has an original default scenario and two practice scenarios that isolate other cases. Every tree and key sequence here is this site's own."
+    },
+    {
+      "title": "Small extra fields. Powerful queries.",
+      "url": "visualizations/augmented-trees.html",
+      "area": "Part III: Hashing and search trees",
+      "text": "Order statistics — i-th smallest element · Interval tree — search for any overlap · Augmentation versus rebalancing Subtree sizes enable order statistics, while the maximum upper endpoint in an interval subtree lets a search skip branches safely. These are static balanced search trees illustrating the augmentation invariants—not full dynamic red-black tree insertion/deletion implementations."
+    },
+    {
+      "title": "Make subproblems visible.",
+      "url": "visualizations/dynamic-programming.html",
+      "area": "Part IV: Design techniques",
+      "text": "Matrix-chain multiplication · Longest common subsequence · Optimal substructure and complexity Two classic examples: choose the cheapest parenthesization of a matrix product, and find the longest common subsequence (LCS) of two strings. Advance the table one layer at a time to understand how previous subproblems determine later answers."
+    },
+    {
+      "title": "Take the locally best choice.",
+      "url": "visualizations/greedy.html",
+      "area": "Part IV: Design techniques",
+      "text": "1. Activity selection — earliest finish first · 2. Huffman coding — merge the two least frequent · Frequency queue and merge · Final symbol codes · Why the greedy choice is safe Two independent Chapter 16 examples: finish-time greedy interval scheduling and least-frequency-first Huffman coding. Every decision can be inspected, and the results are compared against exact small-instance computations."
+    },
+    {
+      "title": "Build the same minimum tree two ways.",
+      "url": "visualizations/mst.html",
+      "area": "Part V: Graph algorithms and amortized analysis",
+      "text": "Weighted undirected graph · Current result · Decision explanation · The cut property Kruskal chooses low-weight edges and skips those that close a cycle. Prim grows a connected visited set by taking its lightest outgoing edge. Compare their steps and final minimum weights."
+    },
+    {
+      "title": "Amortized analysis",
+      "url": "visualizations/amortized.html",
+      "area": "Part V: Graph algorithms and amortized analysis",
+      "text": "Dynamic array doubling · Binary-counter increment: a second independent example CLRS 3rd-edition Sections 17.1–17.2 introduce aggregate and accounting analysis. This original worked example illustrates both viewpoints. A similar credit argument bounds BUILD-MAX-HEAP in Chapter 6."
+    },
+    {
+      "title": "What the queue knows.",
+      "url": "visualizations/graph-traversal.html",
+      "area": "Part V: Graph algorithms and amortized analysis",
+      "text": "Graph and state · Queue (front first) · Distances / indegrees · Traversal record · Why the approaches work Switch between breadth-first search (BFS) on an undirected graph and topological sorting on a directed acyclic graph. Each step records the work queue, discovered vertices, and changes to distance or indegree."
+    },
+    {
+      "title": "From DFS timestamps to graph structure",
+      "url": "visualizations/graph-structure.html",
+      "area": "Part V: Graph algorithms and amortized analysis",
+      "text": "Depth-first search, step by step · Undirected graph explorer · DFS event trace (low values) · Remove a vertex or an edge · Euler tours and trails · Proof checklist CLRS Chapter 22 covers DFS discovery and finish times, tree/back/forward/cross edges, articulation points, bridges, biconnected components and Euler tours. Step through a depth-first search first, then analyse an undirected graph's low-"
+    },
+    {
+      "title": "How distance estimates converge.",
+      "url": "visualizations/shortest-paths.html",
+      "area": "Part V: Graph algorithms and amortized analysis",
+      "text": "Directed graph · Distance and predecessor table · Recent relaxations · What the algorithms guarantee Examine how relaxation changes distance estimates from source vertex 1. Bellman–Ford allows negative edges and detects reachable negative cycles; Dijkstra requires nonnegative edge weights and finalizes the currently closest tentative vertex."
+    },
+    {
+      "title": "Reliable paths: a Dijkstra transformation",
+      "url": "visualizations/reliable-paths.html",
+      "area": "Part V: Graph algorithms and amortized analysis",
+      "text": "Change probabilities and inspect each finalized vertex · Step-by-step selection · Why the method works This original practice module illustrates a shortest-path transformation: turn a product objective into an additive one, or adapt Dijkstra to finalize the largest product. The graph below is original."
+    },
+    {
+      "title": "Floyd–Warshall, one intermediary at a time.",
+      "url": "visualizations/floyd-warshall.html",
+      "area": "Part V: Graph algorithms and amortized analysis",
+      "text": "Distance matrix D⁽ᵏ⁾ · Path query · Directed weighted graph · Current updates · The dynamic programming recurrence At iteration k, every shortest path is allowed to use the first k vertices as internal intermediate vertices. Advance the recursion and inspect exactly which distance entries improve. This is an original illustration, not the book's Figure 25.1."
+    },
+    {
+      "title": "Figure 34.13 — follow the reductions.",
+      "url": "visualizations/reductions-map.html",
+      "area": "Part VI: Hardness and approximation",
+      "text": "Choose a reduction graph · Why the direction of an arrow matters Source: Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Figure 34.13; CLRS Chapter 34. The default graph uses the source reduction structure but has been drawn independently."
+    },
+    {
+      "title": "Figure 34.14 — from clauses to clique witnesses.",
+      "url": "visualizations/clique-cover.html",
+      "area": "Part VI: Hardness and approximation",
+      "text": "Truth assignment · Proof: both directions matter Original example in the style of CLRS, Introduction to Algorithms, 2nd ed., Figure 34.14; CLRS Chapter 34. The default is this site's own satisfiable three-clause formula, drawn in an original layout. Explore two linked polynomial-time reductions. Each clause supplies three literal-vertices. Edges connect vertices from different clauses when their l"
+    },
+    {
+      "title": "Figure 34.15 — Clique becomes vertex cover.",
+      "url": "visualizations/figure34-15.html",
+      "area": "Part VI: Hardness and approximation",
+      "text": "Select vertices as a proposed clique in G · G — original graph · Complement of G · Why the equivalence holds for every subset Original example in the style of Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms, 2nd ed., Figure 34.15; CLRS Chapter 34. The default is this site's own six-vertex graph with a four-vertex clique, drawn in an original layout."
+    },
+    {
+      "title": "Vertex cover, Hamiltonian cycle and TSP",
+      "url": "visualizations/hamiltonian-figures.html",
+      "area": "Part VI: Hardness and approximation",
+      "text": "Figure 34.16 — Edge widget · Figure 34.17 — VERTEX-COVER to HAM-CYCLE · Figure 34.18 — Weighted traveling-salesperson tour Three independently drawn interactive lessons for CLRS Chapter 34, using the CLRS second-edition Figure 34.16, 34.17 and 34.18 numbering. The 34.16 gadget is the standard construction; the default instances for 34.17 and 34.18 are original examples in the style of those figure"
+    },
+    {
+      "title": "A tour with cost zero?",
+      "url": "visualizations/ham-tsp.html",
+      "area": "Part VI: Hardness and approximation",
+      "text": "Original graph G · Complete TSP instance · Why the reduction is correct The polynomial-time reduction from HAM-CYCLE to decision TSP uses a complete graph. Original edges get weight 0; missing edges get weight 1. A tour with total cost at most 0 exists exactly when the original graph has a Hamiltonian cycle."
+    },
+    {
+      "title": "From logic to arithmetic.",
+      "url": "visualizations/subset-sum.html",
+      "area": "Part VI: Hardness and approximation",
+      "text": "Change the truth assignment. · Constructed numbers · The original formula · Why the construction works. · Choose one literal per variable · Use slack to reach 4 · Detect an unsatisfied clause Explore how a satisfying assignment for a 3-CNF formula becomes a subset of decimal numbers with an exact target sum."
+    },
+    {
+      "title": "Figure 35.1 — Vertex cover: why two is enough.",
+      "url": "visualizations/vertex-cover.html",
+      "area": "Part VI: Hardness and approximation",
+      "text": "Graph and matching · Walk through the algorithm · Try changing the tie-break · Why this guarantees a 2-approximation Original example in the style of CLRS, Introduction to Algorithms, 2nd ed., Figure 35.1; CLRS Chapter 35. The default graph is this site's own seven-vertex, eight-edge example, chosen so the same idea shows: the algorithm's cover is twice the optimum. Follow the approximation algori"
+    },
+    {
+      "title": "Approximate. Compare. Prove.",
+      "url": "visualizations/approximation-lab.html",
+      "area": "Part VI: Hardness and approximation",
+      "text": "Figure 35.2 — Metric traveling salesman: MST preorder · Figure 35.3 — Set cover: greedy versus optimal · Available sets · SUBSET-SUM FPTAS and TRIM · Candidate lists after each item · Interactive TRIM Three original manipulable demonstrations for CLRS Chapter 35. Exact solvers here are deliberately restricted to small inputs so you can compare answers; the polynomial-time approximation procedures "
+    },
+    {
+      "title": "GPU/TPU algorithms: blocking matrix multiplication",
+      "url": "visualizations/tiled-matmul.html",
+      "area": "Part VII: Accelerators and parallel algorithms",
+      "text": "Why tiles matter · Source example and boundary reasoning Blocking (tiling) a matrix product lets each tile be reused from fast memory. This explorer works through a 1000×1000 matrix multiplication with 100×100 tiles in a constrained cache."
+    },
+    {
+      "title": "GPU/TPU figures: blocks, energy and systolic flow",
+      "url": "visualizations/gpu-tpu-figures.html",
+      "area": "Part VII: Accelerators and parallel algorithms",
+      "text": "Four-block matrix multiplication · Input X · Input Y · Output Z · Historical energy-cost motivation · Preloaded-weight systolic example · Figure/source boundary Original, interactive diagrams for three GPU and TPU ideas: four-block matrix multiplication, the energy cost of data movement, and a weight-stationary systolic array. This page separates exact mathematical examples from illustrative timin"
+    },
+    {
+      "title": "Systolic arrays: computation flows through the grid",
+      "url": "visualizations/systolic-array.html",
+      "area": "Part VII: Accelerators and parallel algorithms",
+      "text": "What the processing elements do · How this relates to the GPU block model Domain-specific architectures such as TPUs and NPUs move data through grids of multiply–accumulate cells. For a weight-stationary matrix-vector example, see the GPU and TPU figures. This separate lab explores a different output-stationary matrix-matrix architecture. Not every NPU uses the same hardware. This page illustrates"
+    },
+    {
+      "title": "Think in parallel: work, depth, and prefix sums",
+      "url": "visualizations/parallel-algorithms.html",
+      "area": "Part VII: Accelerators and parallel algorithms",
+      "text": "PRAM and the work–depth model · Parallel summation: PRAM form and work–depth form · Two ways to count the same summation · From work–depth to PRAM: the scheduling theorem · Breadth-first search in parallel · Prefix sums and stable compaction · When parallelism helps—and when it doesn't This page introduces parallel algorithms: the PRAM model and its read/write conventions, summation in PRAM form a"
+    },
+    {
+      "title": "Study guide",
+      "url": "study-guide.html",
+      "area": "Study tools",
+      "text": "Part I: Foundations and analysis tools · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary search trees · INSERTION & ROTATIONS · Deletion with invariant verification · INSERTION & SPLITS · Deletion with invariant ve"
+    },
+    {
+      "title": "Mixed review",
+      "url": "review.html",
+      "area": "Study tools",
+      "text": "1. Mixed review · Tally by topic Original practice problems across the topics, each with a computed answer and a short explanation. Every instance is this site’s own."
+    },
+    {
+      "title": "Reference sheet",
+      "url": "reference.html",
+      "area": "Study tools",
+      "text": "Part I: Foundations and analysis tools · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary search trees · INSERTION & ROTATIONS · Deletion with invariant verification · INSERTION & SPLITS · Deletion with invariant ve"
+    },
+    {
+      "title": "Mastery checks",
+      "url": "mastery.html",
+      "area": "Study tools",
+      "text": "Part I: Foundations and analysis tools · Part II: Sorting · Part III: Hashing and search trees · Part IV: Design techniques · Part V: Graph algorithms and amortized analysis · Part VI: Hardness and approximation · Part VII: Accelerators and parallel algorithms Ticks are saved only in this browser on this device. Clear removes them."
+    },
+    {
+      "title": "Resources",
+      "url": "resources.html",
+      "area": "Study tools",
+      "text": "Textbooks · Open sources used · Balanced Tree Deletion | ENEE 641 · DFS, Bridges and Euler Tours | ENEE 641 · Reliable Paths — ENEE 641 Independent Practice · Figure 34.13 — NP-completeness reduction map | ENEE 641 · Figure 34.14 — 3-CNF-SAT to CLIQUE | ENEE 641 · 3-CNF-SAT to SUBSET-SUM | ENEE 641 Learning Lab · GPU/TPU Tiling — ENEE 641 · GPU/TPU — Interactive figures | ENEE 641 · NPU/TPU Systol"
+    }
+  ]
+}

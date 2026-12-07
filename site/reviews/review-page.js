@@ -82,21 +82,26 @@ export function init(doc=document,store=null){
  function drawTally(){$('rv-tally').replaceChildren(...TOPICS.filter(t=>tally.get(t.id).tried).map(t=>{const s=tally.get(t.id),r=el('tr');r.append(el('th','',t.title),el('td','',s.right+' of '+s.tried));return r;}));$('rv-tally-none').hidden=TOPICS.some(t=>tally.get(t.id).tried);}
  show(null);drawTally();
  // 2. Reference sheet
+ if($('ref-body')) {
  $('ref-body').replaceChildren(...TOPICS.map(t=>{const sec=el('section','ref-topic');sec.id='ref-'+t.id;sec.append(el('h3','',t.title));
   sec.append(el('p','ref-cite',t.chapter));
   const fact=REFERENCE_FACTS[t.id];if(fact){const p=el('p','ref-entry');p.append(fact.body+' ');const s=el('span','ref-src');s.append('(',link(fact.source),', '+fact.source.license+')');p.append(s);sec.append(p);}
   for(const r of ITEMS.filter(x=>x.type==='R'&&x.topic===t.id)){const p=el('p','ref-entry');p.append(el('strong','',r.title+'. '),r.body+' ');const s=el('span','ref-src');s.append('(',cite(r)+'; ',link(r.source),', '+r.source.license+')');p.append(s);sec.append(p);}
   if(PLACEHOLDER.topic===t.id){const p=el('p','ref-entry ref-placeholder');p.append(el('strong','',PLACEHOLDER.title+'. '),PLACEHOLDER.body);sec.append(p);}
   const a=el('a','ref-lesson','Lesson: '+t.title);a.href='./'+t.page;sec.append(a);return sec;}));
+ }
  // 3. Mastery checklist
- const ticks=parseTicks(store?store.getItem(STORAGE_KEY):null),boxes=[];
+ let boxes=[];
+ if($('mastery-list')) {
+ const ticks=parseTicks(store?store.getItem(STORAGE_KEY):null);
  $('mastery-list').replaceChildren(...TOPICS.map(t=>{const g=el('fieldset','mastery-group');g.append(el('legend','',t.title));
   for(const m of MASTERY.filter(x=>x.topic===t.id)){const l=el('label','mastery-item'),c=el('input');c.type='checkbox';c.id='can-'+m.id;c.dataset.mastery=m.id;c.checked=ticks.has(m.id);boxes.push(c);l.htmlFor=c.id;l.append(c,' '+m.text);g.append(l);}return g;}));
  const count=()=>{$('mastery-count').textContent=boxes.filter(b=>b.checked).length+' of '+boxes.length+' ticked'+(store?'':' (this browser is not saving ticks)');};
  const save=()=>{if(!store)return;try{store.setItem(STORAGE_KEY,serializeTicks(new Set(boxes.filter(b=>b.checked).map(b=>b.dataset.mastery))));}catch{/* storage full or blocked */}};
  for(const b of boxes)b.addEventListener('change',()=>{save();count();});
  $('mastery-clear').addEventListener('click',()=>{for(const b of boxes)b.checked=false;if(store)try{store.removeItem(STORAGE_KEY);}catch{/* ignore */}count();});
- $('ref-print').addEventListener('click',()=>globalThis.print?.());
  count();
+ }
+ $('ref-print')?.addEventListener('click',()=>globalThis.print?.());
  return {practice:PRACTICE.length,topics:TOPICS.length,mastery:boxes.length};
 }

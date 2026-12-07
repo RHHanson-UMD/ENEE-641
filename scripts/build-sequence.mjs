@@ -2,6 +2,11 @@
 // site/index.html (part headings, chapter groups, Part VII cards, reviews) and
 // the "Builds on / Next" nav of each lesson page. Run with --check to verify only.
 import {readFileSync,writeFileSync} from 'node:fs';
+import path from 'node:path';import {fileURLToPath} from 'node:url';
+import {walk,applyHeader,onPage,migrateAnchors,studyGuide,shell} from './navigation.mjs';
+import {studyPages} from './build-study-pages.mjs';
+import {resources} from './build-resources.mjs';
+import {indexText} from './build-search-index.js';
 import {PARTS,REVIEWS,SEQUENCE} from '../site/visualizations/course-sequence.js';
 
 const site=new URL('../site/',import.meta.url);
@@ -63,10 +68,20 @@ export function applyIndex(html){
  return html.slice(0,a)+CAT_OPEN+'\n'+out.join('\n')+(closeAfter?'</div>':'')+html.slice(end);
 }
 
-if(import.meta.url===`file://${process.argv[1]}`){
- const check=process.argv.includes('--check');let stale=[];
- const files=[['index.html',h=>applyTopics(applyIndex(h))],...SEQUENCE.map(x=>['visualizations/'+x.page,h=>applyNav(h,x.page)])];
- for(const [f,fn] of files){const before=read(f),after=fn(before);if(after!==before){stale.push(f);if(!check)writeFileSync(new URL(f,site),after);}}
- if(check&&stale.length){console.error('stale: '+stale.join(', '));process.exit(1);}
- console.log((check?'checked ':'updated ')+(check?files.length:stale.length)+' file(s)');
+
+export function buildCourse(files,registry){
+ const result=new Map(files);
+ result.set('index.html',applyTopics(applyIndex(result.get('index.html'))).replace(/<section class="course-section alt" id="path">[\s\S]*?<\/section>/,'').replaceAll('href="#path"','href="#topics"').replace(/^[ \t]+$/gm,''));
+ for(const item of SEQUENCE){const name='visualizations/'+item.page;result.set(name,applyNav(result.get(name),item.page));}
+ result.set('study-guide.html',studyGuide());
+ for(const [name,text] of Object.entries(studyPages()))result.set(name,text);
+ result.set('search.html',shell('Search','<h1>Search</h1><form id="sr-form" role="search"><label for="sr-q">Search topics</label><input id="sr-q" type="search"><label for="sr-scope">Scope</label><select id="sr-scope"><option value="course">This course</option><option value="all">All courses</option></select><button type="submit">Search</button></form><p id="sr-status" role="status"></p><p id="sr-note" role="status"></p><ol id="sr-results"></ol>','<script type="module" src="visualizations/search.js"></script>'));
+ for(const [name,text] of result){const rel=path.posix.relative(path.posix.dirname(name),'resources.html');result.set(name,onPage(applyHeader(migrateAnchors(text.replace(/href="https:\/\/rhhanson-umd\.github\.io\/(?:resources\.html|#resources)"/g,`href="${rel}"`)),name)));}
+ result.set('resources.html',onPage(resources(result,registry)));
+ result.set('search-index.json',indexText(result));return result;
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ const check=process.argv.includes('--check'),root=fileURLToPath(site);const files=new Map(walk(root).filter(f=>f.endsWith('.html')).map(f=>[path.relative(root,f).split(path.sep).join('/'),readFileSync(f,'utf8')]));const registry=JSON.parse(readFileSync(new URL('../content/open-sources.json',import.meta.url),'utf8'));const outputs=buildCourse(files,registry),stale=[];
+ for(const [name,text] of outputs){let before;try{before=read(name);}catch{}if(before!==text){stale.push(name);if(!check)writeFileSync(new URL(name,site),text);}}
+ if(check&&stale.length){console.error('stale: '+stale.join(', '));process.exit(1);}console.log((check?'checked ':'updated ')+(check?outputs.size:stale.length)+' file(s)');
 }
