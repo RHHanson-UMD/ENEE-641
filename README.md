@@ -55,6 +55,22 @@ step lists every failed test with its first error lines. On failure, the
 `playwright-report` artifact holds the HTML report, traces and screenshots.
 Automated checks don't replace a human accessibility review.
 
+## Live site verification
+
+A green deploy does not prove the public site is current, so the `verify-live` job in
+`.github/workflows/deploy.yml` checks the site itself once the `deploy` job has finished on `main`. `scripts/verify-live.mjs`
+requests every page in `site/` under the course's base path and requires HTTP 200 and a byte-for-byte match with
+the deployed commit's copy. It retries for about five minutes while the Pages CDN catches up. If `main` has moved
+on, a later run checks the newer deploy, so a mismatch there is reported as a notice rather than a failure. It uses
+Node built-ins and curl only. To check from your own machine:
+
+```sh
+npm run verify:live
+```
+
+`test/live.test.*` exercises it offline against a local stand-in server: a faithful copy passes, while a stale
+page, a missing page and a site served at the wrong base path each fail.
+
 ## Source precedence
 
 Lessons follow the topics and order of the course syllabus. Explanations, examples and figures are original work based on CLRS, 3rd edition, and the open sources listed on each page. Pages cite the CLRS chapter or section plus an open source and carry no dates or lecture numbers; the lesson order is set in `site/visualizations/course-sequence.js`. Independently authored practice is labeled as such.
