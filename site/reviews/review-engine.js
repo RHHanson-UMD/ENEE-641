@@ -20,6 +20,7 @@ import {approxVertexCover,optimumCover} from '../visualizations/vertex-cover-eng
 import {metricTsp,setCover,trim,exactSubsetSum,approxSubsetSum} from '../visualizations/approximation-engine.js';
 import {prefixTrace} from '../visualizations/parallel-algorithms-engine.js';
 import {arithmeticSum,squareSum,geometricSeries,kxSeries,integralBounds,ratioTail} from '../visualizations/summations-engine.js';
+import {listRank,costs} from '../visualizations/parallel-prefix-engine.js';
 
 // ---------- open sources ----------
 const W=(title,slug)=>({title:'Wikipedia, "'+title+'"',url:'https://en.wikipedia.org/wiki/'+slug,license:'CC BY-SA 4.0'});
@@ -159,6 +160,7 @@ const X4=approxSubsetSum(subsetSumDefault.values,subsetSumDefault.target,subsetS
 const Z2=tableInsertCosts(9),Z3ops=['push','push','push','push','push',{multipop:3},'push','push',{multipop:10},'push'],Z3=multipopCost(Z3ops);
 const U3=integralBounds('square',4,15),U4=ratioTail(2,'3/5',4);
 const L1=prefixTrace(Array.from({length:16},(_,i)=>i%5+1));
+const L6=listRank([3,6,1,5,2,4]),L7=costs(6);
 
 /** Topics in material-progression order. */
 export const TOPICS=[
@@ -176,7 +178,8 @@ export const TOPICS=[
  {id:'paths',title:'Shortest paths',chapter:'CLRS Ch. 24–25',page:'visualizations/shortest-paths.html'},
  {id:'np',title:'NP-completeness',chapter:'CLRS Ch. 34',page:'visualizations/reductions-map.html'},
  {id:'approx',title:'Approximation algorithms',chapter:'CLRS Ch. 35',page:'visualizations/approximation-lab.html'},
- {id:'parallel',title:'Parallel algorithms and accelerators',chapter:'Parallel algorithms',page:'visualizations/parallel-algorithms.html'}
+ {id:'parallel',title:'Parallel algorithms and accelerators',chapter:'Parallel algorithms',page:'visualizations/parallel-algorithms.html'},
+ {id:'prefix',title:'Prefix sums and list ranking',chapter:'Parallel algorithms',page:'visualizations/parallel-prefix.html'}
 ];
 
 export const ITEMS=[
@@ -274,7 +277,11 @@ export const ITEMS=[
  T('L1','parallel','Parallel algorithms',null,'T','The work-efficient (up-sweep/down-sweep) prefix sum on n = 16 values: how many additions, and how many rounds of depth?',{additions:L1.additionWork,depth:L1.depth},{explain:'The up-sweep and down-sweep each do n − 1 = 15 additions in lg n = 4 rounds; forming the inclusive output adds 16 more in one round: 46 additions, depth 2 lg n + 1 = 9.',source:W('Prefix sum','Prefix_sum'),page:'visualizations/parallel-algorithms.html'}),
  T('L2','parallel','Parallel algorithms',null,'Q','A computation has work W = 240 and depth (span) D = 12. Bound its running time on p = 8 processors with a greedy scheduler.',{lower:Math.max(240/8,12),upper:240/8+12},{explain:'max(W/p, D) ≤ T_p ≤ W/p + D (Brent).',source:W('Analysis of parallel algorithms','Analysis_of_parallel_algorithms'),page:'visualizations/parallel-algorithms.html'}),
  R('L3','parallel','Parallel algorithms',null,'PRAM memory models','EREW: no two processors read or write the same cell in a step. CREW: concurrent reads allowed, writes exclusive. CRCW: concurrent writes allowed, with a rule (common, arbitrary or priority) for which value wins.',W('Parallel RAM','Parallel_RAM')),
- R('L4','parallel','GPUs and TPUs',null,'Tiling and systolic arrays','Tiling a matrix product into b × b blocks loads each element from slow memory about n/b times instead of n, cutting traffic by a factor b. A k × k systolic array streams operands between neighbouring cells so each value fetched is reused k times; the output of an n × n product appears after about 3n − 2 steps.',W('Systolic array','Systolic_array'))
+ R('L4','parallel','GPUs and TPUs',null,'Tiling and systolic arrays','Tiling a matrix product into b × b blocks loads each element from slow memory about n/b times instead of n, cutting traffic by a factor b. A k × k systolic array streams operands between neighbouring cells so each value fetched is reused k times; the output of an n × n product appears after about 3n − 2 steps.',W('Systolic array','Systolic_array')),
+ // Prefix sums and list ranking
+ T('L6','prefix','Parallel algorithms',null,'T','Positions 1–6 hold the list 3 → 6 → 1 → 5 → 2 → 4 (the tail 4 points to itself). Run pointer jumping with R(4) = 0 and every other R(i) = 1. Give R(1), …, R(6) after one round and after two rounds.',{afterOne:L6.rounds[1].R,afterTwo:L6.rounds[2].R},{explain:'After round j, R(i) = min(2^j, d(i)), where d(i) counts the nodes after i; S(i) jumps to the node that many places ahead. Two rounds already give the final ranks for every node with d(i) ≤ 4.',source:W('Pointer jumping','Pointer_jumping'),page:'visualizations/parallel-prefix.html'}),
+ T('L7','prefix','Parallel algorithms',null,'Q','The balanced-tree prefix sum (copy, upsweep, downsweep) on n = 64 values: give W and T, the bound W/p + T on p = 8 processors, and the work of the doubling scan.',{work:L7.tree.work,time:L7.tree.time,bound:L7.tree.work/8+L7.tree.time,doublingWork:L7.doubling.work},{explain:'W = n + (n − 1) + (2n − 1) = 4n − 2 and T = 1 + log n + (log n + 1) = 2 log n + 2; the doubling scan does n + Σ (n − 2^j) = n log n + 1 operations.',source:W('Prefix sum','Prefix_sum'),page:'visualizations/parallel-prefix.html'}),
+ R('L8','prefix','Parallel algorithms',null,'Prefix sums and list ranking','Balanced tree: upsweep B(h,i) := B(h−1,2i−1) ∗ B(h−1,2i), downsweep C(h,i) from C(h+1,·); W = 4n − 2, T = 2 log n + 2 for any associative ∗ (EREW with each downsweep round split in two). Doubling scan: log n + 1 rounds, n log n + 1 work. Pointer jumping ranks a list in ⌈log n⌉ + 1 rounds with O(n log n) work; O(n)-work, O(log n)-time ranking exists.',W('Prefix sum','Prefix_sum'))
 ];
 export const PLACEHOLDER={id:'L5',topic:'parallel',title:'Parallel algorithms: further topics',body:'More parallel-algorithm material will be added here.'};
 
@@ -313,5 +320,7 @@ export const MASTERY=[
  ['approx','algorithms','run the vertex-cover, metric-TSP, set-cover and subset-sum approximations and state their ratios.'],
  ['amortized','methods','apply the aggregate, accounting and potential methods.'],
  ['parallel','work-span','compute work, span and Brent’s bound for a parallel algorithm.'],
- ['parallel','models','describe the PRAM memory models, matrix tiling and systolic arrays.']
+ ['parallel','models','describe the PRAM memory models, matrix tiling and systolic arrays.'],
+ ['prefix','tree-scan','run the balanced-tree prefix computation by hand and state its O(n) work and O(log n) time.'],
+ ['prefix','pointer-jumping','rank a linked list by pointer jumping and explain why its O(n log n) work is not work-optimal.']
 ].map(([topic,key,text])=>({id:topic+'-'+key,topic,text:'I can '+text}));

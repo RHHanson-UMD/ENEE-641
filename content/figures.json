@@ -212,6 +212,36 @@
       }
     },
     {
+      "figure_id": "visualizations-parallel-prefix-html-svg-id-list-svg",
+      "page": "visualizations/parallel-prefix.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/parallel-prefix.html; site/visualizations/parallel-prefix-engine.js",
+      "reviewed": {
+        "date": "2026-12-07",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-parallel-prefix-html-svg-id-tree-svg",
+      "page": "visualizations/parallel-prefix.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/parallel-prefix.html; site/visualizations/parallel-prefix-engine.js",
+      "reviewed": {
+        "date": "2026-12-07",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-parallel-prefix-html-svg-id-work-svg",
+      "page": "visualizations/parallel-prefix.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/parallel-prefix.html; site/visualizations/parallel-prefix-engine.js",
+      "reviewed": {
+        "date": "2026-12-07",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
       "figure_id": "visualizations-summations-html-svg-id-split-svg",
       "page": "visualizations/summations.html",
       "basis": "original-computed",

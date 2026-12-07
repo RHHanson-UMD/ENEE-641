@@ -189,6 +189,12 @@
       "text": "The PRAM model · Work, time and speed-up · Summation, first with explicit processors · Two drawbacks · The same summation in work–depth form · Two ways to count the same summation · The WD-presentation sufficiency theorem · Breadth-first search in parallel · When parallelism helps, and when it doesn't · Coming next This page begins parallel algorithms: the PRAM model, summation written first with "
     },
     {
+      "title": "Parallel prefix sums, pointer jumping and list ranking",
+      "url": "visualizations/parallel-prefix.html",
+      "area": "Part VII: Accelerators and parallel algorithms",
+      "text": "Goals, prerequisites and conventions · After this page you can · Prerequisites · Prefix sums on a balanced binary tree · The doubling scan, and what the tree saves · Packing and other associative operators · Pointer jumping and list ranking · Work efficiency, speed-up and p processors · Misconceptions · Practice · Source and scope This page continues the PRAM and work–depth page. The balanced tree"
+    },
+    {
       "title": "Study guide",
       "url": "study-guide.html",
       "area": "Study tools",

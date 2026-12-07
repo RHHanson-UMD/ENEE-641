@@ -191,6 +191,11 @@
       "license": "CC BY-SA 4.0"
     },
     {
+      "url": "https://en.wikipedia.org/wiki/Pointer_jumping",
+      "title": "Wikipedia, \"Pointer jumping\"",
+      "license": "CC BY-SA 4.0"
+    },
+    {
       "url": "https://en.wikipedia.org/wiki/Potential_method",
       "title": "Wikipedia, \"Potential method\"",
       "license": "CC BY-SA 4.0"
@@ -283,6 +288,16 @@
     {
       "url": "https://rhhanson-umd.github.io/math/sat-subset-sum/",
       "title": "From 3-CNF-SAT to subset sum",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/mathematical-induction/",
+      "title": "Mathematical induction",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/parallel-work-depth/",
+      "title": "Parallel work and depth",
       "license": "See source"
     },
     {

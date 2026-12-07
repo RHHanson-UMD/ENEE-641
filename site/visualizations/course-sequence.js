@@ -10,7 +10,7 @@ export const PARTS=[
  {id:'part-design',title:'Part IV: Design techniques',chapters:[15,16]},
  {id:'part-graphs',title:'Part V: Graph algorithms and amortized analysis',chapters:[23,17,22,24,25]},
  {id:'part-hardness',title:'Part VI: Hardness and approximation',chapters:[34,35]},
- {id:'part-parallel',title:'Part VII: Accelerators and parallel algorithms',cards:['tiled-matmul.html','gpu-tpu-figures.html','systolic-array.html','parallel-algorithms.html']},
+ {id:'part-parallel',title:'Part VII: Accelerators and parallel algorithms',cards:['tiled-matmul.html','gpu-tpu-figures.html','systolic-array.html','parallel-algorithms.html','parallel-prefix.html']},
 ];
 export const REVIEWS={id:'part-reviews',title:'Reviews'};
 
@@ -50,6 +50,7 @@ export const SEQUENCE=[
  ['gpu-tpu-figures.html','GPU and TPU figures'],
  ['systolic-array.html','Systolic arrays'],
  ['parallel-algorithms.html','Parallel algorithms'],
+ ['parallel-prefix.html','Prefix sums and list ranking'],
 ].map(([page,title])=>({page,title}));
 
 /** Exam review linked from the lesson-sequence bar at the foot of these lessons. */
@@ -350,6 +351,12 @@ export const TOPIC_GROUPS=[
         "title": "PRAM, work–depth and prefix-sum algorithms",
         "href": "visualizations/parallel-algorithms.html",
         "description": "Summation in PRAM and work–depth form, the scheduling theorem round by round, processor bounds and parallel BFS, with a preview of inclusive scan and stable compaction, using original examples."
+      },
+      {
+        "id": "parallel-prefix-sums-pointer-jumping-and-list-ranking",
+        "title": "Parallel prefix sums, pointer jumping and list ranking",
+        "href": "visualizations/parallel-prefix.html",
+        "description": "Balanced-tree prefix sums with O(n) work and O(log n) time, the doubling scan, packing and segmented sums, list ranking by pointer jumping, and running times on p processors."
       }
     ]
   }

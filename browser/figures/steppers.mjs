@@ -13,6 +13,7 @@ export const STEPPERS={
  'visualizations/heapsort.html':[{next:'#next',prev:'#prev',restart:'#reset'}],
  'visualizations/mst.html':[{next:'#next',prev:'#prev',restart:'#reset'}],
  'visualizations/parallel-algorithms.html':[{next:'#reduce-next',prev:'#reduce-prev',restart:'#reduce-reset'},{setup:['#scan summary','#scan-run'],next:'#scan-next',prev:'#scan-prev',restart:null}],
+ 'visualizations/parallel-prefix.html':[{next:'#tree-next',prev:'#tree-prev',restart:'#tree-reset'},{next:'#list-next',prev:'#list-prev',restart:'#list-reset'}],
  'visualizations/red-black-tree.html':[{next:'#next',prev:'#prev',restart:'#reset'}],
  'visualizations/reductions-map.html':[{next:'#next',prev:'#previous',restart:'#restart'}],
  'visualizations/shortest-paths.html':[{next:'#next',prev:'#prev',restart:'#reset'}],
