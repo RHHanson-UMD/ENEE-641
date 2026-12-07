@@ -7,7 +7,7 @@ import {FIGURES_C} from './part-c.mjs';
 export const FIGURES={...FIGURES_A,...FIGURES_B,...FIGURES_C};
 
 /** Pages whose checks cannot test a reset, because the page has no reset, source or preset control. */
-export const NO_RESET=['visualizations/augmented-trees.html','visualizations/linear-sorting.html'];
+export const NO_RESET=[];
 
 /** Pages with nothing to operate, and why. */
 export const NO_CONTROLS={

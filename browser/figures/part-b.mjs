@@ -402,9 +402,10 @@ export const FIGURES_B = {
   'visualizations/hashing.html': [
     {
       name: 'quadratic probing of 12, 22, 32, 42 into m = 10',
-      readouts: ['#probe-output', '#chain-output'],
-      input: [{ fill: '#keys', value: '12,22,32,42' }, { select: '#method', value: 'quadratic' }, { click: '#probe' }],
-      expect: { '#probe-output': norm(probeOracle([12, 22, 32, 42], 10, true)) },
+      // Also changes the universal-hash key: Reset must restore that result too. Defaults a = 4, b = 7, p = 13, m = 5.
+      readouts: ['#probe-output', '#chain-output', '#hash-output'],
+      input: [{ fill: '#keys', value: '12,22,32,42' }, { select: '#method', value: 'quadratic' }, { click: '#probe' }, { fill: '#k', value: '11' }, { click: '#hash' }],
+      expect: { '#probe-output': norm(probeOracle([12, 22, 32, 42], 10, true)), '#hash-output': `Result = ${((4 * 11 + 7) % 13) % 5}` }, // h_ab(k) = ((ak + b) mod p) mod m
       reset: [{ click: '#reset' }],
     },
     {
@@ -446,14 +447,14 @@ export const FIGURES_B = {
       readouts: ['#count-out'],
       input: [{ fill: '#count', value: '3,1,3,0,1' }, { click: '#count-run' }],
       expect: { '#count-out': countingOracle([3, 1, 3, 0, 1]) },
-      reset: null,
+      reset: [{ click: '#count-reset' }],
     },
     {
       name: 'base-2 radix sort of 5, 3, 6',
       readouts: ['#radix-out'],
       input: [{ fill: '#radix', value: '5,3,6' }, { select: '#base', value: '2' }, { click: '#radix-run' }],
       expect: { '#radix-out': radixOracle([5, 3, 6], 2) },
-      reset: null,
+      reset: [{ click: '#radix-reset' }],
     },
   ],
 };

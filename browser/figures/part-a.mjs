@@ -247,14 +247,14 @@ export const FIGURES_A = {
       readouts: ['#order-output', '#rank-value'],
       input: [{ range: '#rank', value: 7 }, { fill: '#rank-key', value: '32' }],
       expect: { '#rank-value': '7', '#order-output': `The 7-th smallest key is ${osSelectK(7)}. Key 32 has global rank ${osRankOf(32)}.` },
-      reset: null, // no reset control on this page,
+      reset: [{ click: '#order-reset' }],
     },
     {
       name: 'interval search for [26, 27] finds its only overlap',
       readouts: ['#interval-output'],
       input: [{ fill: '#high', value: '27' }, { fill: '#low', value: '26' }],
       expect: { '#interval-output': (() => { const o = overlapping(26, 27); if (o.length !== 1) throw Error('expected a unique overlap'); return `Overlapping interval found: [${o[0].join(', ')}]; overlap verified = true.`; })() },
-      reset: null, // no reset control on this page,
+      reset: [{ click: '#interval-reset' }],
     },
   ],
   'visualizations/balanced-deletion.html': [
