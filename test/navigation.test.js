@@ -7,7 +7,7 @@ test('all pages have identical normalized generated primary and secondary naviga
  let canonical;
  for(const [name,text] of files){const blocks=[...text.matchAll(/<!-- site-nav -->([\s\S]*?)<!-- \/site-nav -->/g)];assert.equal(blocks.length,1,name);const block=blocks[0][1];
   const primary=block.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0],tools=block.match(/<nav class="study-tools[^]*?<\/nav>/)[0];
-  assert.deepEqual([...primary.matchAll(/<a[^>]+>(.*?)<\/a>/g)].map(m=>plain(m[1])),['Topics','Study guide','Resources','Search']);assert.deepEqual([...tools.matchAll(/<a[^>]+>(.*?)<\/a>/g)].map(m=>plain(m[1])),['Mixed review','Reference sheet','Mastery checks']);
+  assert.deepEqual([...primary.matchAll(/<a[^>]+>(.*?)<\/a>/g)].map(m=>plain(m[1])),['Topics','Study guide','Resources','Search','All courses']);assert.deepEqual([...tools.matchAll(/<a[^>]+>(.*?)<\/a>/g)].map(m=>plain(m[1])),['Mixed review','Reference sheet','Mastery checks']);
   assert.doesNotMatch(primary,/href="#/);assert.doesNotMatch(text,/Learning path|href="#path"|id="path"/i);assert.doesNotMatch(text,/https:\/\/rhhanson-umd.github.io\/(?:resources.html|#resources)/);
   const normalized=block.replace(/ aria-current="page"/g,'').replace(/href="([^"]+)"/g,(m,href)=>{const u=resolve(name,href);return u?`href="/${u.name}${u.hash?'#'+u.hash:''}"`:m;});canonical??=normalized;assert.equal(normalized,canonical,name);
  }
