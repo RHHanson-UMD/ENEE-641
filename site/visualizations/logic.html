@@ -1,0 +1,225 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Propositional and Predicate Logic for Algorithms | ENEE 641</title><meta name="description" content="Truth tables, CNF and DNF, satisfiability, quantifiers and their order, negation of quantified statements, and the proof patterns behind correctness arguments, with original interactive examples."><link rel="stylesheet" href="../assets/styles.css"><script defer src="../assets/course.js"></script><style>
+.lab{max-width:1080px;margin:auto;padding:35px 20px 90px}.lab h1{font:700 clamp(32px,5vw,54px)/1.12 'Space Grotesk',sans-serif}.lab p,.lab li{line-height:1.65;color:var(--muted)}.lab a{text-decoration:underline}.lead{font-size:18px}.panel{background:var(--surface);border:1px solid var(--line);padding:23px;border-radius:14px;margin:20px 0}.panel h3{margin-top:22px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;margin:14px 0}.field{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:100%}.field.wide{flex:1 1 320px}.field label{font-size:13px;color:var(--muted)}
+.controls input,.controls select,.actions button,.choices input{border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);padding:9px 10px;font:inherit;max-width:100%}.field.wide input{width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.actions button{cursor:pointer}.actions button:hover{border-color:var(--mint)}.actions button:disabled{opacity:.5;cursor:default}.actions .group-label{font-size:13px;color:var(--muted);margin-right:4px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:1px}
+.result{display:block;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;background:var(--surface2);padding:12px 14px;margin:10px 0;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.stat{background:var(--surface2);border-radius:10px;padding:10px 12px}.stat span{display:block;font-size:12px;color:var(--muted)}.stat output,.stat strong{display:block;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fine{font-size:12.5px!important;color:var(--faint)!important}.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto;max-width:100%}.tt{border-collapse:collapse;margin:10px 0;font-variant-numeric:tabular-nums}.tt th,.tt td{border:1px solid var(--line);padding:5px 12px;text-align:center;color:var(--ink)}.tt tr.sel td{background:var(--surface2);font-weight:700}.tt td.v-t{color:var(--mint)}.tt td.v-f{color:var(--warm)}
+.figure-wrap{overflow-x:auto;max-width:100%;background:var(--surface2);border-radius:10px;padding:8px;margin:10px 0}.figure-wrap svg{display:block;max-width:none}.figure-wrap:focus-visible{outline:3px solid var(--mint)}
+svg text{fill:var(--ink);font:14px ui-sans-serif,system-ui,sans-serif}svg .small{font-size:11px;fill:var(--muted)}svg .edge{stroke:var(--line);stroke-width:2}
+svg .node{fill:var(--surface);stroke:var(--faint);stroke-width:2}svg .node.t{stroke:var(--mint);stroke-width:3}svg .node.f{stroke:var(--warm);stroke-width:3;stroke-dasharray:5 3}
+svg .cell{stroke:var(--line);stroke-width:1}svg .cell.t{fill:var(--mint);fill-opacity:.22}svg .cell.f{fill:var(--surface)}svg .mark{fill:none;stroke:var(--mint);stroke-width:3.5}svg .miss{fill:none;stroke:var(--warm);stroke-width:3;stroke-dasharray:7 4}
+.laws{border-collapse:collapse;margin:10px 0}.laws th,.laws td{border:1px solid var(--line);padding:6px 10px;text-align:left;color:var(--ink)}.laws th{color:var(--muted);font-weight:600}
+.steps{padding-left:22px}.steps li{margin:4px 0}.steps .rule{display:block;font-size:13px;color:var(--muted)}
+.choices{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}.choices legend{font-size:13px;color:var(--muted);padding:0 4px}.choices label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;color:var(--ink);overflow-wrap:anywhere}
+.callout{border-left:4px solid var(--mint);padding:8px 14px;background:var(--surface2);border-radius:0 10px 10px 0}
+@media(max-width:600px){.lab{padding:26px 14px 65px}.panel{padding:15px}.field{flex:1 1 100%}.field select{width:100%}}
+</style></head><body><a class="skip-link" href="#main">Skip to content</a><!-- site-nav --><header class="site-header"><div class="container nav-row"><div class="brand"><a class="brand-mark" href="https://rhhanson-umd.github.io/" aria-label="RHH. Learning Lab home: all courses">RHH<span>.</span></a><a class="brand-label" href="../index.html"><strong>ENEE 641</strong><small>Learning Lab · RHHanson / UMD</small></a></div><nav class="site-nav" aria-label="Primary"><a href="../index.html#topics">Topics</a><a href="../study-guide.html">Study guide</a><a href="../resources.html">Resources</a><a href="../search.html">Search</a><a href="https://rhhanson-umd.github.io/">All courses</a></nav><div class="nav-actions"><button class="theme-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">☾</button><a class="nav-github" href="https://github.com/RHHanson-UMD/ENEE-641" target="_blank" rel="noopener noreferrer">Source ↗</a></div></div></header><nav class="study-tools container" aria-label="Study tools"><a href="../review.html">Mixed review</a><a href="../reference.html">Reference sheet</a><a href="../mastery.html">Mastery checks</a></nav><!-- /site-nav -->
+<!-- on-this-page --><div class="container"><nav class="on-this-page" aria-label="On this page"><a href="#propositional">Propositions, connectives and truth tables</a><a href="#evaluator">Formula evaluator</a><a href="#normal-forms">CNF, DNF and satisfiability</a><a href="#predicates">Predicates, quantifiers and their order</a><a href="#negation">Negating quantified statements</a><a href="#asymptotic">Asymptotic definitions are quantified statements</a><a href="#proofs">Proof patterns</a><a href="#misconceptions">Common mistakes</a><a href="#practice">Practice</a><a href="#sources">Source and scope</a></nav></div><!-- /on-this-page -->
+<main id="main" class="lab" data-basis="syllabus-open-sources"><div class="course-eyebrow">FOUNDATIONS / LOGIC FOR ALGORITHMS</div><h1>Propositional and predicate logic for algorithms</h1>
+<p class="lead">Correctness proofs, loop invariants, asymptotic notation and satisfiability are all statements of logic. This page sets up connectives and truth tables, normal forms, quantifiers and their negation, and the proof patterns that every later page relies on.</p>
+<p class="fine">Original illustration: every formula, predicate, figure and practice question on this page was written for this site, and each figure is computed in your browser from the formula you choose.</p>
+<div class="panel"><h2>Objectives and prerequisites</h2><p>After working through this page you should be able to:</p><ul><li>evaluate a propositional formula, build its truth table and classify it as a tautology, a contradiction or contingent;</li><li>tell an implication from its converse and inverse, and use the contrapositive, De Morgan and distributive laws;</li><li>convert a formula to conjunctive normal form, read off a disjunctive normal form, and state the satisfiability question;</li><li>negate a quantified statement and explain why the order of ∀ and ∃ matters;</li><li>read f = O(g) and a loop invariant as quantified statements, and choose a proof pattern for a claim.</li></ul><p><strong>Prerequisites:</strong> none beyond school algebra. This is the first page of the sequence.</p>
+<p class="fine" id="conventions"><strong>Conventions.</strong> Symbols: ¬ not, ∧ and, ∨ or, → implies, ↔ if and only if, ⊤ true, ⊥ false; truth tables write T and F. Precedence, tightest first: ¬, ∧, ∨, →, ↔; → groups to the right, so p → q → r means p → (q → r). Truth-table rows list T before F, with p varying slowest. φ ≡ ψ means the formulas have the same truth value in every row (or, for predicates, under every interpretation). A bounded quantifier ∀x&gt;0 φ abbreviates ∀x (x &gt; 0 → φ), and ∃x&gt;0 φ abbreviates ∃x (x &gt; 0 ∧ φ). Domains are nonempty unless a sentence says otherwise. Some references write ⊃ or ⇒ for implication and ⇔ for the biconditional; this page uses → and ↔. The evaluator also accepts ~ ! &amp; | -&gt; &lt;-&gt; as typed forms.</p></div>
+
+<section class="panel" id="propositional"><h2>Propositions, connectives and truth tables</h2>
+<p>A <strong>proposition</strong> is a statement that is either true or false, such as “the array A[1..n] is sorted” for one fixed array. Variables p, q, r stand for propositions, and connectives build larger formulas. A formula's truth value depends only on the values of its variables, so a formula over k variables is fully described by a truth table of 2<sup>k</sup> rows.</p>
+<div class="table-wrap"><table class="tt" id="connectives"><caption class="fine">The five connectives, row by row.</caption><thead><tr><th scope="col">p</th><th scope="col">q</th><th scope="col">¬p</th><th scope="col">p ∧ q</th><th scope="col">p ∨ q</th><th scope="col">p → q</th><th scope="col">p ↔ q</th></tr></thead><tbody><tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td></tr><tr><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td></tr></tbody></table></div>
+<h3>Implication and its relatives</h3>
+<p>p → q is false in exactly one row: p true and q false. When p is false the implication is true whatever q is; it is then called <em>vacuously</em> true. This is not a trick: “if i ≥ n then the loop has stopped” makes no claim about the steps where i &lt; n.</p>
+<p>From p → q one can form three related statements. Take p: “key k occurs in B[0..n − 1]” and q: “linear search for k returns an index”.</p>
+<ul><li><strong>Contrapositive</strong> ¬q → ¬p: if the search returns no index, k does not occur. It is <em>equivalent</em> to p → q.</li><li><strong>Converse</strong> q → p: if the search returns an index, k occurs. It is a different claim and needs its own proof (here: the search only stops early at a matching entry).</li><li><strong>Inverse</strong> ¬p → ¬q: the contrapositive of the converse, so it is equivalent to the converse and, in general, not to p → q.</li></ul>
+<h3>Equivalence laws</h3>
+<p>Each law below can be checked by comparing two columns of a truth table; the evaluator does exactly that.</p>
+<div class="table-wrap"><table class="laws"><thead><tr><th scope="col">Law</th><th scope="col">Equivalence</th></tr></thead><tbody><tr><td>Double negation</td><td>¬¬p ≡ p</td></tr><tr><td>De Morgan</td><td>¬(p ∧ q) ≡ ¬p ∨ ¬q, and ¬(p ∨ q) ≡ ¬p ∧ ¬q</td></tr><tr><td>Distribution</td><td>p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r), and p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)</td></tr><tr><td>Implication as a disjunction</td><td>p → q ≡ ¬p ∨ q</td></tr><tr><td>Contrapositive</td><td>p → q ≡ ¬q → ¬p</td></tr><tr><td>Negated implication</td><td>¬(p → q) ≡ p ∧ ¬q</td></tr><tr><td>Biconditional</td><td>p ↔ q ≡ (p → q) ∧ (q → p)</td></tr><tr><td>Exportation</td><td>(p ∧ q) → r ≡ p → (q → r)</td></tr></tbody></table></div>
+<h3>Tautology, satisfiability and validity</h3>
+<p>A formula is a <strong>tautology</strong> (or <strong>valid</strong>) if it is true in every row, <strong>satisfiable</strong> if it is true in at least one row, and a <strong>contradiction</strong> (unsatisfiable) if it is true in none. A satisfiable formula that is not valid is <strong>contingent</strong>. The notions are linked by negation: φ is valid exactly when ¬φ is unsatisfiable, and φ ≡ ψ exactly when φ ↔ ψ is valid.</p></section>
+
+<section class="panel" id="evaluator"><h2>Formula evaluator</h2>
+<p>Choose a formula or type your own over p, q and r. The evaluator reads it with a small parser (it never runs your text as code), builds the truth table, classifies the formula and gives its normal forms. The tree shows how the formula is grouped and the value of every sub-formula in the chosen row.</p>
+<div class="controls"><div class="field"><label for="fx-preset">Preset formula</label><select id="fx-preset"><option value="mux" selected>Selector: if p then q, else r</option><option value="agree">Two of three agree</option><option value="clash">A chain of rules that clashes</option><option value="guard">Guarded implication</option><option value="nested">Nested implications</option></select></div><div class="field wide"><label for="fx-input">Formula over p, q, r</label><input id="fx-input" type="text" value="(p ∧ q) ∨ (¬p ∧ r)" spellcheck="false" autocomplete="off" maxlength="160"></div><div class="field"><label for="fx-row">Row shown in the tree</label><select id="fx-row"><option value="0" selected>Row 1</option></select></div></div>
+<div class="actions" role="group" aria-label="Insert a symbol"><span class="group-label" aria-hidden="true">Insert:</span><button type="button" data-insert="¬" aria-label="Insert not">¬</button><button type="button" data-insert=" ∧ " aria-label="Insert and">∧</button><button type="button" data-insert=" ∨ " aria-label="Insert or">∨</button><button type="button" data-insert=" → " aria-label="Insert implies">→</button><button type="button" data-insert=" ↔ " aria-label="Insert if and only if">↔</button><button type="button" data-insert="(" aria-label="Insert left parenthesis">(</button><button type="button" data-insert=")" aria-label="Insert right parenthesis">)</button></div>
+<div class="actions"><button type="button" id="fx-run">Evaluate</button><button type="button" id="fx-reset">Reset</button></div>
+<p class="result" id="fx-status" role="status"></p>
+<div class="stats"><div class="stat"><span>Classification</span><output id="fx-class"></output></div><div class="stat"><span>True rows</span><output id="fx-rows"></output></div><div class="stat"><span>Satisfiable</span><output id="fx-sat"></output></div><div class="stat"><span>Valid</span><output id="fx-valid"></output></div></div>
+<div class="table-wrap"><table class="tt" id="fx-table" aria-describedby="fx-status"><caption class="fine">Truth table; the last column is the whole formula φ. The highlighted row is the one shown in the tree.</caption><thead id="fx-head"></thead><tbody id="fx-body"></tbody></table></div>
+<div class="figure-wrap" tabindex="0" role="region" aria-label="Syntax tree, scrolls sideways"><svg id="fx-tree" role="img" aria-labelledby="fx-tree-title" width="320" height="200" viewBox="0 0 320 200"><title id="fx-tree-title">Syntax tree of the formula with the value of each sub-formula</title></svg></div>
+<p class="fine">Solid green outline: the sub-formula is true in the chosen row; dashed orange outline: false. Each node is labelled T or F as well.</p>
+<h3>Normal forms of this formula</h3>
+<p>Canonical DNF (one term per true row): <span class="formula" id="fx-dnf"></span></p>
+<p>Canonical CNF (one clause per false row): <span class="formula" id="fx-cnf-canon"></span></p>
+<p>CNF by rewriting, stage by stage:</p><ol class="steps" id="fx-steps"></ol>
+<p>Result: <span class="formula" id="fx-cnf"></span></p></section>
+
+<section class="panel" id="normal-forms"><h2>CNF, DNF and satisfiability</h2>
+<p>A <strong>literal</strong> is a variable or its negation. A <strong>clause</strong> is an OR of literals and a <strong>term</strong> is an AND of literals. A formula is in <strong>conjunctive normal form</strong> (CNF) if it is an AND of clauses, and in <strong>disjunctive normal form</strong> (DNF) if it is an OR of terms.</p>
+<p><strong>Every formula has both forms.</strong> The canonical DNF takes one term per true row: the term is true in that row and in no other. The canonical CNF takes one clause per false row: the clause is false in that row and in no other, so the AND of these clauses is false exactly on the false rows. Hence ¬, ∧ and ∨ can express every truth table.</p>
+<p><strong>Converting to CNF by rewriting.</strong> Four stages, each replacing a sub-formula by an equivalent one: (1) replace A ↔ B by (A → B) ∧ (B → A); (2) replace A → B by ¬A ∨ B; (3) push ¬ inward with De Morgan's laws and ¬¬A ≡ A until ¬ sits only on variables; (4) distribute ∨ over ∧. A last tidy-up drops repeated literals, clauses that contain both a variable and its negation (they are always true), and clauses that contain another clause. Each stage preserves equivalence, so the result is equivalent to the input.</p>
+<p class="callout"><strong>Size warning.</strong> Distribution can multiply clauses: (p₁ ∧ q₁) ∨ (p₂ ∧ q₂) ∨ … ∨ (p<sub>k</sub> ∧ q<sub>k</sub>) has 2<sup>k</sup> clauses in CNF. Conversions that add new variables avoid the blow-up but give a formula that is only <em>equisatisfiable</em> (satisfiable exactly when the original is), not equivalent.</p>
+<h3>The satisfiability question</h3>
+<p>Given a formula φ, is it satisfiable? Checking one proposed row takes time polynomial in the length of φ, but a formula with n variables has 2<sup>n</sup> rows, and no polynomial-time algorithm is known. Formula satisfiability, and its restriction to CNF with three literals per clause, are NP-complete (CLRS 3e §34.4). The CNF form above is a rewriting tool: it does not settle satisfiability by itself, as the “chain of rules that clashes” preset shows. Later pages build on this question: see <a href="./reductions-map.html#circuit-sat">CIRCUIT-SAT and the reduction recipe</a> and <a href="./reductions-map.html#sat-3cnf">SAT and 3-CNF-SAT</a> on the reduction map.</p></section>
+
+<section class="panel" id="predicates"><h2>Predicates, quantifiers and their order</h2>
+<p>A <strong>predicate</strong> P(x) becomes a proposition once x is given a value from a set D called the <strong>domain of discourse</strong>. Quantifiers turn a predicate into a proposition about the whole domain:</p>
+<ul><li>∀x P(x) is true when P(d) is true for <em>every</em> d in D;</li><li>∃x P(x) is true when P(d) is true for <em>at least one</em> d in D; such a d is a <strong>witness</strong>.</li></ul>
+<p>A variable bound by a quantifier is a placeholder; a variable that no quantifier binds is <strong>free</strong>, and a formula with free variables is a predicate, not yet a proposition. The domain matters: ∃x (x · x = 3) is false over the rationals and true over the reals. If D is empty, every ∀ statement is true and every ∃ statement is false.</p>
+<h3>Order of quantifiers</h3>
+<p>Quantifiers of the same kind commute: ∀x ∀y P(x, y) ≡ ∀y ∀x P(x, y), and the same holds for ∃. Mixed quantifiers do not. In ∀x ∃y P(x, y) the witness y may depend on x: one y per x. In ∃y ∀x P(x, y) a single y must work for every x. So ∃y ∀x P(x, y) implies ∀x ∃y P(x, y), but not conversely. In graph terms: “every vertex has a neighbour” is ∀u ∃v E(u, v); “some vertex is adjacent to every vertex” is ∃v ∀u E(u, v), a much stronger claim.</p>
+<p>The explorer evaluates both orders on a small domain D = {0, …, n − 1}. Row x and column y of the grid hold P(x, y). ∀x ∃y P asks for a true cell in every row; ∃y ∀x P asks for one column that is true all the way down.</p>
+<div class="controls"><div class="field"><label for="qx-preset">Predicate P(x, y)</label><select id="qx-preset"><option value="shift" selected>y = (x + 2) mod n</option><option value="parity">x + y is even</option><option value="bits">x AND y = 0 (no shared 1 bit)</option><option value="square">(y · y) mod n = x</option></select></div><div class="field"><label for="qx-n">Domain size n</label><select id="qx-n"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option></select></div><div class="field"><label for="qx-mode">Highlight</label><select id="qx-mode"><option value="fe" selected>∀x ∃y: a witness y in each row</option><option value="ef">∃y ∀x: one column for every x</option></select></div></div>
+<div class="actions"><button type="button" id="qx-reset">Reset</button></div>
+<div class="figure-wrap" tabindex="0" role="region" aria-label="Quantifier grid, scrolls sideways"><svg id="qx-grid" role="img" aria-labelledby="qx-grid-title" width="300" height="300" viewBox="0 0 300 300"><title id="qx-grid-title">Truth grid of P(x, y): rows are x, columns are y</title></svg></div>
+<p class="fine" id="qx-legend" role="status"></p>
+<div class="stats"><div class="stat"><span>∀x ∃y P(x, y)</span><output id="qx-fe"></output></div><div class="stat"><span>∃y ∀x P(x, y)</span><output id="qx-ef"></output></div><div class="stat"><span>Other quantifiers</span><output id="qx-counts"></output></div></div>
+<p class="fine">Try “x AND y = 0”: the column y = 0 works for every x, so both orders are true. “(y · y) mod n = x” fails both, because some x is not a square modulo n. No predicate makes ∃y ∀x true and ∀x ∃y false.</p></section>
+
+<section class="panel" id="negation"><h2>Negating quantified statements</h2>
+<p>¬∀x φ ≡ ∃x ¬φ and ¬∃x φ ≡ ∀x ¬φ: to refute “every x works” you need one x that fails, and to refute “some x works” you must show that every x fails. Combined with the connective rules, this gives a recipe: move ¬ from left to right, turning each ∀ into ∃ and each ∃ into ∀, then negate the body with De Morgan's laws and ¬(A → B) ≡ A ∧ ¬B. A bounded quantifier keeps its bound: ¬∀k&lt;i φ ≡ ∃k&lt;i ¬φ, because the bound says where k ranges, not what is claimed about it. A comparison flips to its complement (¬(a ≤ b) is a &gt; b), which is correct because the integers and the reals are totally ordered.</p>
+<div class="controls"><div class="field"><label for="ng-preset">Statement</label><select id="ng-preset"><option value="sorted" selected>A[1..n] is sorted</option><option value="bigo">f = O(g)</option><option value="search">Linear-search invariant</option><option value="collision">h has no collisions</option><option value="exits">Every vertex but t has an out-edge</option></select></div></div>
+<div class="actions"><button type="button" id="ng-prev">Previous</button><button type="button" id="ng-next">Next</button><button type="button" id="ng-all">Show all steps</button><button type="button" id="ng-reset">Reset</button></div>
+<p class="fine" id="ng-meaning"></p>
+<div class="stats"><div class="stat"><span>Progress</span><output id="ng-count"></output></div><div class="stat"><span>Current formula</span><output class="formula" id="ng-current"></output></div></div>
+<p class="result" id="ng-rule" role="status"></p>
+<ol class="steps" id="ng-list" start="0"></ol></section>
+
+<section class="panel" id="asymptotic"><h2>Asymptotic definitions are quantified statements</h2>
+<p>The definition of O-notation (CLRS 3e Ch. 3) is a quantified statement about functions from the natural numbers to the reals:</p>
+<p class="callout formula">f = O(g) &nbsp;⟺&nbsp; ∃c&gt;0 ∃n₀≥1 ∀n≥n₀ (0 ≤ f(n) ≤ c·g(n))</p>
+<p>The order of the quantifiers carries the meaning: c and n₀ are chosen <em>before</em> n, so they may not depend on n. Some references write f(n) = O(g(n)) or f(n) ∈ O(g(n)); this page writes f = O(g) for the same statement.</p>
+<ul><li><strong>To prove f = O(g)</strong>, exhibit witnesses. For f(n) = 3n + 20 and g(n) = n, take c = 4 and n₀ = 20: for n ≥ 20, 0 ≤ 3n + 20 ≤ 3n + n = 4n.</li><li><strong>To prove f ≠ O(g)</strong>, prove the negation, which the stepper derives: ∀c&gt;0 ∀n₀≥1 ∃n≥n₀ (f(n) &lt; 0 ∨ f(n) &gt; c·g(n)). For f(n) = n² and g(n) = 10n: given any c &gt; 0 and n₀ ≥ 1, take n = max(n₀, ⌊10c⌋ + 1). Then n &gt; 10c, so n² &gt; 10c·n = c·g(n). The witness n depends on c and n₀, as the order ∀c ∀n₀ ∃n allows.</li><li><strong>Ω and Θ</strong> have the same shape: f = Ω(g) ⟺ ∃c&gt;0 ∃n₀≥1 ∀n≥n₀ (0 ≤ c·g(n) ≤ f(n)), and f = Θ(g) when both hold.</li><li><strong>Little-o swaps an order:</strong> f = o(g) ⟺ ∀c&gt;0 ∃n₀≥1 ∀n≥n₀ (0 ≤ f(n) &lt; c·g(n)). Now n₀ may depend on c, which is the ∀∃ versus ∃∀ distinction of the explorer above.</li></ul>
+<p>The <a href="./foundations.html#asymptotics">asymptotic-notation section of the foundations page</a> uses these definitions with loose and tight witnesses and the properties of O, Ω and Θ.</p></section>
+
+<section class="panel" id="proofs"><h2>Proof patterns</h2>
+<p>Most correctness arguments have one of a few logical shapes. Naming the shape tells you what to assume and what to show.</p>
+<h3>Direct proof of A → B</h3><p>Assume A and derive B. <em>Claim:</em> if integers a and b each leave remainder 1 when divided by 3, so does a·b. <em>Proof:</em> write a = 3s + 1 and b = 3t + 1; then a·b = 3(3st + s + t) + 1.</p>
+<h3>Proof by contrapositive</h3><p>Prove ¬B → ¬A instead, which is equivalent. <em>Claim:</em> for an integer x, if x² − 6x + 5 is even then x is odd. <em>Contrapositive:</em> if x is even, x² − 6x + 5 is odd. With x = 2m, x² − 6x + 5 = 2(2m² − 6m + 2) + 1.</p>
+<h3>Proof by contradiction</h3><p>To prove S, assume ¬S and derive ⊥, a statement of the form R ∧ ¬R. <em>Claim:</em> a deterministic comparison algorithm that returns the largest of n distinct keys makes at least n − 1 comparisons on every input. <em>Proof:</em> suppose that on some input it makes at most n − 2. Each comparison has one loser, so at least two keys, u and w, never lose a comparison. The algorithm returns one key; it cannot return a key that lost (a larger key exists), so it returns u or w, say u. Raise w above every other key. Every comparison involving w still comes out the same, because w won all of them, and no other comparison changes, so the algorithm runs identically and returns u, which is now not the largest. This contradicts correctness.</p>
+<h3>Induction is a ∀ over the natural numbers</h3><p>The principle of induction is the statement [P(0) ∧ ∀k (P(k) → P(k + 1))] → ∀n P(n), with k and n ranging over ℕ. Strong induction uses the hypothesis ∀k [(∀j&lt;k P(j)) → P(k)] instead. <em>Claim:</em> for every integer m ≥ 1, the loop “while m &gt; 0: m ← ⌊m/2⌋” runs ⌊lg m⌋ + 1 times. <em>Proof by strong induction:</em> for m = 1 it runs once and ⌊lg 1⌋ + 1 = 1. For m ≥ 2, one iteration leaves ⌊m/2⌋ ≥ 1, which by hypothesis needs ⌊lg⌊m/2⌋⌋ + 1 more; if 2<sup>j</sup> ≤ m &lt; 2<sup>j+1</sup> then 2<sup>j−1</sup> ≤ ⌊m/2⌋ &lt; 2<sup>j</sup>, so ⌊lg⌊m/2⌋⌋ = ⌊lg m⌋ − 1 and the total is ⌊lg m⌋ + 1.</p>
+<h3>Loop invariants are quantified statements</h3><p>A loop invariant I(i) is a predicate of the loop counter. Proving it has three parts, which together are an induction on the number of iterations:</p>
+<ul><li><strong>Initialization:</strong> I(i₀) holds before the first iteration.</li><li><strong>Maintenance:</strong> ∀i [(I(i) ∧ the loop test passes) → I(i + 1)].</li><li><strong>Termination:</strong> I at exit, together with the failed loop test, implies the postcondition.</li></ul>
+<p><em>Example:</em> “i ← 0; while i &lt; n and B[i] ≠ x: i ← i + 1”. The invariant is I(i): ∀k&lt;i (B[k] ≠ x), with k ranging over ℕ. Initialization is vacuous: no natural number k is below 0. Maintenance: the test passed, so B[i] ≠ x, and I(i + 1) follows. Termination: if i = n then no entry equals x; otherwise B[i] = x. The negation of the invariant, ∃k&lt;i (B[k] = x), is the “linear-search invariant” preset of the stepper. The <a href="./foundations.html#merge">insertion sort section of the foundations page</a> proves an invariant in the same three parts.</p></section>
+
+<section class="panel" id="misconceptions"><h2>Common mistakes</h2><ul>
+<li><strong>“p → q is false when p is false.”</strong> It is true; an implication fails only when its hypothesis holds and its conclusion does not.</li>
+<li><strong>Proving the converse.</strong> Showing q → p does not prove p → q. Only the contrapositive is equivalent.</li>
+<li><strong>Negating only the body.</strong> ¬∀x P(x) is ∃x ¬P(x), not ∀x ¬P(x): one counterexample refutes a universal claim.</li>
+<li><strong>Swapping ∀ and ∃.</strong> ∀x ∃y and ∃y ∀x are different statements; only the second implies the first.</li>
+<li><strong>Letting a witness depend on the wrong variable.</strong> In f = O(g), c may not depend on n; in f = o(g), n₀ may depend on c.</li>
+<li><strong>Confusing satisfiable with valid.</strong> One true row makes a formula satisfiable; validity needs every row. φ is valid exactly when ¬φ is unsatisfiable.</li>
+<li><strong>Expecting CNF to decide satisfiability.</strong> Rewriting to CNF preserves meaning but can still leave an unsatisfiable formula looking harmless.</li></ul></section>
+
+<section class="panel" id="practice"><h2>Practice</h2>
+<p>Independent practice: each question is generated from original templates, and every answer is computed by the same engine that drives the figures.</p>
+<div class="controls"><div class="field"><label for="pr-kind">Question type</label><select id="pr-kind"><option value="mixed" selected>Mixed</option><option value="value">Truth values</option><option value="equivalence">Equivalences</option><option value="negation">Negations</option><option value="order">Quantifier order</option></select></div></div>
+<div class="actions"><button type="button" id="pr-new">New question</button><button type="button" id="pr-check">Check answer</button><button type="button" id="pr-reset">Reset</button></div>
+<p class="result formula" id="pr-prompt"></p>
+<fieldset class="choices" id="pr-choices"><legend>Your answer</legend></fieldset>
+<p class="result" id="pr-status" role="status"></p>
+<p class="fine" id="pr-tally"></p></section>
+
+<section class="panel" id="sources"><h2>Source and scope</h2>
+<p><strong>Textbook:</strong> T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein, <em>Introduction to Algorithms</em>, 3rd ed., MIT Press: Ch. 3 for the definition of O-notation and §34.4 for formula satisfiability. The rest of this page is background logic that those chapters assume.</p>
+<p><strong>Free references</strong> (further reading, not required): E. Lehman, F. T. Leighton and A. R. Meyer, <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/" rel="noopener noreferrer"><em>Mathematics for Computer Science</em>, MIT OpenCourseWare 6.042J</a> (CC BY-NC-SA 4.0); P. D. Magnus and J. Ichikawa-Jenkins, <em>forall x: Calgary</em>, an open logic textbook from the Open Logic Project (CC BY 4.0).</p>
+<p><strong>Math Concepts refreshers:</strong> <a href="https://rhhanson-umd.github.io/math/boolean-logic/" rel="noopener noreferrer">Boolean logic</a> and <a href="https://rhhanson-umd.github.io/math/predicate-logic-quantifiers/" rel="noopener noreferrer">Predicates and quantifiers</a>.</p>
+<p class="fine">Scope: classical two-valued logic and first-order quantifiers over a stated domain. All explanations, formulas, presets, figures and practice questions are original; no text, example or figure is copied from the references.</p></section>
+<!-- lesson-sequence --><nav class="lesson-sequence" aria-label="Lesson sequence"><span>Next: <a href="./foundations.html" rel="next">Foundations and recurrences</a></span></nav><!-- /lesson-sequence -->
+</main><footer><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">RHH<span>.</span></span><span>Independent educational project.<br>Not an official University of Maryland website.</span></div><div class="footer-links"><a href="../">ENEE 641</a><a href="https://rhhanson-umd.github.io/">All courses</a><a href="../resources.html">References</a><a href="https://github.com/RHHanson-UMD/ENEE-641">GitHub</a><a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/blob/main/docs/RIGHTS.md" rel="noopener noreferrer">Rights &amp; takedown</a></div></div></footer><script type="module">
+import {SYMBOLS,FORMULA_PRESETS,DEFAULT_FORMULA,analyze,treeLayout,KIND_TEXT,DEFAULT_QUANT,quantifierGrid,quantifierOrder,describeOrder,NEGATION_PRESETS,DEFAULT_NEGATION,negationSteps,format,makeQuestion,grade} from './logic-engine.js';
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const svg=(tag,attrs={},text)=>{const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
+const tv=b=>b?SYMBOLS.T:SYMBOLS.F;
+const rowText=env=>Object.entries(env).map(([v,b])=>v+' = '+tv(b)).join(', ')||'no variables';
+
+// 1. Formula evaluator
+let fx=null;
+function clearFx(){for(const id of ['fx-class','fx-rows','fx-sat','fx-valid','fx-dnf','fx-cnf-canon','fx-cnf'])$(id).textContent='—';$('fx-head').replaceChildren();$('fx-body').replaceChildren();$('fx-steps').replaceChildren();$('fx-tree').replaceChildren(svg('title',{id:'fx-tree-title'},'Syntax tree: no formula'));}
+function evaluateFx(){
+ try{fx=analyze($('fx-input').value);}catch(e){fx=null;$('fx-status').textContent='Cannot read the formula: '+e.message;clearFx();return;}
+ const {table,classification:c}=fx,sel=$('fx-row'),keep=Number(sel.value);
+ $('fx-status').textContent='Read as '+fx.formula+' with '+(table.vars.length?table.vars.join(', '):'no variables')+': '+table.rows.length+' row'+(table.rows.length===1?'':'s')+'.';
+ $('fx-class').textContent=KIND_TEXT[c.kind];$('fx-rows').textContent=c.trueRows+' of '+c.total;$('fx-sat').textContent=c.satisfiable?'yes':'no';$('fx-valid').textContent=c.valid?'yes':'no';
+ sel.replaceChildren(...table.rows.map((r,i)=>{const o=el('option','Row '+(i+1)+': '+rowText(r.env));o.value=String(i);return o;}));
+ sel.value=String(keep>=0&&keep<table.rows.length?keep:0);
+ $('fx-dnf').textContent=fx.dnf.text;$('fx-cnf-canon').textContent=fx.cnfCanonical.text;
+ $('fx-steps').replaceChildren(...fx.cnf.steps.map(s=>{const li=el('li');li.append(el('span',s.rule,'rule'),el('span',s.formula,'formula'));return li;}));
+ $('fx-cnf').textContent=fx.cnf.text+' ('+fx.cnf.clauses.length+' clause'+(fx.cnf.clauses.length===1?'':'s')+')';
+ drawFxRow();
+}
+function drawFxRow(){
+ if(!fx)return;const {table}=fx,k=Number($('fx-row').value)||0,row=table.rows[k];
+ $('fx-head').replaceChildren(el('tr'));$('fx-head').firstChild.append(...[...table.vars,'φ'].map(v=>{const th=el('th',v);th.scope='col';return th;}));
+ $('fx-body').replaceChildren(...table.rows.map((r,i)=>{const tr=el('tr','',i===k?'sel':'');for(const v of table.vars)tr.append(el('td',tv(r.env[v])));tr.append(el('td',tv(r.value),r.value?'v-t':'v-f'));return tr;}));
+ const L=treeLayout(fx.ast,row.env),dx=56,dy=60,W=Math.max(220,40+L.width*dx),H=30+L.depth*dy;
+ const X=n=>W/2+(n.x-(L.width-1)/2)*dx,Y=n=>28+n.depth*dy;
+ const t=$('fx-tree');t.setAttribute('viewBox','0 0 '+W+' '+H);t.setAttribute('width',W);t.setAttribute('height',H);
+ const parts=[svg('title',{id:'fx-tree-title'},'Syntax tree of '+fx.formula+' in row '+(k+1)+' ('+rowText(row.env)+'): the whole formula is '+tv(row.value))];
+ for(const [a,b] of L.edges)parts.push(svg('line',{class:'edge',x1:X(L.nodes[a]),y1:Y(L.nodes[a]),x2:X(L.nodes[b]),y2:Y(L.nodes[b])}));
+ for(const n of L.nodes){parts.push(svg('circle',{class:'node '+(n.value?'t':'f'),cx:X(n),cy:Y(n),r:17}));parts.push(svg('text',{x:X(n),y:Y(n)+5,'text-anchor':'middle'},n.label));parts.push(svg('text',{class:'small',x:X(n)+20,y:Y(n)-12},tv(n.value)));}
+ t.replaceChildren(...parts);
+}
+function insertSymbol(sym){const i=$('fx-input'),a=i.selectionStart??i.value.length,b=i.selectionEnd??a;i.setRangeText(sym,a,b,'end');i.focus();evaluateFx();}
+$('fx-preset').addEventListener('change',()=>{const p=FORMULA_PRESETS.find(x=>x.id===$('fx-preset').value)??DEFAULT_FORMULA;$('fx-input').value=p.text;$('fx-row').value='0';evaluateFx();});
+$('fx-input').addEventListener('input',evaluateFx);$('fx-input').addEventListener('change',evaluateFx);
+$('fx-row').addEventListener('change',drawFxRow);$('fx-run').addEventListener('click',evaluateFx);
+$('fx-reset').addEventListener('click',()=>{$('fx-preset').value=DEFAULT_FORMULA.id;$('fx-input').value=DEFAULT_FORMULA.text;$('fx-row').value='0';evaluateFx();});
+for(const b of document.querySelectorAll('[data-insert]'))b.addEventListener('click',()=>insertSymbol(b.dataset.insert));
+
+// 2. Quantifier explorer
+function drawQuant(){
+ const n=Number($('qx-n').value),g=quantifierGrid($('qx-preset').value,n),o=quantifierOrder(g.grid),d=describeOrder(o),mode=$('qx-mode').value;
+ $('qx-fe').textContent=d.fe;$('qx-ef').textContent=d.ef;$('qx-counts').textContent=d.counts;
+ const s=46,left=58,top=56,W=left+n*s+14,H=top+n*s+14,cx=y=>left+y*s,cy=x=>top+x*s,grid=$('qx-grid');
+ grid.setAttribute('viewBox','0 0 '+W+' '+H);grid.setAttribute('width',W);grid.setAttribute('height',H);
+ const parts=[svg('title',{id:'qx-grid-title'},'Truth grid of P(x, y) = '+g.preset.label+' on D = {0, …, '+(n-1)+'}: rows are x, columns are y. '+(mode==='fe'?d.fe:d.ef))];
+ parts.push(svg('text',{class:'small',x:left+n*s/2,y:16,'text-anchor':'middle'},'y →'),svg('text',{class:'small',x:12,y:top+n*s/2,'text-anchor':'middle'},'x ↓'));
+ for(let i=0;i<n;i++){parts.push(svg('text',{x:cx(i)+s/2,y:top-10,'text-anchor':'middle'},String(i)),svg('text',{x:left-14,y:cy(i)+s/2+5,'text-anchor':'middle'},String(i)));}
+ for(let x=0;x<n;x++)for(let y=0;y<n;y++){const v=g.grid[x][y];parts.push(svg('rect',{class:'cell '+(v?'t':'f'),x:cx(y),y:cy(x),width:s,height:s}),svg('text',{x:cx(y)+s/2,y:cy(x)+s/2+5,'text-anchor':'middle'},tv(v)));}
+ if(mode==='fe'){
+  o.forallExists.witnesses.forEach((y,x)=>parts.push(y===null?svg('rect',{class:'miss',x:cx(0)+2,y:cy(x)+2,width:n*s-4,height:s-4}):svg('rect',{class:'mark',x:cx(y)+3,y:cy(x)+3,width:s-6,height:s-6})));
+  $('qx-legend').textContent=o.forallExists.value?'Solid outline: the smallest witness y in each row x.':'Solid outline: a witness y in its row; dashed outline: a row x with no true cell, the counterexample.';
+ }else{
+  const w=o.existsForall.witness;
+  if(w!==null)parts.push(svg('rect',{class:'mark',x:cx(w)+3,y:cy(0)+3,width:s-6,height:n*s-6}));
+  else o.existsForall.counterexamples.forEach((x,y)=>parts.push(svg('rect',{class:'miss',x:cx(y)+3,y:cy(x)+3,width:s-6,height:s-6})));
+  $('qx-legend').textContent=w!==null?'Solid outline: a column y that is true for every x.':'Dashed outline: in each column y, the first x where P(x, y) is false, so no column works.';
+ }
+ grid.replaceChildren(...parts);
+}
+for(const id of ['qx-preset','qx-n','qx-mode'])$(id).addEventListener('change',drawQuant);
+$('qx-reset').addEventListener('click',()=>{$('qx-preset').value=DEFAULT_QUANT.preset;$('qx-n').value=String(DEFAULT_QUANT.n);$('qx-mode').value='fe';drawQuant();});
+
+// 3. Negation stepper
+let ng=[],ngAt=0;
+function loadNegation(){const p=NEGATION_PRESETS.find(x=>x.id===$('ng-preset').value)??DEFAULT_NEGATION;ng=negationSteps(p.f);ngAt=0;$('ng-meaning').textContent='Statement: '+format(p.f)+', that is, '+p.meaning+'.';drawNegation();}
+function drawNegation(){
+ const s=ng[ngAt],last=ng.length-1;
+ $('ng-count').textContent='Step '+ngAt+' of '+last;$('ng-current').textContent=s.formula;
+ $('ng-rule').textContent=(ngAt?'Rule: '+s.rule+'.':s.rule+'.')+(ngAt===last?' Done: ¬ now applies only to predicates, and every comparison has been complemented.':'');
+ $('ng-list').replaceChildren(...ng.slice(0,ngAt+1).map((x,i)=>{const li=el('li');li.append(el('span',i?x.rule:'Start','rule'),el('span',x.formula,'formula'));return li;}));
+ $('ng-prev').disabled=ngAt===0;$('ng-next').disabled=ngAt===last;
+}
+$('ng-preset').addEventListener('change',loadNegation);
+$('ng-prev').addEventListener('click',()=>{if(ngAt>0){ngAt--;drawNegation();}});
+$('ng-next').addEventListener('click',()=>{if(ngAt<ng.length-1){ngAt++;drawNegation();}});
+$('ng-all').addEventListener('click',()=>{ngAt=ng.length-1;drawNegation();});
+$('ng-reset').addEventListener('click',()=>{$('ng-preset').value=DEFAULT_NEGATION.id;loadNegation();});
+
+// 4. Practice
+let question=null;const tally={right:0,tried:0};
+function showQuestion(q){
+ question=q;$('pr-prompt').textContent=q.prompt;
+ $('pr-choices').replaceChildren(el('legend','Your answer'),...q.choices.map((c,i)=>{const l=el('label'),r=el('input');r.type='radio';r.name='pr-choice';r.id='pr-c'+i;r.value=String(i);l.htmlFor=r.id;l.append(r,el('span',c));return l;}));
+ $('pr-status').textContent='Choose an answer, then press Check answer.';
+}
+function drawTally(){$('pr-tally').textContent=tally.tried?'Correct so far: '+tally.right+' of '+tally.tried+'.':'No answers checked yet.';}
+$('pr-kind').addEventListener('change',()=>showQuestion(makeQuestion($('pr-kind').value,1)));
+$('pr-new').addEventListener('click',()=>showQuestion(makeQuestion($('pr-kind').value,1+Math.floor(Math.random()*1e9))));
+$('pr-check').addEventListener('click',()=>{if(!question)return;const c=[...document.querySelectorAll('input[name="pr-choice"]')].find(x=>x.checked);const g=grade(question,c?Number(c.value):-1);if(c){tally.tried++;if(g.correct)tally.right++;}$('pr-status').textContent=g.message;drawTally();});
+$('pr-reset').addEventListener('click',()=>{$('pr-kind').value='mixed';tally.right=0;tally.tried=0;showQuestion(makeQuestion('mixed',1));drawTally();});
+
+evaluateFx();drawQuant();loadNegation();showQuestion(makeQuestion($('pr-kind').value||'mixed',1));drawTally();
+</script></body></html>

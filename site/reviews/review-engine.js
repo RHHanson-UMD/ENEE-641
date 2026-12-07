@@ -19,10 +19,12 @@ import {vertexCoverDefault,tspDefault,setCoverDefault,subsetSumDefault,trimDefau
 import {approxVertexCover,optimumCover} from '../visualizations/vertex-cover-engine.js';
 import {metricTsp,setCover,trim,exactSubsetSum,approxSubsetSum} from '../visualizations/approximation-engine.js';
 import {prefixTrace} from '../visualizations/parallel-algorithms-engine.js';
+import {analyze,parse,cnfSteps,negationSteps,NEGATION_PRESETS,quantifierOrder} from '../visualizations/logic-engine.js';
 
 // ---------- open sources ----------
 const W=(title,slug)=>({title:'Wikipedia, "'+title+'"',url:'https://en.wikipedia.org/wiki/'+slug,license:'CC BY-SA 4.0'});
 const ERICKSON=ch=>({title:'Jeff Erickson, Algorithms'+(ch?', '+ch:''),url:'https://jeffe.cs.illinois.edu/teaching/algorithms/',license:'CC BY 4.0'});
+const MCS={title:'Lehman, Leighton & Meyer, Mathematics for Computer Science (MIT OpenCourseWare 6.042J)',url:'https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/',license:'CC BY-NC-SA 4.0'};
 const ODS=ch=>({title:'Pat Morin, Open Data Structures'+(ch?', '+ch:''),url:'https://opendatastructures.org/',license:'CC BY 2.5'});
 
 // ---------- foundations ----------
@@ -155,10 +157,14 @@ const X1=approxVertexCover(vertexCoverDefault.n,vertexCoverDefault.edges),X1opt=
 const X2=metricTsp(tspDefault.points),X3=setCover(setCoverDefault.universe,setCoverDefault.sets,setCoverDefault.preferredOrder);
 const X4=approxSubsetSum(subsetSumDefault.values,subsetSumDefault.target,subsetSumDefault.epsilon),X4exact=exactSubsetSum(subsetSumDefault.values,subsetSumDefault.target),X4trim=trim(trimDefault.values,trimDefault.delta);
 const Z2=tableInsertCosts(9),Z3ops=['push','push','push','push','push',{multipop:3},'push','push',{multipop:10},'push'],Z3=multipopCost(Z3ops);
+const K1=Object.fromEntries([['a','(p → q) ∧ (q → ¬r) ∧ p ∧ r'],['b','(p ↔ q) ∨ (q ↔ r) ∨ (p ↔ r)'],['c','(p → q) → (¬q → r)']].map(([k,f])=>{const c=analyze(f).classification;return [k,{kind:c.kind,trueRows:c.trueRows}];}));
+const K2=cnfSteps(parse('(p ↔ q) → r')),K3=negationSteps(NEGATION_PRESETS.find(x=>x.id==='bigo').f).at(-1).formula;
+const K4=quantifierOrder(Array.from({length:4},(_,x)=>Array.from({length:4},(_,y)=>(x+y)%4===3)));
 const L1=prefixTrace(Array.from({length:16},(_,i)=>i%5+1));
 
 /** Topics in material-progression order. */
 export const TOPICS=[
+ {id:'logic',title:'Logic for algorithms',chapter:'Logic for algorithms; CLRS Ch. 3 and §34.4',page:'visualizations/logic.html'},
  {id:'foundations',title:'Foundations, growth and recurrences',chapter:'CLRS Ch. 1–4',page:'visualizations/foundations.html'},
  {id:'sorting',title:'Heaps, sorting and selection',chapter:'CLRS Ch. 6–9',page:'visualizations/heapsort.html'},
  {id:'hashing',title:'Hash tables',chapter:'CLRS Ch. 11',page:'visualizations/hashing.html'},
@@ -260,12 +266,21 @@ export const ITEMS=[
  T('L1','parallel','Parallel algorithms',null,'T','The work-efficient (up-sweep/down-sweep) prefix sum on n = 16 values: how many additions, and how many rounds of depth?',{additions:L1.additionWork,depth:L1.depth},{explain:'The up-sweep and down-sweep each do n − 1 = 15 additions in lg n = 4 rounds; forming the inclusive output adds 16 more in one round: 46 additions, depth 2 lg n + 1 = 9.',source:W('Prefix sum','Prefix_sum'),page:'visualizations/parallel-algorithms.html'}),
  T('L2','parallel','Parallel algorithms',null,'Q','A computation has work W = 240 and depth (span) D = 12. Bound its running time on p = 8 processors with a greedy scheduler.',{lower:Math.max(240/8,12),upper:240/8+12},{explain:'max(W/p, D) ≤ T_p ≤ W/p + D (Brent).',source:W('Analysis of parallel algorithms','Analysis_of_parallel_algorithms'),page:'visualizations/parallel-algorithms.html'}),
  R('L3','parallel','Parallel algorithms',null,'PRAM memory models','EREW: no two processors read or write the same cell in a step. CREW: concurrent reads allowed, writes exclusive. CRCW: concurrent writes allowed, with a rule (common, arbitrary or priority) for which value wins.',W('Parallel RAM','Parallel_RAM')),
- R('L4','parallel','GPUs and TPUs',null,'Tiling and systolic arrays','Tiling a matrix product into b × b blocks loads each element from slow memory about n/b times instead of n, cutting traffic by a factor b. A k × k systolic array streams operands between neighbouring cells so each value fetched is reused k times; the output of an n × n product appears after about 3n − 2 steps.',W('Systolic array','Systolic_array'))
+ R('L4','parallel','GPUs and TPUs',null,'Tiling and systolic arrays','Tiling a matrix product into b × b blocks loads each element from slow memory about n/b times instead of n, cutting traffic by a factor b. A k × k systolic array streams operands between neighbouring cells so each value fetched is reused k times; the output of an n × n product appears after about 3n − 2 steps.',W('Systolic array','Systolic_array')),
+ // Logic (original formulas; answers computed by site/visualizations/logic-engine.js)
+ T('K1','logic','Logic for algorithms',null,'T','Classify each formula as a tautology, a contradiction or contingent, and count its true rows: (a) (p → q) ∧ (q → ¬r) ∧ p ∧ r; (b) (p ↔ q) ∨ (q ↔ r) ∨ (p ↔ r); (c) (p → q) → (¬q → r).',K1,{explain:'Build the 8-row truth table of each formula. (a) forces p, then q, then ¬r, which clashes with r; (b) among three truth values two must agree; (c) is false only when p, q and r are all false.',source:MCS,page:'visualizations/logic.html'}),
+ T('K2','logic','Logic for algorithms',null,'T','Convert (p ↔ q) → r to CNF by rewriting: eliminate ↔ and →, push ¬ inward, distribute ∨ over ∧ and simplify. How many clauses remain?',{cnf:K2.text,clauses:K2.clauses.length},{explain:'¬((¬p ∨ q) ∧ (¬q ∨ p)) ∨ r becomes (p ∧ ¬q) ∨ (q ∧ ¬p) ∨ r; distributing gives four clauses, two of which contain a complementary pair and are dropped.',source:MCS,page:'visualizations/logic.html#evaluator'}),
+ T('K3','logic','CLRS Ch. 3',null,'Q','Write the negation of f = O(g), that is of ∃c>0 ∃n₀≥1 ∀n≥n₀ (0 ≤ f(n) ≤ c·g(n)), with ¬ pushed all the way in.',K3,{explain:'Each quantifier flips and keeps its bound, then De Morgan turns the conjunction into a disjunction of the complemented comparisons.',source:W('Big O notation','Big_O_notation'),page:'visualizations/logic.html#asymptotic'}),
+ T('K4','logic','Logic for algorithms',null,'Q','On D = {0, 1, 2, 3}, let P(x, y) be “(x + y) mod 4 = 3”. Are ∀x ∃y P(x, y) and ∃y ∀x P(x, y) true? Give the witnesses for the first.',{forallExists:K4.forallExists.value,existsForall:K4.existsForall.value,witnesses:K4.forallExists.witnesses},{explain:'For each x the single witness is y = 3 − x, which changes with x; so no one column is true for every x.',source:MCS,page:'visualizations/logic.html#predicates'})
 ];
 export const PLACEHOLDER={id:'L5',topic:'parallel',title:'Parallel algorithms: further topics',body:'More parallel-algorithm material will be added here.'};
 
 /** Mastery checklist: "I can …" statements per topic, ticked on site/review.html (stored only in the browser). */
 export const MASTERY=[
+ ['logic','truth-tables','build a truth table, classify a formula as a tautology, a contradiction or contingent, and convert it to CNF.'],
+ ['logic','implication','tell an implication from its converse and inverse, and use the contrapositive and De Morgan’s laws.'],
+ ['logic','quantifiers','negate a quantified statement and explain why ∀x ∃y and ∃y ∀x differ.'],
+ ['logic','proof-patterns','write f = O(g) and a loop invariant as quantified statements and choose a proof pattern for a claim.'],
  ['foundations','loop-invariant','state the insertion-sort loop invariant and show initialisation, maintenance and termination.'],
  ['foundations','recurrences','solve divide-and-conquer recurrences with the master theorem, a recursion tree or substitution.'],
  ['sorting','heaps','build a max-heap and run heapsort steps by hand.'],

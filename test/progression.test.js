@@ -46,6 +46,17 @@ test('index: lesson cards run in teaching order within each chapter group',()=>{
  }
 });
 
+test('index: lead cards of a part come right after its heading, before its chapter groups',()=>{
+ for(const p of PARTS.filter(p=>p.lead?.length)){
+  const head=main.indexOf(`<h3 class="part-heading" id="${p.id}">`);assert.ok(head>=0,p.id);
+  let at=main.indexOf('</h3>',head)+5;
+  for(const c of p.lead){const m=main.slice(at).match(/^\s*<div class="demo-card">[\s\S]*?href="\.\/visualizations\/([\w-]+\.html)"[^>]*>[^<]*<\/a><\/div>/);assert.equal(m?.[1],c,p.id+': '+c);at+=m[0].length;}
+  if(p.chapters?.length)assert.match(main.slice(at),new RegExp(`^\\s*<details class="chapter-group" id="chapter-${p.chapters[0]}">`),p.id);
+ }
+ assert.deepEqual(PARTS.find(p=>p.id==='part-foundations').lead,['logic.html']);
+ assert.equal(SEQUENCE[0].page,'logic.html','the logic lesson opens the sequence');
+});
+
 test('index: Part VII cards, then the reviews, in order',()=>{
  const pos=s=>{const i=main.indexOf(s);assert.ok(i>=0,s);return i;};
  const parallel=PARTS.find(p=>p.cards);
@@ -79,7 +90,7 @@ test('generated content is up to date (run node scripts/build-sequence.mjs)',()=
 });
 
 test('review topics and the Midterm II explorer list follow the progression',()=>{
- assert.deepEqual(TOPICS.map(t=>t.id),['foundations','sorting','hashing','trees','augmented','dp','greedy','mst','amortized','graphs','paths','np','approx','parallel']);
+ assert.deepEqual(TOPICS.map(t=>t.id),['logic','foundations','sorting','hashing','trees','augmented','dp','greedy','mst','amortized','graphs','paths','np','approx','parallel']);
  const e2=read('reviews/exam-2.html'),order=SEQUENCE.map(x=>x.page);
  const links=[...e2.matchAll(/<a href="\.\.\/visualizations\/([\w-]+\.html)">/g)].map(m=>m[1]);
  assert.ok(links.length>=6);

@@ -1,5 +1,5 @@
 // Writes the course order from site/visualizations/course-sequence.js into
-// site/index.html (part headings, chapter groups, Part VII cards, reviews) and
+// site/index.html (part headings, lead cards, chapter groups, Part VII cards, reviews) and
 // the "Builds on / Next" nav of each lesson page. Run with --check to verify only.
 import {readFileSync,writeFileSync} from 'node:fs';
 import path from 'node:path';import {fileURLToPath} from 'node:url';
@@ -60,6 +60,7 @@ export function applyIndex(html){
  const used=new Set(),out=[];
  for(const p of PARTS){
   out.push(`<h3 class="part-heading" id="${p.id}">${esc(p.title)}</h3>`);
+  for(const c of p.lead??[]){if(!cards.has(c))throw new Error('missing card '+c);out.push(cards.get(c));used.add(c);}
   for(const c of p.chapters??[]){if(!groups.has(c))throw new Error('missing chapter '+c);out.push(groups.get(c));used.add('c'+c);}
   for(const c of p.cards??[]){if(!cards.has(c))throw new Error('missing card '+c);out.push(cards.get(c));used.add(c);}
  }

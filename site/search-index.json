@@ -3,6 +3,12 @@
   "base": "/ENEE-641/",
   "entries": [
     {
+      "title": "Propositional and predicate logic for algorithms",
+      "url": "visualizations/logic.html",
+      "area": "Part I: Foundations and analysis tools",
+      "text": "Objectives and prerequisites · Propositions, connectives and truth tables · Implication and its relatives · Equivalence laws · Tautology, satisfiability and validity · Formula evaluator · Normal forms of this formula · CNF, DNF and satisfiability · The satisfiability question · Predicates, quantifiers and their order · Order of quantifiers · Negating quantified statements · Asymptotic definitions "
+    },
+    {
       "title": "Recurrences, sorting and selection",
       "url": "visualizations/foundations.html",
       "area": "Part I: Foundations and analysis tools",
@@ -186,7 +192,7 @@
       "title": "Study guide",
       "url": "study-guide.html",
       "area": "Study tools",
-      "text": "Part I: Foundations and analysis tools · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary search trees · INSERTION & ROTATIONS · Red-black deletion (beyond the core) · INSERTION & SPLITS · 2–3-tree deletion · ORDER "
+      "text": "Part I: Foundations and analysis tools · Logic for algorithms · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary search trees · INSERTION & ROTATIONS · Red-black deletion (beyond the core) · INSERTION & SPLITS · 2–3"
     },
     {
       "title": "Mixed review",
@@ -198,7 +204,7 @@
       "title": "Reference sheet",
       "url": "reference.html",
       "area": "Study tools",
-      "text": "Part I: Foundations and analysis tools · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary search trees · INSERTION & ROTATIONS · Red-black deletion (beyond the core) · INSERTION & SPLITS · 2–3-tree deletion · ORDER "
+      "text": "Part I: Foundations and analysis tools · Logic for algorithms · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary search trees · INSERTION & ROTATIONS · Red-black deletion (beyond the core) · INSERTION & SPLITS · 2–3"
     },
     {
       "title": "Mastery checks",
@@ -210,7 +216,7 @@
       "title": "Resources",
       "url": "resources.html",
       "area": "Study tools",
-      "text": "Textbooks · Open sources used · Red-black tree insertion | ENEE 641 · 2–3 Tree Insertion | ENEE 641 · Balanced Tree Deletion | ENEE 641 · Augmented Search Trees | ENEE 641 · Dynamic Programming Lab | ENEE 641 · Greedy activity selection and Huffman coding | ENEE 641 · Minimum spanning trees | ENEE 641 · Chapter 22 Graph Traversal | ENEE 641 · DFS, Bridges and Euler Tours | ENEE 641 · Reliable Path"
+      "text": "Textbooks · Open sources used · Propositional and Predicate Logic for Algorithms | ENEE 641 · Red-black tree insertion | ENEE 641 · 2–3 Tree Insertion | ENEE 641 · Balanced Tree Deletion | ENEE 641 · Augmented Search Trees | ENEE 641 · Dynamic Programming Lab | ENEE 641 · Greedy activity selection and Huffman coding | ENEE 641 · Minimum spanning trees | ENEE 641 · Chapter 22 Graph Traversal | ENEE"
     }
   ]
 }
