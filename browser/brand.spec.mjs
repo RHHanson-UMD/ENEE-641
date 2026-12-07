@@ -1,5 +1,6 @@
 // Header brand on every page: the "RHH." mark links to the Learning Lab home site, the course label links to this
-// course's home, and the Primary nav has an "All courses" link to the home site. At 375 px the header fits the screen.
+// course's home, and the Primary nav has an "All courses" link to the home site. At 375 px the header fits the screen
+// and is at most 110 px tall.
 import {test,expect} from '@playwright/test';
 import {readdirSync,readFileSync} from 'node:fs';
 import path from 'node:path';
@@ -37,5 +38,8 @@ for(const file of PAGES){
   // Every Primary nav link stays visible on a phone; the shared header wraps the nav onto its own row instead.
   const hidden=await page.locator('.site-header nav[aria-label="Primary"] a').evaluateAll(as=>as.filter(a=>getComputedStyle(a).display==='none'||getComputedStyle(a).visibility==='hidden'||!a.getClientRects().length).map(a=>a.textContent.trim()));
   expect(hidden,`${file}: Primary nav links hidden at 375 px`).toEqual([]);
+  // The sticky header stays short on a phone: brand and theme button on one row, the Primary nav on one row below.
+  const h=await page.locator('.site-header').evaluate(e=>e.getBoundingClientRect().height);
+  expect(h,`${file}: header height at 375 px`).toBeLessThanOrEqual(110);
  });
 }
