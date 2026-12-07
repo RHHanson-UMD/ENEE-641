@@ -23,7 +23,7 @@ export function widgetPath(id='e0',start='L',full=true){
 export function isVertexCover(vertices,edges,chosen){
  const set=new Set(chosen);return [...set].every(x=>vertices.includes(x))&&edges.every(([u,v])=>set.has(u)||set.has(v));
 }
-export const DEFAULT_COVER={vertices:['p','q','r','s'],edges:[['p','q'],['q','r'],['r','s'],['q','s']],cover:['q','r'],k:2,name:'Triangle q, r, s with pendant p',styleOf:'Fig. 34.17',provenance:'Original example in the style of CLRS 2nd ed., Fig. 34.17'};
+export const DEFAULT_COVER={vertices:['p','q','r','s','t'],edges:[['p','q'],['q','r'],['r','s'],['q','t']],cover:['q','r'],k:2,name:'Path p–q–r–s with pendant t on q',styleOf:'Fig. 34.17',provenance:'Original example in the style of CLRS 2nd ed., Fig. 34.17'};
 export const PRACTICE_COVERS=[
  {vertices:['a','b','c','d'],edges:[['a','b'],['b','c'],['c','d']],cover:['b','c'],k:2,name:'Path of four vertices'},
  {vertices:['a','b','c'],edges:[['a','b'],['b','c'],['a','c']],cover:['a','b'],k:2,name:'Triangle graph'}

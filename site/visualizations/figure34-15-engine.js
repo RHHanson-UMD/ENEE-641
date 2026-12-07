@@ -6,13 +6,13 @@
 export const figureGraphs = {
  default:{
   id:'original-clique-cover',
-  label:'Default — original six-vertex graph in the style of Fig. 34.15',
+  label:'Default — original seven-vertex graph in the style of Fig. 34.15',
   provenance:'Original example in the style of CLRS 2nd ed., Fig. 34.15',
-  labels:['a','b','c','d','e','f'],
-  // K4 {a,c,d,f}, plus four edges through b and e.
-  edges:[[0,2],[0,3],[0,5],[2,3],[2,5],[3,5],[0,1],[1,2],[1,4],[3,4]],
-  initialClique:[0,2,3,5],
-  positions:[[115,110],[300,60],[470,135],[445,330],[270,385],[95,300]]
+  labels:['a','b','c','d','e','f','g'],
+  // K4 {b,c,e,g}, plus six edges through a, d and f (triangles {a,b,c} and {c,d,e} sit beside it).
+  edges:[[1,2],[1,4],[1,6],[2,4],[2,6],[4,6],[0,1],[0,2],[0,5],[2,3],[3,4],[5,6]],
+  initialClique:[1,2,4,6],
+  positions:[[95,110],[270,55],[450,110],[480,290],[345,400],[160,395],[240,235]]
  },
  pendant:{
   id:'practice-pendant',

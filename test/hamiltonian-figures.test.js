@@ -8,15 +8,20 @@ test('Figure 34.16 precise 12-node gadget, four cross edges and allowed traversa
  assert.equal(full.length,12);assert.equal(new Set(full).size,12);assert.equal(half.length,6);
  for(const path of [full,half])for(let i=1;i<path.length;i++)assert.ok(set.has(key(path[i-1],path[i])),'Invalid gadget traversal '+path[i-1]+' -> '+path[i]);}
 });
-test('Figure 34.17-style default: four vertices, four edges, k=2, cover {q,r} and a 50-vertex cycle',()=>{
+test('Figure 34.17-style default: five vertices, four edges, k=2, cover {q,r} and a 50-vertex cycle',()=>{
  assert.match(DEFAULT_COVER.provenance,/^Original example in the style of CLRS 2nd ed\., Fig\. 34\.17/);
- assert.equal(DEFAULT_COVER.vertices.length,4);assert.equal(DEFAULT_COVER.edges.length,4);
+ assert.equal(DEFAULT_COVER.vertices.length,5);assert.equal(DEFAULT_COVER.edges.length,4);
+ // Degrees 1, 2 and 3 all occur, for the walkthrough by degree.
+ const deg=Object.fromEntries(DEFAULT_COVER.vertices.map(x=>[x,DEFAULT_COVER.edges.filter(e=>e.includes(x)).length]));
+ assert.deepEqual(deg,{p:1,q:3,r:2,s:1,t:1});
  assert.equal(isVertexCover(DEFAULT_COVER.vertices,DEFAULT_COVER.edges,['q','r']),true);
  const graph=buildCoverToHamiltonian(DEFAULT_COVER),result=coverWitness(DEFAULT_COVER,['q','r']);
  assert.equal(graph.vertexList.length,50);assert.equal(result.valid,true);
  assert.equal(result.cycle.length,51);assert.equal(result.cycle[0],result.cycle.at(-1));
  assert.equal(verifyHamiltonian(graph,result.cycle),true);
  assert.equal(coverWitness(DEFAULT_COVER,['p','s']).valid,false);
+ assert.equal(coverWitness(DEFAULT_COVER,['q','s']).valid,true);
+ assert.equal(coverWitness(DEFAULT_COVER,['r','t']).valid,false);
 });
 test('all source k-subsets satisfy witness iff cover; two original practice graphs',()=>{
  const instances=[DEFAULT_COVER,...PRACTICE_COVERS];
