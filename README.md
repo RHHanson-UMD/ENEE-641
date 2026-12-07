@@ -19,6 +19,42 @@ This repo is independently deployed with GitHub Actions. In GitHub, choose
 Settings > Pages > Build and deployment > Source: GitHub Actions. The workflow
 publishes `site/` on pushes to `main`.
 
+## Browser smoke tests
+
+`browser/smoke.spec.mjs` runs every page in `site/` in headless Chromium
+(Playwright), served over HTTP under the Pages base path by `browser/serve.mjs`.
+New pages are picked up automatically. For each page it checks:
+
+- no console errors, page errors or failed local requests;
+- no horizontal overflow at 375 px and 1280 px;
+- at 1280 px, the header brand, the study-tools bar, the on-this-page row and the
+  page's first heading start at the same left edge (within 1 px);
+- every on-this-page row has at least 2 links;
+- no serious or critical axe violations (WCAG 2.1 A and AA, colour contrast included).
+
+It also checks once that the theme toggle switches and persists across reloads
+and pages, and that Tab reaches the skip link and the primary navigation with a
+visible focus outline. On each lesson with controls, it requires that one
+slider, number field, select or button changes what the page shows.
+
+Pages that break a rule today are listed by rule in `browser/site.config.mjs`.
+A new failure fails the run, and so does a listed failure that has been fixed,
+so the list has to stay exact.
+
+Run locally (installs Chromium into Playwright's cache):
+
+```sh
+npm ci
+npx playwright install chromium
+npm run test:browser
+```
+
+In CI, the separate **Browser smoke tests** workflow runs these checks on every
+pull request and on `main`, apart from the math tests. Its "Summarize results"
+step lists every failed test with its first error lines. On failure, the
+`playwright-report` artifact holds the HTML report, traces and screenshots.
+Automated checks don't replace a human accessibility review.
+
 ## Source precedence
 
 Lessons follow the topics and order of the course syllabus. Explanations, examples and figures are original work based on CLRS, 3rd edition, and the open sources listed on each page. Pages cite the CLRS chapter or section plus an open source and carry no dates or lecture numbers; the lesson order is set in `site/visualizations/course-sequence.js`. Independently authored practice is labeled as such.
