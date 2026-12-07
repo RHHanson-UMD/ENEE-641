@@ -19,10 +19,12 @@ import {vertexCoverDefault,tspDefault,setCoverDefault,subsetSumDefault,trimDefau
 import {approxVertexCover,optimumCover} from '../visualizations/vertex-cover-engine.js';
 import {metricTsp,setCover,trim,exactSubsetSum,approxSubsetSum} from '../visualizations/approximation-engine.js';
 import {prefixTrace} from '../visualizations/parallel-algorithms-engine.js';
+import {countSelections,exactMoments,fmtQ,Q,add,mul,sub,div} from '../visualizations/probability-engine.js';
 
 // ---------- open sources ----------
 const W=(title,slug)=>({title:'Wikipedia, "'+title+'"',url:'https://en.wikipedia.org/wiki/'+slug,license:'CC BY-SA 4.0'});
 const ERICKSON=ch=>({title:'Jeff Erickson, Algorithms'+(ch?', '+ch:''),url:'https://jeffe.cs.illinois.edu/teaching/algorithms/',license:'CC BY 4.0'});
+const MCS={title:'Lehman, Leighton and Meyer, Mathematics for Computer Science (MIT OpenCourseWare 6.042J)',url:'https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/',license:'CC BY-NC-SA 4.0'};
 const ODS=ch=>({title:'Pat Morin, Open Data Structures'+(ch?', '+ch:''),url:'https://opendatastructures.org/',license:'CC BY 2.5'});
 
 // ---------- foundations ----------
@@ -160,6 +162,7 @@ const L1=prefixTrace(Array.from({length:16},(_,i)=>i%5+1));
 /** Topics in material-progression order. */
 export const TOPICS=[
  {id:'foundations',title:'Foundations, growth and recurrences',chapter:'CLRS Ch. 1–4',page:'visualizations/foundations.html'},
+ {id:'probability',title:'Counting, probability and indicators',chapter:'CLRS App. C, Ch. 5',page:'visualizations/probability.html'},
  {id:'sorting',title:'Heaps, sorting and selection',chapter:'CLRS Ch. 6–9',page:'visualizations/heapsort.html'},
  {id:'hashing',title:'Hash tables',chapter:'CLRS Ch. 11',page:'visualizations/hashing.html'},
  {id:'trees',title:'Search trees and balanced trees',chapter:'CLRS Ch. 12, 13, 18',page:'visualizations/balanced-deletion.html'},
@@ -174,6 +177,11 @@ export const TOPICS=[
  {id:'approx',title:'Approximation algorithms',chapter:'CLRS Ch. 35',page:'visualizations/approximation-lab.html'},
  {id:'parallel',title:'Parallel algorithms and accelerators',chapter:'Parallel algorithms',page:'visualizations/parallel-algorithms.html'}
 ];
+
+// Probability: original instances, values from the lesson engine (site/visualizations/probability-engine.js).
+const C1={fixed:exactMoments('fixed',7),records:exactMoments('records',7)};
+const C2=Object.fromEntries([['strings',true,true],['permutations',true,false],['combinations',false,false],['multisets',false,true]].map(([k,o,r])=>[k,Number(countSelections(10,3,o,r).count)]));
+const C4prior=Q(1,50),C4hit=Q(19,20),C4false=Q(1,25),C4flag=add(mul(C4prior,C4hit),mul(sub(Q(1),C4prior),C4false)),C4=div(mul(C4prior,C4hit),C4flag);
 
 export const ITEMS=[
  // Foundations
@@ -260,7 +268,12 @@ export const ITEMS=[
  T('L1','parallel','Parallel algorithms',null,'T','The work-efficient (up-sweep/down-sweep) prefix sum on n = 16 values: how many additions, and how many rounds of depth?',{additions:L1.additionWork,depth:L1.depth},{explain:'The up-sweep and down-sweep each do n − 1 = 15 additions in lg n = 4 rounds; forming the inclusive output adds 16 more in one round: 46 additions, depth 2 lg n + 1 = 9.',source:W('Prefix sum','Prefix_sum'),page:'visualizations/parallel-algorithms.html'}),
  T('L2','parallel','Parallel algorithms',null,'Q','A computation has work W = 240 and depth (span) D = 12. Bound its running time on p = 8 processors with a greedy scheduler.',{lower:Math.max(240/8,12),upper:240/8+12},{explain:'max(W/p, D) ≤ T_p ≤ W/p + D (Brent).',source:W('Analysis of parallel algorithms','Analysis_of_parallel_algorithms'),page:'visualizations/parallel-algorithms.html'}),
  R('L3','parallel','Parallel algorithms',null,'PRAM memory models','EREW: no two processors read or write the same cell in a step. CREW: concurrent reads allowed, writes exclusive. CRCW: concurrent writes allowed, with a rule (common, arbitrary or priority) for which value wins.',W('Parallel RAM','Parallel_RAM')),
- R('L4','parallel','GPUs and TPUs',null,'Tiling and systolic arrays','Tiling a matrix product into b × b blocks loads each element from slow memory about n/b times instead of n, cutting traffic by a factor b. A k × k systolic array streams operands between neighbouring cells so each value fetched is reused k times; the output of an n × n product appears after about 3n − 2 steps.',W('Systolic array','Systolic_array'))
+ R('L4','parallel','GPUs and TPUs',null,'Tiling and systolic arrays','Tiling a matrix product into b × b blocks loads each element from slow memory about n/b times instead of n, cutting traffic by a factor b. A k × k systolic array streams operands between neighbouring cells so each value fetched is reused k times; the output of an n × n product appears after about 3n − 2 steps.',W('Systolic array','Systolic_array')),
+ // Probability
+ T('C1','probability','CLRS Ch. 5',null,'T','A permutation of 7 distinct items is chosen uniformly at random. Using indicator random variables, find the expected number of fixed points and the expected number of left-to-right maxima.',{fixedPoints:fmtQ(C1.fixed.mean),leftToRightMaxima:fmtQ(C1.records.mean)},{explain:'Position i is a fixed point with probability 1/7, so the fixed points have expectation 7·(1/7) = 1. Position i holds the largest of the first i values with probability 1/i, so the maxima have expectation H₇ = 363/140. Linearity needs no independence.',source:MCS,page:'visualizations/probability.html'}),
+ T('C2','probability','CLRS App. C',null,'Q','Three items are chosen from 10 labelled items. Count the choices when (a) order matters and items may repeat, (b) order matters and they may not, (c) order does not matter and they may not, (d) order does not matter and they may.',C2,{explain:'10³ strings; 10·9·8 three-permutations; C(10, 3) subsets; C(12, 3) multisets.',source:MCS,page:'visualizations/probability.html'}),
+ R('C3','probability','CLRS App. C, Ch. 5',null,'Indicators and independence','E[I{A}] = Pr{A}, and E[X + Y] = E[X] + E[Y] for any random variables, so the expectation of a count is the sum of the probabilities of its events. Events are mutually independent when every subcollection of two or more multiplies; pairwise independence (every two multiply) is weaker for three or more events. Variances of a sum add when the terms are pairwise independent.',MCS),
+ T('C4','probability','CLRS App. C',null,'Q','A fraction 1/50 of parts is defective. An inspection flags a defective part with probability 19/20 and a good part with probability 1/25. What is Pr{defective | flagged}?',{answer:fmtQ(C4),flagged:fmtQ(C4flag)},{explain:'Bayes: Pr{D | F} = Pr{D}Pr{F | D}/Pr{F}, where Pr{F} = (1/50)(19/20) + (49/50)(1/25).',source:MCS,page:'visualizations/probability.html'})
 ];
 export const PLACEHOLDER={id:'L5',topic:'parallel',title:'Parallel algorithms: further topics',body:'More parallel-algorithm material will be added here.'};
 
@@ -296,5 +309,8 @@ export const MASTERY=[
  ['approx','algorithms','run the vertex-cover, metric-TSP, set-cover and subset-sum approximations and state their ratios.'],
  ['amortized','methods','apply the aggregate, accounting and potential methods.'],
  ['parallel','work-span','compute work, span and Brent’s bound for a parallel algorithm.'],
- ['parallel','models','describe the PRAM memory models, matrix tiling and systolic arrays.']
+ ['parallel','models','describe the PRAM memory models, matrix tiling and systolic arrays.'],
+ ['probability','counting','choose between strings, permutations, combinations and multisets, and bound C(n, k) between (n/k)^k and (en/k)^k.'],
+ ['probability','independence','apply conditional probability and Bayes’s theorem, and give events that are pairwise but not mutually independent.'],
+ ['probability','indicators','write a count as a sum of indicator random variables and find its expectation by linearity, without assuming independence.']
 ].map(([topic,key,text])=>({id:topic+'-'+key,topic,text:'I can '+text}));

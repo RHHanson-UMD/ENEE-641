@@ -284,6 +284,41 @@
       "url": "https://rhhanson-umd.github.io/math/sat-subset-sum/",
       "title": "From 3-CNF-SAT to subset sum",
       "license": "See source"
+    },
+    {
+      "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+      "title": "Lehman, Leighton and Meyer, Mathematics for Computer Science (MIT OpenCourseWare 6.042J)",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/binomial-theorem/",
+      "title": "The binomial theorem",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/combinatorics/",
+      "title": "Combinatorics",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/conditional-probability/",
+      "title": "Conditional probability",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/expectation/",
+      "title": "Expectation",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/indicator-random-variables/",
+      "title": "Indicator random variables",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/probability-axioms/",
+      "title": "Probability axioms",
+      "license": "See source"
     }
   ]
 }

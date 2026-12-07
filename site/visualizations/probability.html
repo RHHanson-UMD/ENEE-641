@@ -1,0 +1,192 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Counting, probability and indicator random variables | ENEE 641</title><meta name="description" content="Counting rules, probability on a finite sample space, expectation and variance, and indicator random variables, with original interactive examples."><link rel="stylesheet" href="../assets/styles.css"><script defer src="../assets/course.js"></script><style>.lab{max-width:1000px;margin:auto;padding:38px 20px 90px}.lab h1{font:700 clamp(35px,5vw,56px)/1.1 'Space Grotesk',sans-serif}.lab p,.lab li{color:var(--muted);line-height:1.7}.lab a{text-decoration:underline}.panel{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:20px 0}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 16px;align-items:end;margin:14px 0}.controls label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}.controls input,.controls select,.actions button,.answer-row input{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--surface2);color:var(--ink);padding:9px 12px;border-radius:8px;font:inherit}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.actions button{width:auto;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,svg [tabindex]:focus-visible{outline:3px solid var(--mint);outline-offset:2px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}.stats div{background:var(--surface2);border-radius:8px;padding:10px 12px}.stats dt{font-size:13px;color:var(--muted)}.stats dd{margin:2px 0 0;color:var(--ink);font-weight:600;overflow-wrap:anywhere}.status{color:var(--ink)!important}.fine{font-size:12px!important;color:var(--faint)!important}.figure{margin:14px 0}.figure svg{width:100%;height:auto;display:block;background:var(--surface2);border-radius:10px}.figure figcaption{font-size:13px;color:var(--muted);margin-top:6px}.scroll{overflow-x:auto}.scroll table{border-collapse:collapse;min-width:100%}.scroll th,.scroll td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;color:var(--ink);white-space:nowrap}.listing{font-family:ui-monospace,monospace;color:var(--ink)!important;overflow-wrap:anywhere}.answer-row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;max-width:420px}.objectives ul{margin:6px 0}.fig-axis{stroke:var(--line);stroke-width:1}.fig-text{fill:var(--muted);font:12px system-ui,sans-serif}.fig-bar{fill:var(--mint);opacity:.75}.fig-hl{fill:var(--warm)}.fig-lower{stroke:var(--violet);fill:none;stroke-width:2;stroke-dasharray:5 4}.fig-upper{stroke:var(--violet);fill:none;stroke-width:2}.fig-dot{fill:var(--violet)}.fig-cell{fill:var(--surface);stroke:var(--line);stroke-width:2}.fig-cell.on{fill:var(--mint);fill-opacity:.35;stroke:var(--mint)}.fig-cell-label{fill:var(--ink);font:600 15px system-ui,sans-serif}.fig-head{fill:var(--muted);font:12px system-ui,sans-serif}</style></head><body><a class="skip-link" href="#main">Skip to content</a><!-- site-nav --><header class="site-header"><div class="container nav-row"><div class="brand"><a class="brand-mark" href="https://rhhanson-umd.github.io/" aria-label="RHH. Learning Lab home: all courses">RHH<span>.</span></a><a class="brand-label" href="../index.html"><strong>ENEE 641</strong><small>Learning Lab · RHHanson / UMD</small></a></div><nav class="site-nav" aria-label="Primary"><a href="../index.html#topics">Topics</a><a href="../study-guide.html">Study guide</a><a href="../resources.html">Resources</a><a href="../search.html">Search</a><a href="https://rhhanson-umd.github.io/">All courses</a></nav><div class="nav-actions"><button class="theme-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">☾</button><a class="nav-github" href="https://github.com/RHHanson-UMD/ENEE-641" target="_blank" rel="noopener noreferrer">Source ↗</a></div></div></header><nav class="study-tools container" aria-label="Study tools"><a href="../review.html">Mixed review</a><a href="../reference.html">Reference sheet</a><a href="../mastery.html">Mastery checks</a></nav><!-- /site-nav -->
+<!-- on-this-page --><div class="container"><nav class="on-this-page" aria-label="On this page"><a href="#counting">Counting — App. C.1</a><a href="#probability">Probability on a finite sample space — App. C.2</a><a href="#random-variables">Discrete random variables, expectation and variance — App. C.3</a><a href="#indicators">Indicator random variables and linearity — §5.2</a><a href="#running-best">Expected updates of a running best — §5.2</a><a href="#mistakes">Common mistakes</a><a href="#practice">Practice: counts, probabilities and expectations</a><a href="#sources">Source and scope</a></nav></div><!-- /on-this-page -->
+<main id="main" class="lab" data-basis="syllabus-open-sources"><div class="course-eyebrow">CHAPTER 5 AND APPENDIX C / CLRS 3E</div><h1>Counting, probability and indicator random variables</h1>
+<p>The probabilistic analyses later in this site rest on a small toolkit: counting arrangements, probability on a finite sample space, expectation, and the indicator random variable, which turns a count into a sum whose expectation can be taken one term at a time. This page builds that toolkit in order and ends with an expected-cost analysis that needs nothing else.</p>
+<p class="fine">Original examples and computed figures in the style of CLRS 3e App. C.1–C.3 and §5.2. Every number, preset and practice problem here is this site’s own; the figures are drawn by this page’s code from the mathematics.</p>
+<section class="panel objectives" aria-labelledby="objectives-title"><h2 id="objectives-title">Goals and prerequisites</h2><p><strong>After this page you can:</strong></p><ul><li>choose between strings, permutations, combinations and multisets, and bound C(n, k) above and below;</li><li>use the probability axioms, conditional probability and Bayes’s theorem, and tell pairwise from mutual independence;</li><li>compute the expectation and variance of a discrete random variable, and use linearity of expectation without assuming independence;</li><li>write a count as a sum of indicator random variables and find its expectation, including the harmonic-number bound for a running best.</li></ul><p><strong>Prerequisites:</strong> finite sums and the harmonic series (CLRS 3e App. A), sets and functions (App. B), and the asymptotic notation on the <a href="./foundations.html#asymptotics">foundations page</a>.</p><p class="fine notation" id="conventions">Conventions: this page follows CLRS 3e and writes Pr{A} for the probability of an event A, E[X] and Var[X] for the expectation and variance of a random variable X, I{A} for the indicator of A, C(n, k) for the binomial coefficient “n choose k”, and H<sub>n</sub> = 1 + 1/2 + ⋯ + 1/n for the n-th harmonic number. ln is the natural logarithm. Sample spaces are finite, so every subset is an event. A uniformly random permutation of n items gives each of the n! orders probability 1/n!. Some references write P(A) and 1<sub>A</sub>; this page uses Pr{A} and I{A}.</p></section>
+
+<section class="panel" id="counting"><h2>Counting — App. C.1</h2>
+<p><strong>Rule of sum.</strong> If A and B are finite and disjoint, |A ∪ B| = |A| + |B|. <strong>Rule of product.</strong> |A × B| = |A|·|B|: a choice from A followed by an independent choice from B can be made in |A|·|B| ways. Everything below follows from these two rules applied k times.</p>
+<ul><li><strong>Strings.</strong> A k-string over an n-set is an ordered sequence of k elements in which repetition is allowed: n<sup>k</sup> of them.</li><li><strong>k-permutations.</strong> Ordered, no repetition: n(n − 1)⋯(n − k + 1) = n!/(n − k)!; for k = n these are the n! permutations.</li><li><strong>k-combinations.</strong> Unordered, no repetition: each k-subset is listed k! times among the k-permutations, so C(n, k) = n!/(k!(n − k)!). Symmetry C(n, k) = C(n, n − k) pairs a subset with its complement, and Pascal’s rule C(n, k) = C(n − 1, k − 1) + C(n − 1, k) splits on whether one fixed element is chosen.</li><li><strong>k-multisets.</strong> Unordered with repetition: write the choice as a row of k stars and n − 1 bars, the bars splitting the stars into n groups, so C(n + k − 1, k).</li></ul>
+<p><strong>Binomial theorem.</strong> For a nonnegative integer n, (x + y)<sup>n</sup> = Σ<sub>k=0</sub><sup>n</sup> C(n, k) x<sup>k</sup> y<sup>n−k</sup>: a term x<sup>k</sup>y<sup>n−k</sup> arises once for each choice of the k factors that contribute x. Setting x = y = 1 gives Σ C(n, k) = 2<sup>n</sup>, the number of subsets of an n-set.</p>
+<p><strong>Bounds.</strong> For 1 ≤ k ≤ n, (n/k)<sup>k</sup> ≤ C(n, k) ≤ n<sup>k</sup>/k! ≤ (en/k)<sup>k</sup>. The lower bound writes C(n, k) as the product of the k ratios (n − i)/(k − i), i = 0, …, k − 1, each at least n/k. The middle step drops the factors n − i ≤ n. The last uses k! ≥ (k/e)<sup>k</sup>, which follows from e<sup>k</sup> = Σ<sub>j≥0</sub> k<sup>j</sup>/j! ≥ k<sup>k</sup>/k!. For n = 9 and k = 4: 9<sup>4</sup> = 6561 strings, 9·8·7·6 = 3024 four-permutations, C(9, 4) = 126 subsets and C(12, 4) = 495 multisets; the bounds read 25.6 ≤ 126 ≤ 273.4 ≤ 1399.3.</p>
+<h3>Counting explorer</h3>
+<div class="controls"><div><label for="count-n">n (size of the set)</label><input id="count-n" type="number" min="1" max="30" value="6"></div><div><label for="count-k">k (how many chosen)</label><input id="count-k" type="number" min="0" max="30" value="3"></div><div><label for="count-order">Order</label><select id="count-order"><option value="unordered" selected>Order does not matter</option><option value="ordered">Order matters</option></select></div><div><label for="count-rep">Repetition</label><select id="count-rep"><option value="no" selected>Without repetition</option><option value="yes">With repetition</option></select></div></div>
+<div class="actions"><button type="button" id="count-reset">Reset</button></div>
+<dl class="stats"><div><dt>Model</dt><dd id="count-model"></dd></div><div><dt>Count</dt><dd id="count-value"></dd></div><div><dt>Bounds on C(n, k)</dt><dd id="count-bounds"></dd></div></dl>
+<p class="status" id="count-status" role="status"></p>
+<p class="listing" id="count-list"></p>
+<figure class="figure"><svg id="count-figure" viewBox="0 0 640 300" role="img" aria-labelledby="count-figure-title"><title id="count-figure-title">Binomial coefficients of the chosen n on a logarithmic scale, with the two bounds</title></svg><figcaption>Bars: C(n, j) for j = 0, …, n on a log scale, the chosen k in the warm colour. Dashed line: (n/j)<sup>j</sup>; solid line: (en/j)<sup>j</sup>. The lower bound is close for small j and loose near j = n, where C(n, j) falls back to 1.</figcaption></figure>
+</section>
+
+<section class="panel" id="probability"><h2>Probability on a finite sample space — App. C.2</h2>
+<p>A sample space S is a set of outcomes and an event is a subset of S. A probability distribution Pr assigns a number to each event so that</p>
+<ol><li>Pr{A} ≥ 0 for every event A;</li><li>Pr{S} = 1;</li><li>Pr{A ∪ B} = Pr{A} + Pr{B} whenever A ∩ B = ∅ (for infinite S, countable additivity is required).</li></ol>
+<p>From the axioms: Pr{∅} = 0, Pr{S − A} = 1 − Pr{A}, A ⊆ B implies Pr{A} ≤ Pr{B}, Pr{A ∪ B} = Pr{A} + Pr{B} − Pr{A ∩ B} ≤ Pr{A} + Pr{B}, and the union bound Pr{A<sub>1</sub> ∪ ⋯ ∪ A<sub>m</sub>} ≤ Σ Pr{A<sub>i</sub>}. On a finite S with equally likely outcomes, Pr{A} = |A|/|S|, so the counting rules above become probability rules.</p>
+<p><strong>Conditional probability and Bayes’s theorem.</strong> If Pr{B} &gt; 0, Pr{A | B} = Pr{A ∩ B}/Pr{B}: restrict to B and rescale so that B has probability 1. Since Pr{A ∩ B} = Pr{B}Pr{A | B} = Pr{A}Pr{B | A}, for Pr{B} &gt; 0, Pr{A | B} = Pr{A}Pr{B | A}/Pr{B}, and Pr{B} = Pr{A}Pr{B | A} + Pr{S − A}Pr{B | S − A}. <em>Example.</em> A built-in self-test flags a faulty memory module with probability 9/10 and a sound one with probability 1/20, and 1/40 of modules are faulty. Then Pr{flag} = (1/40)(9/10) + (39/40)(1/20) = 57/800, and Pr{faulty | flag} = (9/400)/(57/800) = 6/19 ≈ 0.32: most flags are false alarms, because sound modules are so much more common.</p>
+<p><strong>Independence.</strong> A and B are independent if Pr{A ∩ B} = Pr{A}Pr{B}; when Pr{B} &gt; 0 this says Pr{A | B} = Pr{A}. Events A<sub>1</sub>, …, A<sub>n</sub> are <em>pairwise independent</em> if every two of them are independent, and <em>mutually independent</em> if every subcollection A<sub>i<sub>1</sub></sub>, …, A<sub>i<sub>k</sub></sub> with 2 ≤ k ≤ n satisfies Pr{A<sub>i<sub>1</sub></sub> ∩ ⋯ ∩ A<sub>i<sub>k</sub></sub>} = Pr{A<sub>i<sub>1</sub></sub>}⋯Pr{A<sub>i<sub>k</sub></sub>}. For three events, mutual independence is the three pair conditions together with the triple condition; neither half implies the other.</p>
+<h3 id="independence">Pairwise versus mutual independence</h3>
+<p>The nine or sixteen cells of the grid are equally likely outcomes, so each event’s probability is its number of cells divided by the grid size. Choose which event to edit, then select cells (click, or Tab to a cell and press Enter or Space) to add or remove them. The default preset is pairwise independent but not mutually independent: each pair meets in exactly one cell, but so do all three.</p>
+<div class="controls"><div><label for="ind-preset">Preset</label><select id="ind-preset"><option value="mod-3" selected>3 × 3: row 1, column 1, row + column ≡ 2 (mod 3)</option><option value="mutual">4 × 4: rows 1–2, columns 1–2, odd rows</option><option value="triple-only">4 × 4: the triple product holds, a pair fails</option></select></div><div><label for="ind-event">Event to edit</label><select id="ind-event"><option value="A" selected>A</option><option value="B">B</option><option value="C">C</option></select></div></div>
+<div class="actions"><button type="button" id="ind-clear">Clear this event</button><button type="button" id="ind-reset">Reset</button></div>
+<figure class="figure"><svg id="ind-figure" viewBox="0 0 360 360" role="group" aria-labelledby="ind-figure-title"><title id="ind-figure-title">Grid of equally likely outcomes; each cell lists the events that contain it</title></svg><figcaption>Each cell lists the events that contain it; cells of the event being edited are shaded.</figcaption></figure>
+<dl class="stats"><div><dt>Probabilities</dt><dd id="ind-probs"></dd></div><div><dt>Triple</dt><dd id="ind-triple"></dd></div></dl>
+<div class="scroll"><table id="ind-table"><caption class="fine">Pair conditions, exact</caption><thead><tr><th scope="col">Pair</th><th scope="col">Pr{both}</th><th scope="col">Product</th><th scope="col">Independent?</th></tr></thead><tbody id="ind-rows"></tbody></table></div>
+<p class="status" id="ind-verdict" role="status"></p>
+<p>Pairwise independence is still useful: Var[X<sub>1</sub> + ⋯ + X<sub>n</sub>] = Σ Var[X<sub>i</sub>] needs only that the X<sub>i</sub> be pairwise independent (the cross terms are covariances of pairs), which is why pairwise-independent constructions appear in randomized algorithms that use few random bits.</p>
+</section>
+
+<section class="panel" id="random-variables"><h2>Discrete random variables, expectation and variance — App. C.3</h2>
+<p>A discrete random variable is a function X from a finite or countably infinite sample space to the reals; its distribution is x ↦ Pr{X = x}. Its expectation is E[X] = Σ<sub>x</sub> x·Pr{X = x}, defined when the sum converges absolutely, which is automatic on a finite space.</p>
+<ul><li><strong>Linearity.</strong> E[aX + bY] = aE[X] + bE[Y] for any random variables X and Y with expectations and any constants a and b. The proof regroups Σ<sub>s</sub>(aX(s) + bY(s))Pr{s}; no independence is needed.</li><li><strong>Products.</strong> If X and Y are independent, E[XY] = E[X]E[Y]. Without independence this can fail.</li><li><strong>Variance.</strong> Var[X] = E[(X − E[X])<sup>2</sup>] = E[X<sup>2</sup>] − E<sup>2</sup>[X], and Var[aX] = a<sup>2</sup>Var[X]. If X and Y are independent, Var[X + Y] = Var[X] + Var[Y].</li><li><strong>Markov’s inequality.</strong> For X ≥ 0 and t &gt; 0, Pr{X ≥ t} ≤ E[X]/t.</li></ul>
+<p><em>Example.</em> Choose a 2-element subset of {1, 2, 3, 4, 5} uniformly at random and let X be its larger element. Of the C(5, 2) = 10 subsets, j − 1 have largest element j, so Pr{X = j} = (j − 1)/10 for j = 2, …, 5. Then E[X] = (2·1 + 3·2 + 4·3 + 5·4)/10 = 4, E[X<sup>2</sup>] = (4·1 + 9·2 + 16·3 + 25·4)/10 = 17, and Var[X] = 17 − 4<sup>2</sup> = 1.</p>
+</section>
+
+<section class="panel" id="indicators"><h2>Indicator random variables and linearity — §5.2</h2>
+<p>For an event A, the indicator random variable I{A} is 1 if A occurs and 0 otherwise. <strong>Lemma 5.1</strong> (CLRS 3e): E[I{A}] = 1·Pr{A} + 0·Pr{S − A} = Pr{A}. The method: write the quantity of interest as a sum X = X<sub>1</sub> + ⋯ + X<sub>n</sub> of indicators, find each Pr{X<sub>i</sub> = 1} separately, and add. Linearity makes the dependence among the X<sub>i</sub> irrelevant for the mean, though it matters for the variance.</p>
+<ul><li><strong>Fixed points.</strong> For a uniformly random permutation π of 1, …, n, let X<sub>i</sub> = I{π(i) = i}. Each value is equally likely at position i, so E[X<sub>i</sub>] = 1/n and the expected number of fixed points is n·(1/n) = 1 for every n ≥ 1. The X<sub>i</sub> are dependent: Pr{X<sub>1</sub> = X<sub>2</sub> = 1} = 1/(n(n − 1)), not 1/n<sup>2</sup>. Working out the covariances gives Var = 1 for every n ≥ 2.</li><li><strong>New best so far.</strong> Let Y<sub>i</sub> = I{π(i) &gt; π(j) for all j &lt; i}, a left-to-right maximum. The largest of the first i values is equally likely to sit at any of those i positions, so E[Y<sub>i</sub>] = 1/i and the expected number of left-to-right maxima is H<sub>n</sub>. These indicators happen to be mutually independent, so their variances add: Var = Σ (1/i)(1 − 1/i) = H<sub>n</sub> − Σ 1/i<sup>2</sup>.</li></ul>
+<h3>Linearity-of-expectation lab</h3>
+<p>The lab draws uniformly random permutations with a seeded generator (the same seed always gives the same draws), tallies the count, and compares it with the exact distribution and with each indicator’s probability.</p>
+<div class="controls"><div><label for="lab-stat">Count</label><select id="lab-stat"><option value="fixed" selected>Fixed points</option><option value="records">New best so far (left-to-right maxima)</option></select></div><div><label for="lab-n">n (items)</label><input id="lab-n" type="number" min="2" max="12" value="8"></div><div><label for="lab-trials">Permutations drawn</label><input id="lab-trials" type="number" min="10" max="20000" step="10" value="2000"></div><div><label for="lab-seed">Seed</label><input id="lab-seed" type="number" min="1" max="2147483647" value="4177"></div></div>
+<div class="actions"><button type="button" id="lab-run">Draw again with the next seed</button><button type="button" id="lab-reset">Reset</button></div>
+<dl class="stats"><div><dt>Exact expectation</dt><dd id="lab-exact"></dd></div><div><dt>Exact variance</dt><dd id="lab-var"></dd></div><div><dt>Sample mean</dt><dd id="lab-mean"></dd></div></dl>
+<p class="status" id="lab-status" role="status"></p>
+<figure class="figure"><svg id="lab-figure" viewBox="0 0 640 280" role="img" aria-labelledby="lab-figure-title"><title id="lab-figure-title">Histogram of the simulated count with the exact probabilities marked</title></svg><figcaption>Bars: fraction of the drawn permutations with each count. Dots: the exact probabilities, from derangement numbers (fixed points) or Stirling numbers of the first kind (left-to-right maxima).</figcaption></figure>
+<p class="listing" id="lab-sample"></p>
+<div class="scroll"><table id="lab-table"><caption class="fine">The indicator decomposition: each position’s exact probability and observed frequency</caption><thead><tr><th scope="col">Position i</th><th scope="col">Pr{X<sub>i</sub> = 1}</th><th scope="col">Observed</th></tr></thead><tbody id="lab-rows"></tbody></table></div>
+</section>
+
+<section class="panel" id="running-best"><h2>Expected updates of a running best — §5.2</h2>
+<p>A logger scans n distinct sensor readings and keeps the largest seen so far in a register. Reading a value costs c<sub>r</sub>; every time a reading beats the stored best, the register is rewritten at cost c<sub>w</sub> (the first reading always writes). The total cost is n·c<sub>r</sub> + m·c<sub>w</sub>, where m is the number of rewrites. This is the cost structure of the hiring problem in CLRS 3e §5.1–5.2, in a different setting.</p>
+<ol><li><strong>Worst and best case.</strong> Readings in increasing order force m = n; a largest reading that arrives first gives m = 1. A deterministic bound is therefore n(c<sub>r</sub> + c<sub>w</sub>).</li><li><strong>Random order.</strong> If the readings arrive in uniformly random order, m is the number of left-to-right maxima. With Y<sub>i</sub> = I{reading i is a new best}, Pr{Y<sub>i</sub> = 1} = 1/i by the symmetry argument above, so E[m] = Σ<sub>i=1</sub><sup>n</sup> 1/i = H<sub>n</sub>.</li><li><strong>Size of H<sub>n</sub>.</strong> Comparing the sum with ∫ dx/x gives ln(n + 1) ≤ H<sub>n</sub> ≤ ln n + 1, so the expected cost is n·c<sub>r</sub> + c<sub>w</sub>(ln n + O(1)).</li><li><strong>Numbers.</strong> With n = 12, c<sub>r</sub> = 1 and c<sub>w</sub> = 20: H<sub>12</sub> = 86021/27720 ≈ 3.103, so the expected cost is 12 + 20·H<sub>12</sub> = 102653/1386 ≈ 74.06, against a worst case of 12·21 = 252.</li></ol>
+<p>The randomness here is in the input order. If the order cannot be trusted, the algorithm can shuffle the readings first (RANDOMIZE-IN-PLACE, CLRS 3e §5.3); the same bound then holds in expectation for every input. The same indicator method, with Pr{z<sub>i</sub> is compared with z<sub>j</sub>} = 2/(j − i + 1), gives the O(n lg n) expected comparison count of <a href="./foundations.html#randomized-quick">randomized quicksort on the foundations page</a>.</p>
+</section>
+
+<section class="panel" id="mistakes"><h2>Common mistakes</h2>
+<ul><li><strong>“Linearity needs independence.”</strong> It does not: the fixed-point indicators are dependent and still add to expectation 1. Independence is needed for E[XY] = E[X]E[Y] and for adding variances.</li><li><strong>“Pairwise independent means independent.”</strong> For three or more events it does not; the default grid above is a counterexample, and so is the “triple-only” preset in the other direction.</li><li><strong>Confusing Pr{A | B} with Pr{B | A}.</strong> In the self-test example Pr{flag | faulty} = 9/10 but Pr{faulty | flag} = 6/19.</li><li><strong>Order versus repetition.</strong> Ask both questions separately: the four answers n<sup>k</sup>, n!/(n − k)!, C(n, k) and C(n + k − 1, k) differ even for small n and k.</li><li><strong>Expected versus worst case.</strong> H<sub>n</sub> rewrites is an average over orders; one bad order still costs n rewrites unless the algorithm randomizes it.</li></ul>
+</section>
+
+<section class="panel" id="practice"><h2>Practice: counts, probabilities and expectations</h2>
+<p>Independent practice with original numbers. Every answer is an exact rational computed by this page’s engine; type an integer, a fraction such as 7/12, or a decimal.</p>
+<div class="controls"><div><label for="practice-topic">Topic</label><select id="practice-topic"><option value="any" selected>Any</option><option value="counting">Counting</option><option value="probability">Probability</option><option value="expectation">Indicators and expectation</option></select></div><div><label for="practice-seed">Problem number</label><input id="practice-seed" type="number" min="1" max="2147483647" value="1"></div></div>
+<div class="actions"><button type="button" id="practice-new">New problem</button><button type="button" id="practice-reset">Reset</button></div>
+<p class="status" id="practice-prompt"></p>
+<div class="answer-row"><label for="practice-answer">Your answer</label><input id="practice-answer" type="text" inputmode="text" autocomplete="off"></div>
+<div class="actions"><button type="button" id="practice-check">Check</button><button type="button" id="practice-show">Show solution</button></div>
+<p class="status" id="practice-feedback" role="status"></p>
+<p id="practice-solution" hidden></p>
+</section>
+
+<section class="panel" id="sources"><h2>Source and scope</h2>
+<p>Textbook: CLRS 3e App. C.1 (counting), App. C.2 (probability), App. C.3 (discrete random variables) and Ch. 5, §5.2 (indicator random variables), with the hiring-problem cost model of §5.1. Section numbers are those of the 3rd edition. The examples, presets, figures and practice problems on this page are original.</p>
+<p><strong>Free references</strong> (further reading, linked only): <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/" rel="noopener noreferrer">Lehman, Leighton and Meyer, Mathematics for Computer Science (MIT OpenCourseWare 6.042J)</a>, the parts on counting, discrete probability, random variables and expectation.</p>
+<p><strong>General background (Math Concepts):</strong> <a href="https://rhhanson-umd.github.io/math/combinatorics/" rel="noopener noreferrer">Combinatorics</a>, <a href="https://rhhanson-umd.github.io/math/binomial-theorem/" rel="noopener noreferrer">The binomial theorem</a>, <a href="https://rhhanson-umd.github.io/math/probability-axioms/" rel="noopener noreferrer">Probability axioms</a>, <a href="https://rhhanson-umd.github.io/math/conditional-probability/" rel="noopener noreferrer">Conditional probability</a>, <a href="https://rhhanson-umd.github.io/math/expectation/" rel="noopener noreferrer">Expectation</a> and <a href="https://rhhanson-umd.github.io/math/indicator-random-variables/" rel="noopener noreferrer">Indicator random variables</a>, general reference pages on the portal.</p>
+</section>
+<!-- lesson-sequence --><nav class="lesson-sequence" aria-label="Lesson sequence"><span>Builds on: <a href="./foundations.html" rel="prev">Foundations and recurrences</a></span><span>Next: <a href="./heapsort.html" rel="next">Heaps and heapsort</a></span></nav><!-- /lesson-sequence -->
+</main><footer><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">RHH<span>.</span></span><span>Independent educational project.<br>Not an official University of Maryland website.</span></div><div class="footer-links"><a href="../">ENEE 641</a><a href="https://rhhanson-umd.github.io/">All courses</a><a href="../resources.html">References</a><a href="https://github.com/RHHanson-UMD/ENEE-641">GitHub</a><a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/blob/main/docs/RIGHTS.md" rel="noopener noreferrer">Rights &amp; takedown</a></div></div></footer><script type="module">import{SYMBOLS,countSelections,listSelections,binomialBounds,binomRow,COUNT_LIMITS,simulate,LAB_LIMITS,fmtQ,toNumber,INDEPENDENCE_PRESETS,analyzeEvents,verdict,cell,practiceProblem,gradeAnswer}from'./probability-engine.js';
+const $=id=>document.getElementById(id),S=SYMBOLS,num=(id,lo,hi)=>{const v=Number($(id).value);if(!Number.isInteger(v)||v<lo||v>hi)throw new RangeError(`${$(id).labels?.[0]?.textContent??id}: enter an integer from ${lo} to ${hi}.`);return v;};
+const approx=q=>q.q===1n?fmtQ(q):fmtQ(q)+' ≈ '+toNumber(q).toFixed(4);
+const r1=x=>x<1e6?x.toFixed(1):x.toExponential(2);
+const svgText=(x,y,t,cls='fig-text',anchor='middle')=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${t}</text>`;
+const keepTitle=(svg,body)=>{const t=svg.querySelector('title');svg.innerHTML=(t?t.outerHTML:'')+body;};
+
+// ---- counting explorer ----
+const COUNT_DEFAULT={n:6,k:3,order:'unordered',rep:'no'};
+function drawCount(n,k){
+ const W=640,H=300,L=46,R=16,T=14,B=34,row=binomRow(n),lg=x=>Math.log10(Math.max(x,1));
+ const lower=j=>(n/j)**j,upper=j=>(Math.E*n/j)**j;
+ let top=1;for(let j=0;j<=n;j++){top=Math.max(top,lg(Number(row[j])));if(j)top=Math.max(top,lg(upper(j)));}
+ top=Math.ceil(top);const x=j=>L+(j+0.5)*(W-L-R)/(n+1),y=v=>H-B-(v/top)*(H-T-B),bw=Math.max(2,(W-L-R)/(n+1)*0.7);
+ let s=`<line class="fig-axis" x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}"/><line class="fig-axis" x1="${L}" y1="${T}" x2="${L}" y2="${H-B}"/>`;
+ const sup=d=>[...String(d)].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''),step=Math.max(1,Math.ceil(top/6));for(let e=0;e<=top;e+=step)s+=svgText(L-6,y(e)+4,'10'+sup(e),'fig-text','end');
+ for(let j=0;j<=n;j++){const v=lg(Number(row[j])),h=Math.max(1.5,y(0)-y(v));s+=`<rect class="${j===k?'fig-hl':'fig-bar'}" x="${x(j)-bw/2}" y="${y(0)-h}" width="${bw}" height="${h}"/>`;if(n<=16||j%2===0)s+=svgText(x(j),H-B+16,String(j));}
+ const line=f=>Array.from({length:n},(_,i)=>i+1).map(j=>`${x(j).toFixed(1)},${y(lg(f(j))).toFixed(1)}`).join(' ');
+ s+=`<polyline class="fig-lower" points="${line(lower)}"/><polyline class="fig-upper" points="${line(upper)}"/>`;
+ s+=svgText((L+W-R)/2,H-4,'j');keepTitle($('count-figure'),s);
+}
+function updateCount(){
+ try{
+  const n=num('count-n',1,COUNT_LIMITS.nMax),k=num('count-k',0,COUNT_LIMITS.kMax),ordered=$('count-order').value==='ordered',rep=$('count-rep').value==='yes';
+  const c=countSelections(n,k,ordered,rep),list=listSelections(n,k,ordered,rep,12);
+  $('count-model').textContent=`${c.name}: ${c.formula}`;$('count-value').textContent=String(c.count);
+  if(k>=1&&k<=n){const b=binomialBounds(n,k);$('count-bounds').textContent=`${r1(b.lower)} ≤ ${b.value} ≤ ${r1(b.middle)} ≤ ${r1(b.upper)}`;}else $('count-bounds').textContent='needs 1 ≤ k ≤ n';
+  $('count-status').textContent=c.count===0n?`No selections: without repetition at most n = ${n} items can be chosen.`:`n = ${n}, k = ${k}: ${c.count} ${c.name}.`;
+  $('count-list').textContent=list.length?(c.count>BigInt(list.length)?`First ${list.length} in lexicographic order: `:'All of them: ')+list.join('  ')+(c.count>BigInt(list.length)?'  …':''):'';
+  drawCount(n,Math.min(k,n));
+ }catch(e){$('count-status').textContent=e.message;}
+}
+for(const id of ['count-n','count-k','count-order','count-rep'])$(id).addEventListener('input',updateCount),$(id).addEventListener('change',updateCount);
+$('count-reset').addEventListener('click',()=>{$('count-n').value=COUNT_DEFAULT.n;$('count-k').value=COUNT_DEFAULT.k;$('count-order').value=COUNT_DEFAULT.order;$('count-rep').value=COUNT_DEFAULT.rep;updateCount();});
+updateCount();
+
+// ---- independence checker ----
+const IND_DEFAULT='mod-3';let ind={m:3,events:{A:[],B:[],C:[]}};
+function loadPreset(key){const p=INDEPENDENCE_PRESETS[key];ind={m:p.m,events:{A:[...p.events.A],B:[...p.events.B],C:[...p.events.C]}};}
+function drawGrid(){
+ const m=ind.m,size=300,o=40,c=size/m,edit=$('ind-event').value;let s='';
+ for(let i=1;i<=m;i++){s+=svgText(o+(i-0.5)*c,o-12,'column '+i,'fig-head');s+=svgText(o-8,o+(i-0.5)*c+4,String(i),'fig-head','end');}
+ for(let r=0;r<m;r++)for(let col=0;col<m;col++){
+  const id=cell(m,r,col),inn=['A','B','C'].filter(e=>ind.events[e].includes(id)),on=ind.events[edit].includes(id);
+  s+=`<g tabindex="0" role="button" aria-pressed="${on}" aria-label="Row ${r+1}, column ${col+1}: ${inn.length?'in '+inn.join(', '):'in no event'}" data-cell="${id}"><rect class="fig-cell${on?' on':''}" x="${o+col*c+3}" y="${o+r*c+3}" width="${c-6}" height="${c-6}" rx="8"/>${svgText(o+(col+0.5)*c,o+(r+0.5)*c+5,inn.join(' ')||'·','fig-cell-label')}</g>`;
+ }
+ keepTitle($('ind-figure'),s);
+}
+function updateInd(){
+ const a=analyzeEvents(ind.m,ind.events);
+ $('ind-probs').textContent=['A','B','C'].map(e=>`${S.Pr}{${e}} = ${fmtQ(a.p[e])}`).join(', ');
+ $('ind-triple').textContent=`${S.Pr}{A ∩ B ∩ C} = ${fmtQ(a.triple.joint)}; product ${fmtQ(a.triple.product)}`;
+ $('ind-rows').innerHTML=a.pairs.map(x=>`<tr><td>${x.pair[0]}, ${x.pair[1]}</td><td>${fmtQ(x.joint)}</td><td>${fmtQ(x.product)}</td><td>${x.independent?'yes':'no'}</td></tr>`).join('');
+ $('ind-verdict').textContent=verdict(a);drawGrid();
+}
+function toggleCell(id){const e=$('ind-event').value,list=ind.events[e],i=list.indexOf(id);if(i>=0)list.splice(i,1);else list.push(id);updateInd();const g=$('ind-figure').querySelector(`[data-cell="${id}"]`);if(g&&g.focus)g.focus();}
+$('ind-figure').addEventListener('click',ev=>{const g=ev.target.closest?.('[data-cell]');if(g)toggleCell(Number(g.getAttribute('data-cell')));});
+$('ind-figure').addEventListener('keydown',ev=>{const g=ev.target.closest?.('[data-cell]');if(g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();toggleCell(Number(g.getAttribute('data-cell')));}});
+$('ind-preset').addEventListener('change',()=>{loadPreset($('ind-preset').value);updateInd();});
+$('ind-event').addEventListener('change',drawGrid);
+$('ind-clear').addEventListener('click',()=>{ind.events[$('ind-event').value]=[];updateInd();});
+$('ind-reset').addEventListener('click',()=>{$('ind-preset').value=IND_DEFAULT;$('ind-event').value='A';loadPreset(IND_DEFAULT);updateInd();});
+loadPreset(IND_DEFAULT);updateInd();
+
+// ---- linearity lab ----
+const LAB_DEFAULT={stat:'fixed',n:8,trials:2000,seed:4177};
+function drawLab(r){
+ const W=640,H=280,L=46,R=16,T=14,B=34,n=r.n,freq=r.hist.map(h=>h/r.trials),exact=r.dist.map(toNumber);
+ const top=Math.max(0.05,...freq,...exact)*1.1,x=j=>L+(j+0.5)*(W-L-R)/(n+1),y=v=>H-B-(v/top)*(H-T-B),bw=(W-L-R)/(n+1)*0.7;
+ let s=`<line class="fig-axis" x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}"/><line class="fig-axis" x1="${L}" y1="${T}" x2="${L}" y2="${H-B}"/>`;
+ for(let t=0;t<=4;t++){const v=top*t/4;s+=svgText(L-6,y(v)+4,v.toFixed(2),'fig-text','end');}
+ for(let j=0;j<=n;j++){s+=`<rect class="fig-bar" x="${x(j)-bw/2}" y="${y(freq[j])}" width="${bw}" height="${y(0)-y(freq[j])}"/><circle class="fig-dot" cx="${x(j)}" cy="${y(exact[j])}" r="4"/>`+svgText(x(j),H-B+16,String(j));}
+ s+=svgText((L+W-R)/2,H-4,'value of the count');keepTitle($('lab-figure'),s);
+}
+function updateLab(){
+ try{
+  const stat=$('lab-stat').value,n=num('lab-n',LAB_LIMITS.nMin,LAB_LIMITS.nMax),trials=num('lab-trials',LAB_LIMITS.trialsMin,LAB_LIMITS.trialsMax),seed=num('lab-seed',1,2147483647);
+  const r=simulate(stat,n,trials,seed);
+  $('lab-exact').textContent=approx(r.mean);$('lab-var').textContent=approx(r.variance);$('lab-mean').textContent=r.sampleMean.toFixed(4);
+  $('lab-status').textContent=`${trials} permutations of ${n} items, seed ${seed}: the sample mean of the ${stat==='fixed'?'fixed-point count':'number of new bests'} is ${r.sampleMean.toFixed(4)}; the exact expectation is ${stat==='fixed'?'1':S.H+'_'+n+' = '+fmtQ(r.mean)}.`;
+  $('lab-sample').textContent=`First permutation drawn: ${r.sample.perm.join(' ')}; its indicators X_1 … X_${n}: ${r.sample.ind.join(' ')} (sum ${r.sample.ind.reduce((a,b)=>a+b,0)}).`;
+  $('lab-rows').innerHTML=r.probs.map((p,i)=>`<tr><td>${i+1}</td><td>${fmtQ(p)}</td><td>${(r.hits[i]/trials).toFixed(3)}</td></tr>`).join('');
+  drawLab(r);
+ }catch(e){$('lab-status').textContent=e.message;}
+}
+for(const id of ['lab-stat','lab-n','lab-trials','lab-seed'])$(id).addEventListener('change',updateLab);
+$('lab-run').addEventListener('click',()=>{const s=Number($('lab-seed').value);$('lab-seed').value=Number.isInteger(s)&&s>=1&&s<2147483647?s+1:1;updateLab();});
+$('lab-reset').addEventListener('click',()=>{for(const [k,v] of Object.entries(LAB_DEFAULT))$('lab-'+k).value=v;updateLab();});
+updateLab();
+
+// ---- practice ----
+let problem=null;
+function showProblem(){
+ try{
+  const seed=num('practice-seed',1,2147483647);problem=practiceProblem(seed,$('practice-topic').value);
+  $('practice-prompt').textContent=`Problem ${seed}: ${problem.prompt}`;$('practice-answer').value='';$('practice-feedback').textContent='';
+  $('practice-solution').hidden=true;$('practice-solution').textContent=`Answer: ${fmtQ(problem.answer)}. ${problem.explain}`;
+ }catch(e){problem=null;$('practice-prompt').textContent=e.message;}
+}
+$('practice-topic').addEventListener('change',showProblem);$('practice-seed').addEventListener('change',showProblem);
+$('practice-new').addEventListener('click',()=>{const s=Number($('practice-seed').value);$('practice-seed').value=Number.isInteger(s)&&s>=1&&s<2147483647?s+1:1;showProblem();});
+$('practice-reset').addEventListener('click',()=>{$('practice-topic').value='any';$('practice-seed').value=1;showProblem();});
+$('practice-check').addEventListener('click',()=>{if(problem)$('practice-feedback').textContent=gradeAnswer(problem,$('practice-answer').value).message;});
+$('practice-answer').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&problem)$('practice-feedback').textContent=gradeAnswer(problem,$('practice-answer').value).message;});
+$('practice-show').addEventListener('click',()=>{if(problem)$('practice-solution').hidden=false;});
+showProblem();
+</script></body></html>

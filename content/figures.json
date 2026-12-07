@@ -210,6 +210,36 @@
         "date": "2026-12-06",
         "by": "Claude Code inventory; owner confirmation pending"
       }
+    },
+    {
+      "figure_id": "visualizations-probability-html-svg-id-count-figure",
+      "page": "visualizations/probability.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/probability.html; site/visualizations/probability-engine.js",
+      "reviewed": {
+        "date": "2026-12-07",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-probability-html-svg-id-ind-figure",
+      "page": "visualizations/probability.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/probability.html; site/visualizations/probability-engine.js",
+      "reviewed": {
+        "date": "2026-12-07",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
+    },
+    {
+      "figure_id": "visualizations-probability-html-svg-id-lab-figure",
+      "page": "visualizations/probability.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/probability.html; site/visualizations/probability-engine.js",
+      "reviewed": {
+        "date": "2026-12-07",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
     }
   ]
 }

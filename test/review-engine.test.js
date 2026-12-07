@@ -202,3 +202,19 @@ test('mastery checklist: unique ids, every topic covered, and lesson links exist
  for(const m of MASTERY)assert.match(m.text,/^I can [a-z]/);
  for(const x of ITEMS)if(x.page)assert.ok(existsSync(new URL('../site/'+x.page,import.meta.url)),x.id+' '+x.page);
 });
+
+test('probability: indicator expectations, counts and Bayes checked by enumeration',()=>{
+ // C1: enumerate all 7! permutations; average the fixed points and the left-to-right maxima as exact fractions.
+ let fixed=0,maxima=0,count=0;
+ for(const p of perms([1,2,3,4,5,6,7])){count++;fixed+=p.filter((v,i)=>v===i+1).length;let best=0;for(const v of p)if(v>best){best=v;maxima++;}}
+ const g=(a,b)=>b?g(b,a%b):a,frac=(a,b)=>{const d=g(a,b);return b/d===1?String(a/d):`${a/d}/${b/d}`;};
+ assert.deepEqual(item('C1').answer,{fixedPoints:frac(fixed,count),leftToRightMaxima:frac(maxima,count)});
+ assert.equal(item('C1').answer.leftToRightMaxima,'363/140');
+ // C2: list the selections of 3 from 10 directly.
+ let strings=0,permutations=0;const sets=new Set(),multisets=new Set();
+ for(let a=0;a<10;a++)for(let b=0;b<10;b++)for(let c=0;c<10;c++){strings++;if(a!==b&&b!==c&&a!==c){permutations++;sets.add([a,b,c].sort().join());}multisets.add([a,b,c].sort().join());}
+ assert.deepEqual(item('C2').answer,{strings,permutations,combinations:sets.size,multisets:multisets.size});
+ // C4: Bayes over 5000 equally weighted parts (1/50, 19/20 and 1/25 are all multiples of 1/5000).
+ const defective=100,flagD=defective*19/20,flagG=(5000-defective)/25;
+ assert.equal(item('C4').answer.answer,frac(flagD,flagD+flagG));assert.equal(item('C4').answer.flagged,frac(flagD+flagG,5000));
+});
