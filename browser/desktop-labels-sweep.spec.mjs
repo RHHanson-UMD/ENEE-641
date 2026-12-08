@@ -14,6 +14,7 @@ const TOL=0,MIN=10;
 // Figures that must scale down to fit their column at 1280 px, where 10 px is not reachable without breaking the
 // layout. Key: 'page figure' (the figure as named in failure messages). Each entry gives its reason and rendered size.
 const SHRINK_TO_FIT={
+ // None today: every figure reaches 10 px at 1280 px.
 };
 const ROOT=fileURLToPath(new URL('../site/',import.meta.url));
 const posix=p=>p.split(sep).join('/');
@@ -121,10 +122,3 @@ for(const file of PAGES){
  });
 }
 
-// TEMPORARY report (removed in a later commit): smallest label per page at 1280 px, in one line.
-test('REPORT',async({page})=>{
- test.setTimeout(840_000);
- const lines=[];
- for(const file of PAGES){const r=await sweep(page,file);lines.push(`${file} ${r.min.toFixed(1)}`);}
- expect('REPORT '+lines.join(' ;; ')).toBe('');
-});
