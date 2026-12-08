@@ -8,7 +8,7 @@ import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {join,dirname,relative,resolve,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const TOL=0.5;
+const TOL=0;
 const ROOT=fileURLToPath(new URL('../site/',import.meta.url));
 const posix=p=>p.split(sep).join('/');
 
