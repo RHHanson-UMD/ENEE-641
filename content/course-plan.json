@@ -452,7 +452,8 @@
             "https://jeffe.cs.illinois.edu/teaching/algorithms/",
             "https://en.wikipedia.org/wiki/Clique_problem",
             "https://en.wikipedia.org/wiki/Vertex_cover",
-            "https://en.wikipedia.org/wiki/Subset_sum_problem"
+            "https://en.wikipedia.org/wiki/Subset_sum_problem",
+            "https://en.wikipedia.org/wiki/Travelling_salesman_problem"
           ],
           "status": "lesson",
           "pages": [
