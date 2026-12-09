@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
-import {TOPIC_GROUPS,SEQUENCE} from '../site/visualizations/course-sequence.js';import {buildCourse} from '../scripts/build-sequence.mjs';import {walk,plain} from '../scripts/navigation.mjs';import {sourceGroups} from '../scripts/build-resources.mjs';import {MASTERY} from '../site/reviews/review-engine.js';
+import {COURSE} from '../scripts/lib/course-map.mjs';import {buildCourse} from '../scripts/build-sequence.mjs';import {walk,plain} from '../scripts/navigation.mjs';import {sourceGroups} from '../scripts/build-resources.mjs';import {MASTERY} from '../site/reviews/review-engine.js';
 const root=fileURLToPath(new URL('../site/',import.meta.url));const files=new Map(walk(root).filter(f=>f.endsWith('.html')).map(f=>[path.relative(root,f).split(path.sep).join('/'),fs.readFileSync(f,'utf8')]));const registry=JSON.parse(fs.readFileSync(new URL('../content/open-sources.json',import.meta.url),'utf8'));
 const attrs=s=>Object.fromEntries([...s.matchAll(/([\w-]+)="([^"]*)"/g)].map(m=>[m[1],m[2]]));
 function resolve(from,href){const u=new URL(href,'https://site.test/'+from);if(u.origin!=='https://site.test')return null;let name=decodeURIComponent(u.pathname.slice(1));if(name.endsWith('/'))name+='index.html';return {name,hash:decodeURIComponent(u.hash.slice(1))};}
@@ -18,8 +18,11 @@ test('every internal HTML file, fragment and local asset link resolves',()=>{
  }}
 });
 test('study guide follows all Topics titles and areas, with working topic tools',()=>{
- const guide=files.get('study-guide.html'),index=files.get('index.html');const titles=[...guide.matchAll(/data-study-topic="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(titles,TOPIC_GROUPS.flatMap(g=>g.topics.map(t=>t.id)));
- let position=0;for(const g of TOPIC_GROUPS){position=index.indexOf(g.title,position);assert.ok(position>=0,g.title);for(const t of g.topics){const row=guide.match(new RegExp(`<li data-study-topic="${t.id}">([^]*?)<\\/li>`))[1];assert.ok(row.includes(`<h3>${t.title}</h3>`));assert.ok(row.includes(`href="${t.href}"`));assert.ok(row.includes(`href="reference.html#${t.id}"`));assert.ok(row.includes(`href="mastery.html#${t.id}"`));}}
+ const guide=files.get('study-guide.html'),index=files.get('index.html');const titles=[...guide.matchAll(/data-study-topic="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(titles,COURSE.PARTS.flatMap(g=>g.topics.map(t=>t.id)));
+ let position=0;for(const g of COURSE.PARTS){position=index.indexOf(g.title,position);assert.ok(position>=0,g.title);for(const t of g.topics){const outline=t.status==='outline';const row=guide.match(new RegExp(`<li data-study-topic="${t.id}"${outline?' data-outline':''}>([^]*?)<\\/li>`))[1];assert.ok(row.includes(`<h3>${t.title}</h3>`));assert.ok(row.includes(`href="${t.href}"`));assert.ok(row.includes(`href="reference.html#${t.id}"`));
+  // An outline topic links its outline page and its reference entry; it has no lesson, practice or mastery checks.
+  if(outline){assert.ok(row.includes(`<a href="${t.href}">Outline</a>`),t.id);assert.ok(t.href.startsWith('topics/'),t.id);assert.doesNotMatch(row,/mastery\.html|review\.html|>Lesson</,t.id);}else assert.ok(row.includes(`href="mastery.html#${t.id}"`));}}
+ assert.equal(COURSE.PARTS.flatMap(g=>g.topics).filter(t=>t.status==='outline').length,5,'five outline topics');
  for(const page of ['exam-1.html','exam-2.html','exam-2-practice.html'])assert.equal((guide.match(new RegExp('href="reviews/'+page+'"','g'))||[]).length,1);
 });
 test('existing mastery items and storage identity survive the split; old fragments have destinations',()=>{
@@ -35,7 +38,7 @@ test('resources cover sources from all HTML pages and reject missing licence ent
 });
 
 test('topic config edits update the index and study guide together',()=>{
- const topic=TOPIC_GROUPS[0].topics[0],old=topic.title;try{topic.title='A changed topic label';const changed=buildCourse(files,registry);assert.ok(changed.get('index.html').includes('<h3>A changed topic label</h3>'));assert.ok(changed.get('study-guide.html').includes('<h3>A changed topic label</h3>'));}finally{topic.title=old;}
+ const topic=COURSE.PARTS[0].topics[0],old=topic.title;try{topic.title='A changed topic label';const changed=buildCourse(files,registry);assert.ok(changed.get('index.html').includes('<h3>A changed topic label</h3>'));assert.ok(changed.get('study-guide.html').includes('<h3>A changed topic label</h3>'));}finally{topic.title=old;}
 });
 
 test('visible navigation and study-page wording is neutral',()=>{

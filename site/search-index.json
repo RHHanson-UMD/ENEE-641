@@ -9,6 +9,12 @@
       "text": "Objectives and prerequisites · Propositions, connectives and truth tables · Implication and its relatives · Equivalence laws · Tautology, satisfiability and validity · Formula evaluator · Normal forms of this formula · CNF, DNF and satisfiability · The satisfiability question · Predicates, quantifiers and their order · Order of quantifiers · Negating quantified statements · Asymptotic definitions "
     },
     {
+      "title": "Sets, relations and functions",
+      "url": "topics/sets-relations-functions.html",
+      "area": "Part I: Foundations and analysis tools",
+      "text": "Summary · Sources The vocabulary under every later proof: set operations and identities, relations and their properties, equivalence relations and the classes they create, partial orders, and functions that are one-to-one, onto or both."
+    },
+    {
       "title": "Recurrences, sorting and selection",
       "url": "visualizations/foundations.html",
       "area": "Part I: Foundations and analysis tools",
@@ -129,6 +135,18 @@
       "text": "From matrix products to Floyd–Warshall · Distance matrix D⁽ᵏ⁾ · Path query · Directed weighted graph · Current updates · The Floyd–Warshall recurrence All-pairs shortest paths: for every ordered pair of vertices i, j in a directed weighted graph on vertices 1, …, n, find δ(i,j). This page builds up to Floyd–Warshall in three steps: a min-plus matrix product, then repeated squaring, then the Floyd–"
     },
     {
+      "title": "Maximum flow, minimum cut and bipartite matching",
+      "url": "topics/network-flow.html",
+      "area": "Part V: Graph algorithms and amortized analysis",
+      "text": "Summary · Sources Pushing as much as possible through a capacitated network: residual graphs and augmenting paths, why the largest flow equals the smallest cut, and how a maximum bipartite matching is a flow problem in disguise."
+    },
+    {
+      "title": "Linear programming",
+      "url": "topics/linear-programming.html",
+      "area": "Part V: Graph algorithms and amortized analysis",
+      "text": "Summary · Sources Optimizing a linear objective over a region cut out by linear inequalities: standard form, the geometry of vertices, the simplex idea of walking between them, and duality as a certificate of optimality."
+    },
+    {
       "title": "Figure 34.13 — follow the reductions.",
       "url": "visualizations/reductions-map.html",
       "area": "Part VI: Hardness and approximation",
@@ -207,10 +225,22 @@
       "text": "Goals, prerequisites and conventions · After this page you can · Prerequisites · Prefix sums on a balanced binary tree · The doubling scan, and what the tree saves · Packing and other associative operators · Pointer jumping and list ranking · Work efficiency, speed-up and p processors · Misconceptions · Practice · Source and scope This page continues the PRAM and work–depth page. The balanced tree"
     },
     {
+      "title": "String matching",
+      "url": "topics/string-matching.html",
+      "area": "Part VIII: Further topics",
+      "text": "Summary · Sources Finding every place a pattern occurs in a text: the naive scan, rolling-hash fingerprints that compare in constant time, and a prefix function that never moves backwards in the text, with their running times."
+    },
+    {
+      "title": "Computational geometry",
+      "url": "topics/computational-geometry.html",
+      "area": "Part VIII: Further topics",
+      "text": "Summary · Sources Orientation tests with cross products, deciding whether segments intersect, and building a convex hull by sweeping or wrapping, with attention to degenerate cases."
+    },
+    {
       "title": "Study guide",
       "url": "study-guide.html",
       "area": "Study tools",
-      "text": "Part I: Foundations and analysis tools · Logic for algorithms · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Summations and bounds · Probability and indicator random variables · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary search trees · INSERTION & ROTATI"
+      "text": "Part I: Foundations and analysis tools · Logic for algorithms · Sets, relations and functions · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Summations and bounds · Probability and indicator random variables · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary s"
     },
     {
       "title": "Mixed review",
@@ -222,7 +252,7 @@
       "title": "Reference sheet",
       "url": "reference.html",
       "area": "Study tools",
-      "text": "Part I: Foundations and analysis tools · Logic for algorithms · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Summations and bounds · Probability and indicator random variables · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary search trees · INSERTION & ROTATI"
+      "text": "Part I: Foundations and analysis tools · Logic for algorithms · Sets, relations and functions · Algorithmic reasoning · Sorting fundamentals · Asymptotic analysis · Quicksort · Recurrences · Order statistics · Summations and bounds · Probability and indicator random variables · Part II: Sorting · Heapsort and heaps · Linear-time sorting · Part III: Hashing and search trees · Hash tables · Binary s"
     },
     {
       "title": "Mastery checks",
@@ -234,7 +264,7 @@
       "title": "Resources",
       "url": "resources.html",
       "area": "Study tools",
-      "text": "Textbooks · Open sources used · Propositional and Predicate Logic for Algorithms | ENEE 641 · Summations: Closed Forms, Bounds and the Integral Test | ENEE 641 · Counting, probability and indicator random variables | ENEE 641 · Red-black tree insertion | ENEE 641 · 2–3 Tree Insertion | ENEE 641 · Balanced Tree Deletion | ENEE 641 · Augmented Search Trees | ENEE 641 · Dynamic Programming Lab | ENEE"
+      "text": "Textbooks · Open sources used · Propositional and Predicate Logic for Algorithms | ENEE 641 · Sets, relations and functions | ENEE 641 Learning Lab · Summations: Closed Forms, Bounds and the Integral Test | ENEE 641 · Counting, probability and indicator random variables | ENEE 641 · Red-black tree insertion | ENEE 641 · 2–3 Tree Insertion | ENEE 641 · Balanced Tree Deletion | ENEE 641 · Augmented "
     }
   ]
 }

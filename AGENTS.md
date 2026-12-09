@@ -29,8 +29,9 @@ For every lesson, the public citation is the CLRS edition plus figure or section
 ## Ordering and citations (owner rule)
 
 - Nothing public carries dates or lecture, lesson or class numbers.
-- Lessons follow how the material builds. `site/visualizations/course-sequence.js` is the single source of the parts and lesson order; run `node scripts/build-sequence.mjs` after changing it.
-- `test/no-dates.test.js` and `test/progression.test.js` enforce this for `site/`.
+- Lessons follow how the material builds. `content/course-plan.json` is the single source of the parts, topics, lesson order and outline topics (index and study-guide card text, CLRS chapter-group names and exam-review links are in `content/course-cards.json`, which has no order of its own); run `npm run build:sequence` (`node scripts/build-sequence.mjs`) after changing either.
+- An outline topic is labelled only "Outline": it has a summary, the CLRS chapter and at least one open source, and a generated page under `site/topics/`. When its lesson is written, set the topic to `lesson` with its page and cards; the outline page becomes a redirect.
+- `test/no-dates.test.js`, `test/plan.test.mjs` and `test/progression.test.js` enforce this for `site/`.
 
 ## Figure provenance
 

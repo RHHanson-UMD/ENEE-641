@@ -97,7 +97,11 @@ page, a missing page and a site served at the wrong base path each fail.
 
 ## Source precedence
 
-Lessons follow the topics and order of the course syllabus. Explanations, examples and figures are original work based on CLRS, 3rd edition, and the open sources listed on each page. Pages cite the CLRS chapter or section plus an open source and carry no dates or lecture numbers; the lesson order is set in `site/visualizations/course-sequence.js`. Independently authored practice is labeled as such.
+Lessons follow the topics and order of the course syllabus. Explanations, examples and figures are original work based on CLRS, 3rd edition, and the open sources listed on each page. Pages cite the CLRS chapter or section plus an open source and carry no dates or lecture numbers; the lesson order is set in `content/course-plan.json`. Independently authored practice is labeled as such.
+
+### Course plan
+
+`content/course-plan.json` is the single source of teaching order, in the course-template plan format (`scripts/lib/plan.mjs`): parts, then topics. A lesson topic is one lesson page under `site/visualizations/`; an outline topic has a summary, the CLRS chapter and at least one registered open source, and a generated page under `site/topics/`, labelled only "Outline". `content/course-cards.json` holds each lesson topic's index and study-guide cards (a page can have several), the CLRS chapter-group names and the exam-review links, keyed by id with no order of its own: in each part a card that names a chapter joins that chapter's group. `site/visualizations/course-sequence.js` keeps only the header navigation. Run `npm run build:sequence` after edits; it writes the index catalog, the Builds on / Next bars, the outline pages, the study guide, reference sheet and mastery checks, Resources and search, and `--check` verifies them all.
 
 ## Figure provenance
 

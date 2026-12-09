@@ -1,0 +1,578 @@
+{
+  "description": "Index and study-guide card text (HTML) for each lesson topic of content/course-plan.json, keyed by topic id, and the CLRS chapter-group names keyed by chapter number. Order comes only from the plan: topics in plan order, and a card that names a chapter joins that chapter group in its part. Cards are listed in the order they appear within their one lesson page.",
+  "chapters": {
+    "1": "Algorithmic reasoning",
+    "2": "Sorting fundamentals",
+    "3": "Asymptotic analysis",
+    "4": "Recurrences",
+    "6": "Heapsort and heaps",
+    "7": "Quicksort",
+    "8": "Linear-time sorting",
+    "9": "Order statistics",
+    "11": "Hash tables",
+    "12": "Binary search trees",
+    "13": "Red-black trees",
+    "14": "Augmented search trees",
+    "15": "Dynamic programming",
+    "16": "Greedy algorithms",
+    "17": "Amortized analysis",
+    "18": "2–3 trees",
+    "22": "Graph traversal",
+    "23": "Minimum spanning trees",
+    "24": "Single-source shortest paths",
+    "25": "All-pairs shortest paths",
+    "34": "NP-completeness",
+    "35": "Approximation algorithms"
+  },
+  "topics": {
+    "logic": {
+      "cards": [
+        {
+          "kicker": "FOUNDATIONS / LOGIC",
+          "title": "Logic for algorithms",
+          "description": "Truth tables, CNF and DNF, satisfiability, quantifiers and their order, negation and the proof patterns behind correctness arguments",
+          "href": "visualizations/logic.html",
+          "button": "Open lesson &rarr;",
+          "id": "logic-for-algorithms"
+        }
+      ]
+    },
+    "foundations": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 1 / STUDY LAB",
+          "title": "Algorithmic reasoning",
+          "description": "Introduction, proof foundations and algorithmic methods",
+          "href": "visualizations/foundations.html#ram",
+          "button": "Open lesson &rarr;",
+          "chapter": 1,
+          "id": "algorithmic-reasoning"
+        },
+        {
+          "kicker": "CHAPTER 2 / STUDY LAB",
+          "title": "Sorting fundamentals",
+          "description": "Merge sort recursion and correctness",
+          "href": "visualizations/foundations.html#merge",
+          "button": "Open lesson &rarr;",
+          "chapter": 2,
+          "id": "sorting-fundamentals"
+        },
+        {
+          "kicker": "CHAPTER 3 / STUDY LAB",
+          "title": "Asymptotic analysis",
+          "description": "Growth of functions and careful complexity bounds",
+          "href": "visualizations/foundations.html#asymptotics",
+          "button": "Open lesson &rarr;",
+          "chapter": 3,
+          "id": "asymptotic-analysis"
+        },
+        {
+          "kicker": "CHAPTER 7 / STUDY LAB",
+          "title": "Quicksort",
+          "description": "Partition invariant and step trace",
+          "href": "visualizations/foundations.html#quick",
+          "button": "Open lesson &rarr;",
+          "chapter": 7,
+          "id": "quicksort"
+        },
+        {
+          "kicker": "CHAPTER 4 / STUDY LAB",
+          "title": "Recurrences",
+          "description": "Recursion tree, work by level and Master Theorem conditions",
+          "href": "visualizations/foundations.html#growth",
+          "button": "Open lesson &rarr;",
+          "chapter": 4,
+          "id": "recurrences"
+        },
+        {
+          "kicker": "CHAPTER 9 / STUDY LAB",
+          "title": "Order statistics",
+          "description": "Deterministic median-of-medians selection",
+          "href": "visualizations/foundations.html#select",
+          "button": "Open lesson &rarr;",
+          "chapter": 9,
+          "id": "order-statistics"
+        }
+      ]
+    },
+    "summations": {
+      "cards": [
+        {
+          "kicker": "APPENDIX A / STUDY LAB",
+          "title": "Summations and bounds",
+          "description": "Closed forms, bounding a sum and the integral test, with computed figures",
+          "href": "visualizations/summations.html",
+          "button": "Open lesson &rarr;",
+          "id": "summations"
+        }
+      ]
+    },
+    "probability": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 5 · APPENDIX C / STUDY LAB",
+          "title": "Probability and indicator random variables",
+          "description": "Counting rules, conditional probability and independence, expectation, and linearity with indicators",
+          "href": "visualizations/probability.html",
+          "button": "Open lesson &rarr;",
+          "id": "probability-and-indicators"
+        }
+      ]
+    },
+    "heapsort": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 6 / STUDY LAB",
+          "title": "Heapsort and heaps",
+          "description": "Max-heap build, heapify, priority queue principles",
+          "href": "visualizations/heapsort.html",
+          "button": "Open lesson &rarr;",
+          "chapter": 6,
+          "id": "heapsort-and-heaps"
+        }
+      ]
+    },
+    "linear-sorting": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 8 / STUDY LAB",
+          "title": "Linear-time sorting",
+          "description": "Counting sort, stable radix sort and bucket sort",
+          "href": "visualizations/linear-sorting.html",
+          "button": "Open lesson &rarr;",
+          "chapter": 8,
+          "id": "linear-time-sorting"
+        }
+      ]
+    },
+    "hashing": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 11 / STUDY LAB",
+          "title": "Hash tables",
+          "description": "Chaining, probing and universal hashing",
+          "href": "visualizations/hashing.html",
+          "button": "Open lesson &rarr;",
+          "chapter": 11,
+          "id": "hash-tables"
+        }
+      ]
+    },
+    "bst": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 12 / STUDY LAB",
+          "title": "Binary search trees",
+          "description": "BST operations, successor deletion and inorder traversal",
+          "href": "visualizations/bst.html",
+          "button": "Open lesson &rarr;",
+          "chapter": 12,
+          "id": "binary-search-trees"
+        }
+      ]
+    },
+    "red-black-tree": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 13 / RED-BLACK TREES",
+          "title": "INSERTION &amp; ROTATIONS",
+          "description": "Inspect recoloring, rotations and red-black invariants.",
+          "href": "visualizations/red-black-tree.html",
+          "button": "Launch explorer &rarr;",
+          "chapter": 13,
+          "id": "insertion-amp-rotations"
+        }
+      ]
+    },
+    "two-three-tree": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 18 / 2&ndash;3 TREES",
+          "title": "INSERTION &amp; SPLITS",
+          "description": "Insert keys and follow promotions while verifying balance.",
+          "href": "visualizations/two-three-tree.html",
+          "button": "Launch explorer &rarr;",
+          "chapter": 18,
+          "id": "insertion-amp-splits"
+        }
+      ]
+    },
+    "balanced-deletion": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 13 / DELETION AND FIXUP",
+          "title": "Red-black deletion (beyond the core)",
+          "description": "Red-black successor transplant, color fix-up and mirrored rotations.",
+          "href": "visualizations/balanced-deletion.html",
+          "button": "Open deletion lab &rarr;",
+          "chapter": 13,
+          "id": "deletion-with-invariant-verification"
+        },
+        {
+          "kicker": "CHAPTER 18 / DELETION AND FIXUP",
+          "title": "2–3-tree deletion",
+          "description": "2–3-tree borrow, merge, redistribution and root contraction.",
+          "href": "visualizations/balanced-deletion.html",
+          "button": "Open deletion lab &rarr;",
+          "chapter": 18,
+          "id": "deletion-with-invariant-verification-2"
+        }
+      ]
+    },
+    "augmented-trees": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 14 / AUGMENTED TREES",
+          "title": "ORDER STATISTICS &amp; INTERVAL SEARCH",
+          "description": "Trace rank selection and interval-overlap queries.",
+          "href": "visualizations/augmented-trees.html",
+          "button": "Launch explorer &rarr;",
+          "chapter": 14,
+          "id": "order-statistics-amp-interval-search"
+        }
+      ]
+    },
+    "dynamic-programming": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 15 / DYNAMIC PROGRAMMING",
+          "title": "MATRIX CHAIN &amp; LCS",
+          "description": "Compute tables, split points and subsequences.",
+          "href": "visualizations/dynamic-programming.html",
+          "button": "Launch explorer &rarr;",
+          "chapter": 15,
+          "id": "matrix-chain-amp-lcs"
+        }
+      ]
+    },
+    "greedy": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 16 / GREEDY ALGORITHMS",
+          "title": "ACTIVITY SELECTION &amp; HUFFMAN",
+          "description": "Explore scheduling and frequency-weighted prefix-code construction.",
+          "href": "visualizations/greedy.html",
+          "button": "Launch explorer &rarr;",
+          "chapter": 16,
+          "id": "activity-selection-amp-huffman"
+        }
+      ]
+    },
+    "mst": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 23 / MINIMUM SPANNING TREES",
+          "title": "KRUSKAL &amp; PRIM",
+          "description": "Follow selected edges, cut-property choices and minimum weights.",
+          "href": "visualizations/mst.html",
+          "button": "Launch explorer &rarr;",
+          "chapter": 23,
+          "id": "kruskal-amp-prim"
+        }
+      ]
+    },
+    "amortized": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 17 / ORIGINAL PRACTICE",
+          "title": "Amortized analysis",
+          "description": "Track aggregate and per-operation work in dynamic array resizing (original example).",
+          "href": "visualizations/amortized.html",
+          "button": "Open lesson &rarr;",
+          "chapter": 17,
+          "id": "amortized-analysis"
+        }
+      ]
+    },
+    "graph-traversal": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 22 / GRAPH TRAVERSAL",
+          "title": "BFS &amp; TOPOLOGICAL PEELING",
+          "description": "Inspect queues, distance layers and zero-indegree removal.",
+          "href": "visualizations/graph-traversal.html",
+          "button": "Launch explorer &rarr;",
+          "chapter": 22,
+          "id": "bfs-amp-topological-peeling"
+        }
+      ]
+    },
+    "graph-structure": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 22 / DFS AND CONNECTIVITY",
+          "title": "DFS, articulation, bridges and Euler",
+          "description": "Trace discovery and low-link values, identify cut vertices and bridges, and construct or refute Euler tours.",
+          "href": "visualizations/graph-structure.html",
+          "button": "Open lesson &rarr;",
+          "chapter": 22,
+          "id": "dfs-articulation-bridges-and-euler"
+        }
+      ]
+    },
+    "shortest-paths": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 24 / SHORTEST PATHS",
+          "title": "BELLMAN&ndash;FORD &amp; DIJKSTRA",
+          "description": "Step through relaxation and see how negative edges affect assumptions.",
+          "href": "visualizations/shortest-paths.html",
+          "button": "Launch explorer &rarr;",
+          "chapter": 24,
+          "id": "bellman-ndash-ford-amp-dijkstra"
+        }
+      ]
+    },
+    "reliable-paths": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 24 / SHORTEST-PATH TRANSFORMS",
+          "title": "Products to sums",
+          "description": "Turn a multiplicative path objective into an additive one, or adapt Dijkstra directly.",
+          "href": "visualizations/reliable-paths.html",
+          "button": "Launch explorer &rarr;",
+          "chapter": 24,
+          "id": "products-to-sums"
+        }
+      ]
+    },
+    "floyd-warshall": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 25 / ALL-PAIRS SHORTEST PATHS",
+          "title": "FLOYD&ndash;WARSHALL",
+          "description": "Inspect updated distance matrices and reconstruct paths.",
+          "href": "visualizations/floyd-warshall.html",
+          "button": "Launch explorer &rarr;",
+          "chapter": 25,
+          "id": "floyd-ndash-warshall"
+        }
+      ]
+    },
+    "reductions-map": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 34 / FIGURE 34.13",
+          "title": "NP-COMPLETENESS REDUCTION MAP",
+          "description": "Trace polynomial-time reduction chains from CIRCUIT-SAT toward CLIQUE, TSP and SUBSET-SUM, or practice with new abstract DAGs.",
+          "href": "visualizations/reductions-map.html",
+          "button": "Launch Figure 34.13 &rarr;",
+          "chapter": 34,
+          "id": "np-completeness-reduction-map"
+        }
+      ]
+    },
+    "clique-cover": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 34 / §34.5.1",
+          "title": "3-CNF-SAT &rarr; CLIQUE &rarr; VERTEX-COVER",
+          "description": "Change truth assignments and see how graph witnesses correspond.",
+          "href": "visualizations/clique-cover.html",
+          "button": "Launch explorer &rarr;",
+          "chapter": 34,
+          "id": "3-cnf-sat-rarr-clique-rarr-vertex-cover"
+        }
+      ]
+    },
+    "figure34-15": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 34 / FIGURE 34.15",
+          "title": "CLIQUE → VERTEX-COVER",
+          "description": "Select clique vertices, construct the complementary graph, and verify an original seven-vertex example or practice graphs.",
+          "href": "visualizations/figure34-15.html",
+          "button": "Launch Figure 34.15 &rarr;",
+          "chapter": 34,
+          "id": "clique-vertex-cover"
+        }
+      ]
+    },
+    "hamiltonian-figures": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 34 / §34.5.3 WIDGET",
+          "title": "Edge gadget",
+          "description": "Inspect all 12 gadget vertices, crossing edges, and legal traversals.",
+          "href": "visualizations/hamiltonian-figures.html#fig-3416",
+          "button": "Open lesson &rarr;",
+          "chapter": 34,
+          "id": "edge-gadget"
+        },
+        {
+          "kicker": "CHAPTER 34 / §34.5.3 CONSTRUCTION",
+          "title": "Cover to Hamiltonian cycle",
+          "description": "Choose a cover, build selector/gadget graph, and verify a Hamiltonian witness.",
+          "href": "visualizations/hamiltonian-figures.html#fig-3417",
+          "button": "Open lesson &rarr;",
+          "chapter": 34,
+          "id": "cover-to-hamiltonian-cycle"
+        },
+        {
+          "kicker": "CHAPTER 34 / §34.5.4",
+          "title": "Weighted TSP tours",
+          "description": "Compare tours on an original four-city example against its minimum cost, 10.",
+          "href": "visualizations/hamiltonian-figures.html#fig-3418",
+          "button": "Open lesson &rarr;",
+          "chapter": 34,
+          "id": "weighted-tsp-tours"
+        }
+      ]
+    },
+    "ham-tsp": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 34 / GRAPH TO TOUR",
+          "title": "HAM-CYCLE &rarr; TSP",
+          "description": "Toggle edges to understand the zero-one TSP reduction.",
+          "href": "visualizations/ham-tsp.html",
+          "button": "Launch explorer &rarr;",
+          "chapter": 34,
+          "id": "ham-cycle-rarr-tsp"
+        }
+      ]
+    },
+    "subset-sum": {
+      "cards": [
+        {
+          "kicker": "CHAPTER 34 / SUBSET-SUM REDUCTION",
+          "title": "3-CNF-SAT to SUBSET-SUM",
+          "description": "Change a satisfying assignment, choose slack numbers, and watch the seven target digits update.",
+          "href": "visualizations/subset-sum.html",
+          "button": "Launch explorer &rarr;",
+          "chapter": 34,
+          "id": "3-cnf-sat-to-subset-sum"
+        }
+      ]
+    },
+    "vertex-cover": {
+      "cards": [
+        {
+          "kicker": "FIGURE 35.1 / VERTEX COVER",
+          "title": "APPROX-VERTEX-COVER",
+          "description": "Choose an uncovered edge, observe the maximal matching and compare the 2-approximation to an exact minimum cover.",
+          "href": "visualizations/vertex-cover.html",
+          "button": "Launch explorer &rarr;",
+          "chapter": 35,
+          "id": "approx-vertex-cover"
+        }
+      ]
+    },
+    "approximation-lab": {
+      "cards": [
+        {
+          "kicker": "FIGURE 35.2 / METRIC TSP",
+          "title": "TSP via MST preorder",
+          "description": "Build an MST and compare preorder tour cost against optimal tour cost.",
+          "href": "visualizations/approximation-lab.html#tsp",
+          "button": "Open lesson &rarr;",
+          "chapter": 35,
+          "id": "tsp-via-mst-preorder"
+        },
+        {
+          "kicker": "FIGURE 35.3 / SET COVER",
+          "title": "Greedy set cover",
+          "description": "Pick sets step by step and compare with an optimal cover.",
+          "href": "visualizations/approximation-lab.html#cover",
+          "button": "Open lesson &rarr;",
+          "chapter": 35,
+          "id": "greedy-set-cover"
+        },
+        {
+          "kicker": "SECTION 35.5 / TRIM",
+          "title": "Trim candidate sums",
+          "description": "Adjust the trimming parameter and compare retained candidate lists.",
+          "href": "visualizations/approximation-lab.html#subset",
+          "button": "Open lesson &rarr;",
+          "chapter": 35,
+          "id": "trim-candidate-sums"
+        },
+        {
+          "kicker": "SECTION 35.5 / FPTAS",
+          "title": "Subset-sum approximation",
+          "description": "Tune approximation accuracy and inspect intermediate candidate sums.",
+          "href": "visualizations/approximation-lab.html#subset",
+          "button": "Open lesson &rarr;",
+          "chapter": 35,
+          "id": "subset-sum-approximation"
+        }
+      ]
+    },
+    "tiled-matmul": {
+      "cards": [
+        {
+          "kicker": "GPUS AND TPUS / MATRIX TILING",
+          "title": "GPU/TPU algorithms: matrix multiplication tiling",
+          "description": "Block size and cache-fetch reasoning: explore the numerical model and its assumptions.",
+          "href": "visualizations/tiled-matmul.html",
+          "button": "Review tiling model &rarr;",
+          "id": "gpu-tpu-algorithms-matrix-multiplication-tiling"
+        }
+      ]
+    },
+    "gpu-tpu-figures": {
+      "cards": [
+        {
+          "kicker": "GPUS AND TPUS / FIGURES",
+          "title": "Four-block matmul, energy and systolic flow",
+          "description": "Original diagrams of the four-block equations, the historical energy cost of data movement, and a preloaded-weight systolic example.",
+          "href": "visualizations/gpu-tpu-figures.html",
+          "button": "Explore the figures &rarr;",
+          "id": "four-block-matmul-energy-and-systolic-flow"
+        }
+      ]
+    },
+    "systolic-array": {
+      "cards": [
+        {
+          "kicker": "NPU / TPU / ORIGINAL ARCHITECTURE PRACTICE",
+          "title": "Output-stationary systolic matrix multiplication",
+          "description": "Watch independent multiply–accumulate operations through a matrix-product array. Different from the weight-stationary example on the figures page.",
+          "href": "visualizations/systolic-array.html",
+          "button": "Explore output-stationary array &rarr;",
+          "id": "output-stationary-systolic-matrix-multiplication"
+        }
+      ]
+    },
+    "parallel-algorithms": {
+      "cards": [
+        {
+          "kicker": "PARALLEL ALGORITHMS / WORK AND DEPTH",
+          "title": "PRAM, work–depth and prefix-sum algorithms",
+          "description": "Summation in PRAM and work–depth form, the scheduling theorem round by round, processor bounds and parallel BFS, with a preview of inclusive scan and stable compaction, using original examples.",
+          "href": "visualizations/parallel-algorithms.html",
+          "button": "Explore parallel algorithms &rarr;",
+          "id": "pram-work-depth-and-prefix-sum-algorithms"
+        }
+      ]
+    },
+    "parallel-prefix": {
+      "cards": [
+        {
+          "kicker": "PARALLEL ALGORITHMS / PREFIX SUMS",
+          "title": "Parallel prefix sums, pointer jumping and list ranking",
+          "description": "Balanced-tree prefix sums with O(n) work and O(log n) time, the doubling scan, packing and segmented sums, list ranking by pointer jumping, and running times on p processors.",
+          "href": "visualizations/parallel-prefix.html",
+          "button": "Explore prefix sums and list ranking &rarr;",
+          "id": "parallel-prefix-sums-pointer-jumping-and-list-ranking"
+        }
+      ]
+    }
+  },
+  "examReviews": {
+    "visualizations/foundations.html": 1,
+    "visualizations/heapsort.html": 1,
+    "visualizations/linear-sorting.html": 1,
+    "visualizations/hashing.html": 1,
+    "visualizations/bst.html": 1,
+    "visualizations/balanced-deletion.html": 1,
+    "visualizations/amortized.html": 2,
+    "visualizations/graph-structure.html": 2,
+    "visualizations/reliable-paths.html": 2,
+    "visualizations/hamiltonian-figures.html": 2,
+    "visualizations/tiled-matmul.html": 2
+  },
+  "redirects": {
+    "visualizations/gpu-slide-figures.html": "visualizations/gpu-tpu-figures.html"
+  }
+}
