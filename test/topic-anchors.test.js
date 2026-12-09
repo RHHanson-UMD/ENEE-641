@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {TOPIC_GROUPS} from '../site/visualizations/course-sequence.js';
+import {COURSE} from '../scripts/lib/course-map.mjs';
 
 const site=new URL('../site/',import.meta.url);
-const topics=TOPIC_GROUPS.flatMap(g=>g.topics);
+const topics=COURSE.PARTS.flatMap(g=>g.topics);
 const ids=page=>new Set([...readFileSync(new URL(page,site),'utf8').matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
 
 test('every topic lesson anchor exists on its target page',()=>{

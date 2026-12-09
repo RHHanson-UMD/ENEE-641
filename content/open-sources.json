@@ -272,7 +272,7 @@
     },
     {
       "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
-      "title": "Jeff Erickson, Algorithms, Chapter 6, Depth-First Search",
+      "title": "J. Erickson, Algorithms",
       "license": "CC BY 4.0"
     },
     {
@@ -379,6 +379,21 @@
       "url": "https://forallx.openlogicproject.org/",
       "title": "P. D. Magnus & J. Ichikawa-Jenkins et al., forall x: Calgary",
       "license": "CC BY 4.0"
+    },
+    {
+      "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/",
+      "title": "MIT 6.046J Design and Analysis of Algorithms",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "url": "https://web.stanford.edu/~boyd/cvxbook/",
+      "title": "Boyd & Vandenberghe, Convex Optimization",
+      "license": "free-to-read"
+    },
+    {
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
+      "title": "MIT OCW 6.006, Introduction to Algorithms (Fall 2011)",
+      "license": "CC BY-NC-SA 4.0"
     }
   ]
 }

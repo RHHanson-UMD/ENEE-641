@@ -4,7 +4,8 @@ import {readFileSync,existsSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {walk,onPage,onPageProblems,sectionLinks} from '../scripts/navigation.mjs';
-import {TOPIC_GROUPS,SEQUENCE,LESSON_REVIEWS} from '../site/visualizations/course-sequence.js';
+import {COURSE} from '../scripts/lib/course-map.mjs';
+const {PARTS,SEQUENCE,LESSON_REVIEWS}=COURSE;
 
 const root=fileURLToPath(new URL('../site/',import.meta.url));
 const pages=walk(root).filter(f=>f.endsWith('.html')).map(f=>[path.relative(root,f).split(path.sep).join('/'),readFileSync(f,'utf8')]);
@@ -57,15 +58,17 @@ test('row rule: own links if 2+, else top-level sections by h2, else h2 ids; nev
  assert.doesNotMatch(none,/on-this-page/);assert.equal(onPage(none,'p.html'),none);
 });
 
-test('index subject-map cards link to the part headings, in TOPIC_GROUPS order',()=>{
+test('index subject-map cards link to the part headings, in plan order',()=>{
  const index=read('index.html');
  const strip=index.match(/<div class="topics">([\s\S]*?)<\/div>/)[1];
  const cards=[...strip.matchAll(/<a class="topic" href="#([^"]+)"><span>[IVX]+<\/span>([^<]+)<\/a>/g)];
- assert.equal(cards.length,7);
+ assert.equal(cards.length,8);
+ assert.equal(cards.length,COURSE.plan.parts.length);
  assert.doesNotMatch(strip,/<div class="topic"/);
- assert.deepEqual(cards.map(c=>c[1]),TOPIC_GROUPS.map(g=>g.id));
+ assert.deepEqual(cards.map(c=>c[1]),PARTS.map(g=>g.id));
  cards.forEach((c,i)=>{
-  assert.equal(c[2],TOPIC_GROUPS[i].title.replace(/^Part [IVX]+: /,''));
+  assert.equal(c[2],PARTS[i].title.replace(/^Part [IVX]+: /,''));
+  assert.equal(c[2],PARTS[i].name);
   assert.ok(index.includes(`<h3 class="part-heading" id="${c[1]}">`),c[1]);
  });
 });

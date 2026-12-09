@@ -1,0 +1,621 @@
+{
+  "textbooks": [
+    {
+      "id": "clrs",
+      "citation": "T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein, Introduction to Algorithms, 3rd ed., MIT Press, 2009."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part-foundations",
+      "title": "Foundations and analysis tools",
+      "topics": [
+        {
+          "id": "logic",
+          "title": "Logic for algorithms",
+          "summary": "Truth tables, CNF and DNF, satisfiability, quantifiers and their order, negation and the proof patterns behind correctness arguments.",
+          "sources": [
+            "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+            "https://forallx.openlogicproject.org/",
+            "https://rhhanson-umd.github.io/math/boolean-logic/",
+            "https://rhhanson-umd.github.io/math/predicate-logic-quantifiers/"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/logic.html"
+          ],
+          "review": "logic"
+        },
+        {
+          "id": "sets-relations-functions",
+          "title": "Sets, relations and functions",
+          "summary": "The vocabulary under every later proof: set operations and identities, relations and their properties, equivalence relations and the classes they create, partial orders, and functions that are one-to-one, onto or both.",
+          "textbook": {
+            "id": "clrs",
+            "section": "App. B.1–B.3"
+          },
+          "sources": [
+            "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+          ],
+          "status": "outline"
+        },
+        {
+          "id": "foundations",
+          "title": "Foundations and recurrences",
+          "summary": "Introduction, proof foundations and algorithmic methods. Merge sort recursion and correctness. Growth of functions and careful complexity bounds. Partition invariant and step trace. Recursion tree, work by level and Master Theorem conditions. Deterministic median-of-medians selection.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Insertion_sort",
+            "https://en.wikipedia.org/wiki/Big_O_notation",
+            "https://en.wikipedia.org/wiki/Master_theorem_(analysis_of_algorithms)",
+            "https://en.wikipedia.org/wiki/Quicksort",
+            "https://en.wikipedia.org/wiki/Quickselect"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/foundations.html"
+          ],
+          "review": "foundations"
+        },
+        {
+          "id": "summations",
+          "title": "Summations and bounds",
+          "summary": "Closed forms, bounding a sum and the integral test, with computed figures.",
+          "sources": [
+            "https://rhhanson-umd.github.io/math/series-and-sums/",
+            "https://rhhanson-umd.github.io/math/arithmetic-geometric-sequences/",
+            "https://rhhanson-umd.github.io/math/summation-bounds/",
+            "https://rhhanson-umd.github.io/math/series-convergence-tests/",
+            "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/summations.html"
+          ],
+          "review": "summations"
+        },
+        {
+          "id": "probability",
+          "title": "Counting, probability and indicators",
+          "summary": "Counting rules, conditional probability and independence, expectation, and linearity with indicators.",
+          "sources": [
+            "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+            "https://stats.libretexts.org/Bookshelves/Probability_Theory/Introductory_Probability_(Grinstead_and_Snell)",
+            "https://rhhanson-umd.github.io/math/combinatorics/",
+            "https://rhhanson-umd.github.io/math/binomial-theorem/",
+            "https://rhhanson-umd.github.io/math/probability-axioms/",
+            "https://rhhanson-umd.github.io/math/conditional-probability/",
+            "https://rhhanson-umd.github.io/math/expectation/",
+            "https://rhhanson-umd.github.io/math/indicator-random-variables/"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/probability.html"
+          ],
+          "review": "probability"
+        }
+      ]
+    },
+    {
+      "id": "part-sorting",
+      "title": "Sorting",
+      "topics": [
+        {
+          "id": "heapsort",
+          "title": "Heaps and heapsort",
+          "summary": "Max-heap build, heapify, priority queue principles.",
+          "sources": [
+            "https://opendatastructures.org/"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/heapsort.html"
+          ],
+          "review": "sorting"
+        },
+        {
+          "id": "linear-sorting",
+          "title": "Linear-time sorting",
+          "summary": "Counting sort, stable radix sort and bucket sort.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Counting_sort",
+            "https://en.wikipedia.org/wiki/Radix_sort",
+            "https://en.wikipedia.org/wiki/Comparison_sort"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/linear-sorting.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-data-structures",
+      "title": "Hashing and search trees",
+      "topics": [
+        {
+          "id": "hashing",
+          "title": "Hash tables",
+          "summary": "Chaining, probing and universal hashing.",
+          "sources": [
+            "https://opendatastructures.org/",
+            "https://en.wikipedia.org/wiki/Linear_probing",
+            "https://en.wikipedia.org/wiki/Hash_table"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/hashing.html"
+          ],
+          "review": "hashing"
+        },
+        {
+          "id": "bst",
+          "title": "Binary search trees",
+          "summary": "BST operations, successor deletion and inorder traversal.",
+          "sources": [
+            "https://opendatastructures.org/"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/bst.html"
+          ]
+        },
+        {
+          "id": "red-black-tree",
+          "title": "Red-black tree insertion",
+          "summary": "Inspect recoloring, rotations and red-black invariants.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Red%E2%80%93black_tree"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/red-black-tree.html"
+          ]
+        },
+        {
+          "id": "two-three-tree",
+          "title": "2–3 tree insertion",
+          "summary": "Insert keys and follow promotions while verifying balance.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/2%E2%80%933_tree",
+            "https://en.wikipedia.org/wiki/B-tree",
+            "https://opendatastructures.org/"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/two-three-tree.html"
+          ]
+        },
+        {
+          "id": "balanced-deletion",
+          "title": "Balanced-tree deletion",
+          "summary": "Red-black successor transplant, color fix-up and mirrored rotations. 2–3-tree borrow, merge, redistribution and root contraction.",
+          "sources": [
+            "https://opendatastructures.org/",
+            "https://en.wikipedia.org/wiki/Red%E2%80%93black_tree",
+            "https://en.wikipedia.org/wiki/2%E2%80%933_tree"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/balanced-deletion.html"
+          ],
+          "review": "trees"
+        },
+        {
+          "id": "augmented-trees",
+          "title": "Augmented trees",
+          "summary": "Trace rank selection and interval-overlap queries.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Order_statistic_tree",
+            "https://en.wikipedia.org/wiki/Interval_tree"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/augmented-trees.html"
+          ],
+          "review": "augmented"
+        }
+      ]
+    },
+    {
+      "id": "part-design",
+      "title": "Design techniques",
+      "topics": [
+        {
+          "id": "dynamic-programming",
+          "title": "Dynamic programming",
+          "summary": "Compute tables, split points and subsequences.",
+          "sources": [
+            "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+            "https://en.wikipedia.org/wiki/Matrix_chain_multiplication",
+            "https://en.wikipedia.org/wiki/Longest_common_subsequence"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/dynamic-programming.html"
+          ],
+          "review": "dp"
+        },
+        {
+          "id": "greedy",
+          "title": "Greedy algorithms",
+          "summary": "Explore scheduling and frequency-weighted prefix-code construction.",
+          "sources": [
+            "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+            "https://en.wikipedia.org/wiki/Activity_selection_problem",
+            "https://en.wikipedia.org/wiki/Huffman_coding"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/greedy.html"
+          ],
+          "review": "greedy"
+        }
+      ]
+    },
+    {
+      "id": "part-graphs",
+      "title": "Graph algorithms and amortized analysis",
+      "topics": [
+        {
+          "id": "mst",
+          "title": "Minimum spanning trees",
+          "summary": "Follow selected edges, cut-property choices and minimum weights.",
+          "sources": [
+            "https://jeffe.cs.illinois.edu/teaching/algorithms/"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/mst.html"
+          ],
+          "review": "mst"
+        },
+        {
+          "id": "amortized",
+          "title": "Amortized analysis",
+          "summary": "Track aggregate and per-operation work in dynamic array resizing (original example).",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Amortized_analysis",
+            "https://en.wikipedia.org/wiki/Potential_method"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/amortized.html"
+          ],
+          "review": "amortized"
+        },
+        {
+          "id": "graph-traversal",
+          "title": "BFS and topological order",
+          "summary": "Inspect queues, distance layers and zero-indegree removal.",
+          "sources": [
+            "https://jeffe.cs.illinois.edu/teaching/algorithms/"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/graph-traversal.html"
+          ]
+        },
+        {
+          "id": "graph-structure",
+          "title": "DFS, connectivity and Euler tours",
+          "summary": "Trace discovery and low-link values, identify cut vertices and bridges, and construct or refute Euler tours.",
+          "sources": [
+            "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+            "https://en.wikipedia.org/wiki/Biconnected_component",
+            "https://en.wikipedia.org/wiki/Bridge_(graph_theory)",
+            "https://en.wikipedia.org/wiki/Eulerian_path"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/graph-structure.html"
+          ],
+          "review": "graphs"
+        },
+        {
+          "id": "shortest-paths",
+          "title": "Single-source shortest paths",
+          "summary": "Step through relaxation and see how negative edges affect assumptions.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm",
+            "https://en.wikipedia.org/wiki/Bellman%E2%80%93Ford_algorithm",
+            "https://en.wikipedia.org/wiki/Topological_sorting",
+            "https://jeffe.cs.illinois.edu/teaching/algorithms/"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/shortest-paths.html"
+          ],
+          "review": "paths"
+        },
+        {
+          "id": "reliable-paths",
+          "title": "Shortest-path transformations",
+          "summary": "Turn a multiplicative path objective into an additive one, or adapt Dijkstra directly.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/reliable-paths.html"
+          ]
+        },
+        {
+          "id": "floyd-warshall",
+          "title": "All-pairs shortest paths",
+          "summary": "Inspect updated distance matrices and reconstruct paths.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm",
+            "https://en.wikipedia.org/wiki/Johnson%27s_algorithm"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/floyd-warshall.html"
+          ]
+        },
+        {
+          "id": "network-flow",
+          "title": "Maximum flow, minimum cut and bipartite matching",
+          "summary": "Pushing as much as possible through a capacitated network: residual graphs and augmenting paths, why the largest flow equals the smallest cut, and how a maximum bipartite matching is a flow problem in disguise.",
+          "textbook": {
+            "id": "clrs",
+            "section": "Ch. 26"
+          },
+          "sources": [
+            "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/",
+            "https://jeffe.cs.illinois.edu/teaching/algorithms/"
+          ],
+          "status": "outline"
+        },
+        {
+          "id": "linear-programming",
+          "title": "Linear programming",
+          "summary": "Optimizing a linear objective over a region cut out by linear inequalities: standard form, the geometry of vertices, the simplex idea of walking between them, and duality as a certificate of optimality.",
+          "textbook": {
+            "id": "clrs",
+            "section": "Ch. 29"
+          },
+          "sources": [
+            "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+            "https://web.stanford.edu/~boyd/cvxbook/"
+          ],
+          "status": "outline"
+        }
+      ]
+    },
+    {
+      "id": "part-hardness",
+      "title": "Hardness and approximation",
+      "topics": [
+        {
+          "id": "reductions-map",
+          "title": "NP-completeness reduction map",
+          "summary": "Trace polynomial-time reduction chains from CIRCUIT-SAT toward CLIQUE, TSP and SUBSET-SUM, or practice with new abstract DAGs.",
+          "sources": [
+            "https://jeffe.cs.illinois.edu/teaching/algorithms/"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/reductions-map.html"
+          ],
+          "review": "np"
+        },
+        {
+          "id": "clique-cover",
+          "title": "3-CNF-SAT to CLIQUE to VERTEX-COVER",
+          "summary": "Change truth assignments and see how graph witnesses correspond.",
+          "sources": [
+            "https://rhhanson-umd.github.io/math/clique/"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/clique-cover.html"
+          ]
+        },
+        {
+          "id": "figure34-15",
+          "title": "CLIQUE to VERTEX-COVER",
+          "summary": "Select clique vertices, construct the complementary graph, and verify an original seven-vertex example or practice graphs.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/NP-completeness",
+            "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+            "https://en.wikipedia.org/wiki/Clique_problem",
+            "https://en.wikipedia.org/wiki/Vertex_cover",
+            "https://en.wikipedia.org/wiki/Subset_sum_problem"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/figure34-15.html"
+          ]
+        },
+        {
+          "id": "hamiltonian-figures",
+          "title": "Vertex cover, Hamiltonian cycle and TSP",
+          "summary": "Inspect all 12 gadget vertices, crossing edges, and legal traversals. Choose a cover, build selector/gadget graph, and verify a Hamiltonian witness. Compare tours on an original four-city example against its minimum cost, 10.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/NP-completeness",
+            "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+            "https://en.wikipedia.org/wiki/Clique_problem",
+            "https://en.wikipedia.org/wiki/Vertex_cover",
+            "https://en.wikipedia.org/wiki/Subset_sum_problem"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/hamiltonian-figures.html"
+          ]
+        },
+        {
+          "id": "ham-tsp",
+          "title": "HAM-CYCLE to TSP",
+          "summary": "Toggle edges to understand the zero-one TSP reduction.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/NP-completeness",
+            "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+            "https://en.wikipedia.org/wiki/Clique_problem",
+            "https://en.wikipedia.org/wiki/Vertex_cover",
+            "https://en.wikipedia.org/wiki/Subset_sum_problem"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/ham-tsp.html"
+          ]
+        },
+        {
+          "id": "subset-sum",
+          "title": "3-CNF-SAT to SUBSET-SUM",
+          "summary": "Change a satisfying assignment, choose slack numbers, and watch the seven target digits update.",
+          "sources": [
+            "https://rhhanson-umd.github.io/math/sat-subset-sum/"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/subset-sum.html"
+          ]
+        },
+        {
+          "id": "vertex-cover",
+          "title": "Approximate vertex cover",
+          "summary": "Choose an uncovered edge, observe the maximal matching and compare the 2-approximation to an exact minimum cover.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Vertex_cover",
+            "https://en.wikipedia.org/wiki/Travelling_salesman_problem",
+            "https://en.wikipedia.org/wiki/Set_cover_problem",
+            "https://en.wikipedia.org/wiki/Subset_sum_problem",
+            "https://en.wikipedia.org/wiki/Approximation_algorithm"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/vertex-cover.html"
+          ]
+        },
+        {
+          "id": "approximation-lab",
+          "title": "Approximation algorithms lab",
+          "summary": "Build an MST and compare preorder tour cost against optimal tour cost. Pick sets step by step and compare with an optimal cover. Adjust the trimming parameter and compare retained candidate lists. Tune approximation accuracy and inspect intermediate candidate sums.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Vertex_cover",
+            "https://en.wikipedia.org/wiki/Travelling_salesman_problem",
+            "https://en.wikipedia.org/wiki/Set_cover_problem",
+            "https://en.wikipedia.org/wiki/Subset_sum_problem",
+            "https://en.wikipedia.org/wiki/Approximation_algorithm"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/approximation-lab.html"
+          ],
+          "review": "approx"
+        }
+      ]
+    },
+    {
+      "id": "part-parallel",
+      "title": "Accelerators and parallel algorithms",
+      "topics": [
+        {
+          "id": "tiled-matmul",
+          "title": "Matrix tiling",
+          "summary": "Block size and cache-fetch reasoning: explore the numerical model and its assumptions.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Loop_nest_optimization"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/tiled-matmul.html"
+          ]
+        },
+        {
+          "id": "gpu-tpu-figures",
+          "title": "GPU and TPU figures",
+          "summary": "Original diagrams of the four-block equations, the historical energy cost of data movement, and a preloaded-weight systolic example.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Von_Neumann_architecture",
+            "https://en.wikipedia.org/wiki/Hardware_acceleration",
+            "https://en.wikipedia.org/wiki/Systolic_array",
+            "https://en.wikipedia.org/wiki/Tensor_Processing_Unit"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/gpu-tpu-figures.html"
+          ]
+        },
+        {
+          "id": "systolic-array",
+          "title": "Systolic arrays",
+          "summary": "Watch independent multiply–accumulate operations through a matrix-product array. Different from the weight-stationary example on the figures page.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Systolic_array"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/systolic-array.html"
+          ]
+        },
+        {
+          "id": "parallel-algorithms",
+          "title": "Parallel algorithms",
+          "summary": "Summation in PRAM and work–depth form, the scheduling theorem round by round, processor bounds and parallel BFS, with a preview of inclusive scan and stable compaction, using original examples.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Analysis_of_parallel_algorithms",
+            "https://en.wikipedia.org/wiki/Parallel_breadth-first_search",
+            "https://en.wikipedia.org/wiki/Parallel_RAM",
+            "https://en.wikipedia.org/wiki/Prefix_sum"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/parallel-algorithms.html"
+          ],
+          "review": "parallel"
+        },
+        {
+          "id": "parallel-prefix",
+          "title": "Prefix sums and list ranking",
+          "summary": "Balanced-tree prefix sums with O(n) work and O(log n) time, the doubling scan, packing and segmented sums, list ranking by pointer jumping, and running times on p processors.",
+          "sources": [
+            "https://rhhanson-umd.github.io/math/parallel-work-depth/",
+            "https://rhhanson-umd.github.io/math/mathematical-induction/",
+            "https://en.wikipedia.org/wiki/Prefix_sum",
+            "https://en.wikipedia.org/wiki/Pointer_jumping",
+            "https://en.wikipedia.org/wiki/Analysis_of_parallel_algorithms",
+            "https://www.cs.cmu.edu/~guyb/publications.html"
+          ],
+          "status": "lesson",
+          "pages": [
+            "visualizations/parallel-prefix.html"
+          ],
+          "review": "prefix"
+        }
+      ]
+    },
+    {
+      "id": "part-further",
+      "title": "Further topics",
+      "topics": [
+        {
+          "id": "string-matching",
+          "title": "String matching",
+          "summary": "Finding every place a pattern occurs in a text: the naive scan, rolling-hash fingerprints that compare in constant time, and a prefix function that never moves backwards in the text, with their running times.",
+          "textbook": {
+            "id": "clrs",
+            "section": "Ch. 32"
+          },
+          "sources": [
+            "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/"
+          ],
+          "status": "outline"
+        },
+        {
+          "id": "computational-geometry",
+          "title": "Computational geometry",
+          "summary": "Orientation tests with cross products, deciding whether segments intersect, and building a convex hull by sweeping or wrapping, with attention to degenerate cases.",
+          "textbook": {
+            "id": "clrs",
+            "section": "Ch. 33"
+          },
+          "sources": [
+            "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/"
+          ],
+          "status": "outline"
+        }
+      ]
+    }
+  ]
+}

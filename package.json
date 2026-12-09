@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "test": "node --test && python3 -m unittest discover -s test -p \"test_*.py\"",
+    "build:sequence": "node scripts/build-sequence.mjs",
     "test:browser": "playwright test",
     "verify:live": "node scripts/verify-live.mjs"
   },
