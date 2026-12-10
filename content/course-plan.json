@@ -569,12 +569,13 @@
         {
           "id": "parallel-prefix",
           "title": "Prefix sums and list ranking",
-          "summary": "Balanced-tree prefix sums with O(n) work and O(log n) time, the doubling scan, packing and segmented sums, list ranking by pointer jumping, and running times on p processors.",
+          "summary": "Balanced-tree prefix sums with O(n) work and O(log n) time, the doubling scan, packing and segmented sums, parallel merging by cross-ranking, list ranking by pointer jumping, and running times on p processors.",
           "sources": [
             "https://rhhanson-umd.github.io/math/parallel-work-depth/",
             "https://rhhanson-umd.github.io/math/mathematical-induction/",
             "https://en.wikipedia.org/wiki/Prefix_sum",
             "https://en.wikipedia.org/wiki/Pointer_jumping",
+            "https://en.wikipedia.org/wiki/Merge_algorithm",
             "https://en.wikipedia.org/wiki/Analysis_of_parallel_algorithms",
             "https://www.cs.cmu.edu/~guyb/publications.html"
           ],

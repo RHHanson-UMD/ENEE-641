@@ -1,6 +1,11 @@
 {
   "sources": [
     {
+      "url": "https://en.wikipedia.org/wiki/Merge_algorithm",
+      "title": "Merge algorithm",
+      "license": "CC BY-SA 4.0"
+    },
+    {
       "url": "https://academiccatalog.umd.edu/graduate/courses/enee/",
       "title": "UMD course listing",
       "license": "See source"

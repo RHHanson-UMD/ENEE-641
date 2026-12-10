@@ -222,7 +222,7 @@
       "title": "Parallel prefix sums, pointer jumping and list ranking",
       "url": "visualizations/parallel-prefix.html",
       "area": "Part VII: Accelerators and parallel algorithms",
-      "text": "Goals, prerequisites and conventions · After this page you can · Prerequisites · Prefix sums on a balanced binary tree · The doubling scan, and what the tree saves · Packing and other associative operators · Pointer jumping and list ranking · Work efficiency, speed-up and p processors · Misconceptions · Practice · Source and scope This page continues the PRAM and work–depth page. The balanced tree"
+      "text": "Goals, prerequisites and conventions · After this page you can · Prerequisites · Prefix sums on a balanced binary tree · The doubling scan, and what the tree saves · Packing and other associative operators · Parallel merging by cross-ranking · Pointer jumping and list ranking · Work efficiency, speed-up and p processors · Misconceptions · Practice · Source and scope This page continues the PRAM an"
     },
     {
       "title": "String matching",
