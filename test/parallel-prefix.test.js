@@ -173,3 +173,13 @@ test('the parallel-algorithms page links forward to this page',()=>{
  assert.match(coming,/href="\.\/parallel-prefix\.html"/);
  assert.match(prev,/Next: <a href="\.\/parallel-prefix\.html" rel="next">/);
 });
+
+test('cross-ranking practice agrees with a direct merge', () => {
+ const a = [2, 11, 17, 25];
+ const b = [5, 8, 19, 23];
+ const merged = [...a, ...b].sort((x, y) => x - y);
+ const outputPosition = merged.indexOf(a[2]) + 1;
+ const crossRank = b.filter(key => key < a[2]).length;
+ assert.equal(outputPosition, 3 + crossRank);
+ assert.match(markup, new RegExp(`Position ${outputPosition}\\. `));
+});
