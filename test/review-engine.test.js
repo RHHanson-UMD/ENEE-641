@@ -40,6 +40,26 @@ test('logic: classifications, CNF, negation and quantifier order recomputed dire
  assert.deepEqual(k4.witnesses,D.map(x=>3-x));
 });
 
+test('relations: properties, classes, functions and incomparable pairs recomputed from the definitions',()=>{
+ const A=[1,2,3,4,5,6],all=P=>A.flatMap(a=>A.filter(b=>P(a,b)).map(b=>[a,b]));
+ const check=P=>({reflexive:A.every(a=>P(a,a)),symmetric:A.every(a=>A.every(b=>!P(a,b)||P(b,a))),transitive:A.every(a=>A.every(b=>A.every(c=>!(P(a,b)&&P(b,c))||P(a,c))))});
+ const even=(a,b)=>(a+b)%2===0,two=(a,b)=>a-b===2||b-a===2;
+ assert.deepEqual(item('E1').answer,{...check(even),classes:[A.filter(x=>x%2===1),A.filter(x=>x%2===0)]});
+ assert.deepEqual(check(even),{reflexive:true,symmetric:true,transitive:true});
+ const e2=item('E2').answer;assert.deepEqual({reflexive:e2.reflexive,symmetric:e2.symmetric,transitive:e2.transitive},check(two));
+ assert.deepEqual(check(two),{reflexive:false,symmetric:true,transitive:false});
+ assert.ok(two(1,3)&&two(3,1)&&!two(1,1));assert.equal(e2.counterexample,'(1, 3) and (3, 1) are in R but (1, 1) is not');
+ assert.equal(all(two).length,8);
+ const fn=(D,C,f)=>{const v=D.map(f);return {injective:new Set(v).size===D.length,surjective:C.every(c=>v.includes(c))};};
+ assert.deepEqual(item('E3').answer,{f:fn([0,1,2,3,4,5,6,7],[0,1,2,3],x=>x>>1),g:fn([0,1,2,3],[0,1,2,3,4,5,6,7],x=>2*x+1)});
+ assert.deepEqual(item('E3').answer,{f:{injective:false,surjective:true},g:{injective:true,surjective:false}});
+ const D=[1,2,3,6,9,18],div=(a,b)=>b%a===0,inc=[];
+ for(const a of D)for(const b of D)if(a<b&&!div(a,b)&&!div(b,a))inc.push(`{${a}, ${b}}`);
+ const antisym=D.every(a=>D.every(b=>!(div(a,b)&&div(b,a))||a===b)),refl=D.every(a=>div(a,a)),trans=D.every(a=>D.every(b=>D.every(c=>!(div(a,b)&&div(b,c))||div(a,c))));
+ assert.deepEqual(item('E4').answer,{partialOrder:refl&&antisym&&trans,incomparable:inc});
+ assert.deepEqual(inc,['{2, 3}','{2, 9}','{6, 9}']);
+});
+
 test('foundations: insertion-sort state, growth order and recurrences checked numerically',()=>{
  const f1=item('F1').answer;assert.deepEqual(f1.sortedPrefix,sortNum([31,8,22,15]));assert.deepEqual(f1.array.slice(4),[4]);
  // F2: ratios of consecutive functions must tend to 0, checked at two large n through logarithms

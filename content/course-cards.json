@@ -37,6 +37,18 @@
         }
       ]
     },
+    "sets-relations-functions": {
+      "cards": [
+        {
+          "kicker": "APPENDIX B / SETS AND RELATIONS",
+          "title": "Sets, relations and functions",
+          "description": "Set operations, reflexive, symmetric and transitive relations, equivalence classes, partial orders, and one-to-one and onto functions",
+          "href": "visualizations/sets-relations-functions.html",
+          "button": "Open lesson &rarr;",
+          "id": "sets-relations-functions"
+        }
+      ]
+    },
     "foundations": {
       "cards": [
         {

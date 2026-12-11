@@ -22,7 +22,7 @@ test('study guide follows all Topics titles and areas, with working topic tools'
  let position=0;for(const g of COURSE.PARTS){position=index.indexOf(g.title,position);assert.ok(position>=0,g.title);for(const t of g.topics){const outline=t.status==='outline';const row=guide.match(new RegExp(`<li data-study-topic="${t.id}"${outline?' data-outline':''}>([^]*?)<\\/li>`))[1];assert.ok(row.includes(`<h3>${t.title}</h3>`));assert.ok(row.includes(`href="${t.href}"`));assert.ok(row.includes(`href="reference.html#${t.id}"`));
   // An outline topic links its outline page and its reference entry; it has no lesson, practice or mastery checks.
   if(outline){assert.ok(row.includes(`<a href="${t.href}">Outline</a>`),t.id);assert.ok(t.href.startsWith('topics/'),t.id);assert.doesNotMatch(row,/mastery\.html|review\.html|>Lesson</,t.id);}else assert.ok(row.includes(`href="mastery.html#${t.id}"`));}}
- assert.equal(COURSE.PARTS.flatMap(g=>g.topics).filter(t=>t.status==='outline').length,5,'five outline topics');
+ assert.equal(COURSE.PARTS.flatMap(g=>g.topics).filter(t=>t.status==='outline').length,4,'four outline topics');
  for(const page of ['exam-1.html','exam-2.html','exam-2-practice.html'])assert.equal((guide.match(new RegExp('href="reviews/'+page+'"','g'))||[]).length,1);
 });
 test('existing mastery items and storage identity survive the split; old fragments have destinations',()=>{

@@ -61,7 +61,7 @@ test('schema rejects unsafe, duplicate, empty, unknown and unregistered entries'
 test('plan text and every outline page have no dates, numbering or schedule wording',()=>{
  for(const value of strings(plan))assert.deepEqual(outlineWording(`<p>${escape(value)}</p>`),[],value);
  const outlines=[...files].filter(([name,text])=>name.startsWith('topics/')&&name.endsWith('.html')&&!isRedirect(text));
- assert.equal(outlines.length,5);
+ assert.equal(outlines.length,4);
  for(const [name,text] of outlines){assert.ok(text.includes(GENERATED_MARKER),name);assert.deepEqual(outlineWording(text),[],name);}
  for(const name of ['index.html','study-guide.html','reference.html'])assert.doesNotMatch(files.get(name),/\bComing\b|Lesson coming/,name);
  for(const phrase of ['Planned','Coming soon','Not yet covered','Pending','Upcoming','TBD','To be added','Week 3','next week','later in the semester','the syllabus','Lecture 3','Sep 3'])
@@ -77,10 +77,22 @@ test('the outline topics sit where they belong in the plan, citing the course te
  assert.equal(plan.parts.at(-1).id,'part-further');assert.equal(plan.parts.at(-1).title,'Further topics');
  assert.deepEqual(ids('part-further'),['string-matching','computational-geometry']);
  const outlines=planTopics(plan).filter(t=>t.status==='outline');
- assert.deepEqual(outlines.map(t=>t.id),['sets-relations-functions','network-flow','linear-programming','string-matching','computational-geometry']);
+ assert.deepEqual(outlines.map(t=>t.id),['network-flow','linear-programming','string-matching','computational-geometry']);
  assert.deepEqual(plan.textbooks,[{id:'clrs',citation:'T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein, Introduction to Algorithms, 3rd ed., MIT Press, 2009.'}]);
  assert.ok(files.get('resources.html').includes('T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein, <em>Introduction to Algorithms</em>, 3rd ed., MIT Press, 2009.'),'the citation is the one on the Resources page');
  for(const t of outlines)assert.equal(t.textbook.id,'clrs',t.id);
+});
+
+test('sets, relations and functions is a lesson; its outline URL redirects to the lesson page',()=>{
+ const t=planTopics(plan).find(x=>x.id==='sets-relations-functions');
+ assert.equal(t.status,'lesson');assert.deepEqual(t.pages,['visualizations/sets-relations-functions.html']);assert.equal(t.review,'relations');
+ assert.ok(t.sources.includes('https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/'));
+ const stub=files.get(outlineHref(t.id));
+ assert.ok(stub.includes(GENERATED_MARKER));assert.ok(isRedirect(stub));
+ assert.match(stub,/<meta http-equiv="refresh" content="0; url=\.\.\/visualizations\/sets-relations-functions\.html">/);
+ assert.doesNotMatch(files.get('index.html'),/href="\.\/topics\/sets-relations-functions\.html"/);
+ assert.match(files.get('mastery.html'),/<fieldset id="sets-relations-functions"><legend>Sets, relations and functions<\/legend>/);
+ assert.match(files.get('reference.html'),/<article class="reference-topic" id="sets-relations-functions"><h3>Sets, relations and functions<\/h3><span id="ref-relations" hidden><\/span>/);
 });
 
 test('outline pages carry the label, summary, textbook, sources with licences, shared chrome and plan-order neighbours',()=>{
@@ -105,7 +117,7 @@ test('outline pages carry the label, summary, textbook, sources with licences, s
   assert.ok(files.get('reference.html').includes(`<article class="reference-topic reference-outline" id="${t.id}" data-outline><h3>${escape(t.title)}</h3><p>Outline: ${escape(t.summary)}</p>`),t.id);
   assert.doesNotMatch(files.get('mastery.html'),new RegExp(`id="${t.id}"`),t.id);
  }
- assert.equal(count,5,'exactly five outline topics');
+ assert.equal(count,4,'exactly four outline topics');
 });
 
 test('lesson topics carry the review ids of their pages; review, mastery and storage ids are unchanged',()=>{
@@ -196,8 +208,8 @@ test('generator refuses to overwrite an unmarked page or drop reference-sheet co
 test('every existing reference-sheet entry maps to a plan topic',()=>{
  const entries=[...files.get('reference.html').matchAll(/<article class="reference-topic[^"]*" id="([^"]+)"/g)].map(m=>m[1]);
  const rows=new Map(COURSE.PARTS.flatMap(p=>p.topics.map(r=>[r.id,r.topic])));
- assert.equal(entries.length,50,'45 lesson-card entries and 5 outline entries');
- assert.equal(entries.filter(id=>rows.get(id)!==id||planTopics(plan).find(t=>t.id===id)?.status!=='outline').length,45);
+ assert.equal(entries.length,50,'46 lesson-card entries and 4 outline entries');
+ assert.equal(entries.filter(id=>rows.get(id)!==id||planTopics(plan).find(t=>t.id===id)?.status!=='outline').length,46);
  for(const id of entries)assert.ok(planTopics(plan).some(t=>t.id===rows.get(id)),id);
 });
 

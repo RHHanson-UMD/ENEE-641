@@ -20,6 +20,7 @@ import {approxVertexCover,optimumCover} from '../visualizations/vertex-cover-eng
 import {metricTsp,setCover,trim,exactSubsetSum,approxSubsetSum} from '../visualizations/approximation-engine.js';
 import {prefixTrace} from '../visualizations/parallel-algorithms-engine.js';
 import {analyze,parse,cnfSteps,negationSteps,NEGATION_PRESETS,quantifierOrder} from '../visualizations/logic-engine.js';
+import {relationFrom,properties,equivalenceClasses,isPartialOrder,functionProperties,holder,describe as describeRelation} from '../visualizations/relations-engine.js';
 import {countSelections,exactMoments,fmtQ,Q,add,mul,sub,div} from '../visualizations/probability-engine.js';
 import {arithmeticSum,squareSum,geometricSeries,kxSeries,integralBounds,ratioTail} from '../visualizations/summations-engine.js';
 import {listRank,costs} from '../visualizations/parallel-prefix-engine.js';
@@ -163,6 +164,12 @@ const Z2=tableInsertCosts(9),Z3ops=['push','push','push','push','push',{multipop
 const K1=Object.fromEntries([['a','(p → q) ∧ (q → ¬r) ∧ p ∧ r'],['b','(p ↔ q) ∨ (q ↔ r) ∨ (p ↔ r)'],['c','(p → q) → (¬q → r)']].map(([k,f])=>{const c=analyze(f).classification;return [k,{kind:c.kind,trueRows:c.trueRows}];}));
 const K2=cnfSteps(parse('(p ↔ q) → r')),K3=negationSteps(NEGATION_PRESETS.find(x=>x.id==='bigo').f).at(-1).formula;
 const K4=quantifierOrder(Array.from({length:4},(_,x)=>Array.from({length:4},(_,y)=>(x+y)%4===3)));
+// Sets, relations and functions: original instances, values from site/visualizations/relations-engine.js.
+const E1A=[1,2,3,4,5,6],E1R=relationFrom(E1A,(a,b)=>(a+b)%2===0),E1p=properties(E1A,E1R);
+const E2R=relationFrom(E1A,(a,b)=>Math.abs(a-b)===2),E2p=properties(E1A,E2R);
+const E3f=functionProperties([0,1,2,3,4,5,6,7],[0,1,2,3],Object.fromEntries([0,1,2,3,4,5,6,7].map(x=>[x,Math.floor(x/2)]))),E3g=functionProperties([0,1,2,3],[0,1,2,3,4,5,6,7],Object.fromEntries([0,1,2,3].map(x=>[x,2*x+1])));
+const E4A=[1,2,3,6,9,18],E4R=relationFrom(E4A,(a,b)=>b%a===0),E4has=holder(E4A,E4R);
+const E4inc=E4A.flatMap((a,i)=>E4A.slice(i+1).filter(b=>!E4has(a,b)&&!E4has(b,a)).map(b=>`{${a}, ${b}}`));
 const U3=integralBounds('square',4,15),U4=ratioTail(2,'3/5',4);
 const L1=prefixTrace(Array.from({length:16},(_,i)=>i%5+1));
 const L6=listRank([3,6,1,5,2,4]),L7=costs(6);
@@ -170,6 +177,7 @@ const L6=listRank([3,6,1,5,2,4]),L7=costs(6);
 /** Topics in material-progression order. */
 export const TOPICS=[
  {id:'logic',title:'Logic for algorithms',chapter:'Logic for algorithms; CLRS Ch. 3 and §34.4',page:'visualizations/logic.html'},
+ {id:'relations',title:'Sets, relations and functions',chapter:'CLRS App. B',page:'visualizations/sets-relations-functions.html'},
  {id:'foundations',title:'Foundations, growth and recurrences',chapter:'CLRS Ch. 1–4',page:'visualizations/foundations.html'},
  {id:'summations',title:'Summations and bounds',chapter:'CLRS App. A',page:'visualizations/summations.html'},
  {id:'probability',title:'Counting, probability and indicators',chapter:'CLRS App. C, Ch. 5',page:'visualizations/probability.html'},
@@ -303,7 +311,12 @@ export const ITEMS=[
  T('K1','logic','Logic for algorithms',null,'T','Classify each formula as a tautology, a contradiction or contingent, and count its true rows: (a) (p → q) ∧ (q → ¬r) ∧ p ∧ r; (b) (p ↔ q) ∨ (q ↔ r) ∨ (p ↔ r); (c) (p → q) → (¬q → r).',K1,{explain:'Build the 8-row truth table of each formula. (a) forces p, then q, then ¬r, which clashes with r; (b) among three truth values two must agree; (c) is false only when p, q and r are all false.',source:MCS,page:'visualizations/logic.html'}),
  T('K2','logic','Logic for algorithms',null,'T','Convert (p ↔ q) → r to CNF by rewriting: eliminate ↔ and →, push ¬ inward, distribute ∨ over ∧ and simplify. How many clauses remain?',{cnf:K2.text,clauses:K2.clauses.length},{explain:'¬((¬p ∨ q) ∧ (¬q ∨ p)) ∨ r becomes (p ∧ ¬q) ∨ (q ∧ ¬p) ∨ r; distributing gives four clauses, two of which contain a complementary pair and are dropped.',source:MCS,page:'visualizations/logic.html#evaluator'}),
  T('K3','logic','CLRS Ch. 3',null,'Q','Write the negation of f = O(g), that is of ∃c>0 ∃n₀≥1 ∀n≥n₀ (0 ≤ f(n) ≤ c·g(n)), with ¬ pushed all the way in.',K3,{explain:'Each quantifier flips and keeps its bound, then De Morgan turns the conjunction into a disjunction of the complemented comparisons.',source:W('Big O notation','Big_O_notation'),page:'visualizations/logic.html#asymptotic'}),
- T('K4','logic','Logic for algorithms',null,'Q','On D = {0, 1, 2, 3}, let P(x, y) be “(x + y) mod 4 = 3”. Are ∀x ∃y P(x, y) and ∃y ∀x P(x, y) true? Give the witnesses for the first.',{forallExists:K4.forallExists.value,existsForall:K4.existsForall.value,witnesses:K4.forallExists.witnesses},{explain:'For each x the single witness is y = 3 − x, which changes with x; so no one column is true for every x.',source:MCS,page:'visualizations/logic.html#predicates'})
+ T('K4','logic','Logic for algorithms',null,'Q','On D = {0, 1, 2, 3}, let P(x, y) be “(x + y) mod 4 = 3”. Are ∀x ∃y P(x, y) and ∃y ∀x P(x, y) true? Give the witnesses for the first.',{forallExists:K4.forallExists.value,existsForall:K4.existsForall.value,witnesses:K4.forallExists.witnesses},{explain:'For each x the single witness is y = 3 − x, which changes with x; so no one column is true for every x.',source:MCS,page:'visualizations/logic.html#predicates'}),
+ // Sets, relations and functions (original sets; answers computed by site/visualizations/relations-engine.js)
+ T('E1','relations','CLRS App. B',null,'T','On A = {1, 2, 3, 4, 5, 6}, let R(a, b) hold when a + b is even. Which of reflexive, symmetric and transitive hold? If R is an equivalence relation, list its classes.',{reflexive:E1p.reflexive.holds,symmetric:E1p.symmetric.holds,transitive:E1p.transitive.holds,classes:equivalenceClasses(E1A,E1R)},{explain:'a + a = 2a is even; a + b = b + a; and if a + b and b + c are even, so is a + c = (a + b) + (b + c) − 2b. The two classes are the odd and the even numbers.',source:MCS,page:'visualizations/sets-relations-functions.html#equivalence'}),
+ T('E2','relations','CLRS App. B',null,'T','On A = {1, 2, 3, 4, 5, 6}, let R(a, b) hold when |a − b| = 2. Which of reflexive, symmetric and transitive hold? Give the first counterexample to transitivity, scanning a, then b, then c in increasing order.',{reflexive:E2p.reflexive.holds,symmetric:E2p.symmetric.holds,transitive:E2p.transitive.holds,counterexample:describeRelation(E2R,E1A).transitive.replace(/^no: /,'')},{explain:'No element is 2 away from itself, so R is not reflexive, and |a − b| = |b − a| makes it symmetric. Transitivity applied to R(1, 3) and R(3, 1) would need R(1, 1).',source:MCS,page:'visualizations/sets-relations-functions.html#properties'}),
+ T('E3','relations','CLRS App. B',null,'Q','Classify f: {0, …, 7} → {0, 1, 2, 3}, f(x) = ⌊x/2⌋, and g: {0, 1, 2, 3} → {0, …, 7}, g(x) = 2x + 1, as one-to-one, onto, both or neither.',{f:{injective:E3f.injective,surjective:E3f.surjective},g:{injective:E3g.injective,surjective:E3g.surjective}},{explain:'f(0) = f(1) = 0, so f is not one-to-one, but every b is f(2b), so f is onto. 2x + 1 = 2x′ + 1 forces x = x′, so g is one-to-one, but its values are odd, so it misses 0.',source:MCS,page:'visualizations/sets-relations-functions.html#functions'}),
+ T('E4','relations','CLRS App. B',null,'Q','Is “a divides b” a partial order on the divisors {1, 2, 3, 6, 9, 18} of 18? List the pairs of elements that are incomparable.',{partialOrder:isPartialOrder(E4A,E4R),incomparable:E4inc},{explain:'It is reflexive (a = 1 · a), antisymmetric (a | b and b | a force a = b for positive integers) and transitive. Neither element divides the other for 2 and 3, for 2 and 9, and for 6 and 9.',source:MCS,page:'visualizations/sets-relations-functions.html#partial-orders'})
 ];
 export const PLACEHOLDER={id:'L5',topic:'parallel',title:'Parallel algorithms: further topics',body:'More parallel-algorithm material will be added here.'};
 
@@ -313,6 +326,10 @@ export const MASTERY=[
  ['logic','implication','tell an implication from its converse and inverse, and use the contrapositive and De Morgan’s laws.'],
  ['logic','quantifiers','negate a quantified statement and explain why ∀x ∃y and ∃y ∀x differ.'],
  ['logic','proof-patterns','write f = O(g) and a loop invariant as quantified statements and choose a proof pattern for a claim.'],
+ ['relations','sets','use union, intersection, difference and complement, De Morgan’s laws for sets, and the sizes of A × B and the power set.'],
+ ['relations','properties','test a relation for reflexivity, symmetry and transitivity and give a counterexample when one fails.'],
+ ['relations','equivalence','list the classes of an equivalence relation and explain why they partition the set.'],
+ ['relations','orders-functions','recognise a partial order, and tell one-to-one, onto and bijective functions apart.'],
  ['foundations','loop-invariant','state the insertion-sort loop invariant and show initialisation, maintenance and termination.'],
  ['foundations','recurrences','solve divide-and-conquer recurrences with the master theorem, a recursion tree or substitution.'],
  ['summations','closed-forms','evaluate arithmetic, geometric, differentiated geometric, harmonic and telescoping sums in closed form.'],

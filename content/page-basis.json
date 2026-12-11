@@ -16,6 +16,10 @@
     {
       "page": "visualizations/logic.html",
       "basis": "syllabus-open-sources"
+    },
+    {
+      "page": "visualizations/sets-relations-functions.html",
+      "basis": "syllabus-open-sources"
     }
   ]
 }
