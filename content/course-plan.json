@@ -35,9 +35,17 @@
             "section": "App. B.1–B.3"
           },
           "sources": [
-            "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+            "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+            "https://discrete.openmathbooks.org/dmoi4.html",
+            "https://rhhanson-umd.github.io/math/set-theory/",
+            "https://rhhanson-umd.github.io/math/relations-equivalence-orders/",
+            "https://rhhanson-umd.github.io/math/functions-injective-surjective/"
           ],
-          "status": "outline"
+          "status": "lesson",
+          "pages": [
+            "visualizations/sets-relations-functions.html"
+          ],
+          "review": "relations"
         },
         {
           "id": "foundations",

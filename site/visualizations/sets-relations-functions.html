@@ -1,0 +1,161 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sets, relations and functions | ENEE 641</title><meta name="description" content="Set operations, binary relations and their reflexive, symmetric and transitive properties, equivalence relations and the classes they create, partial orders, and one-to-one and onto functions, with original examples and an interactive relation explorer."><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"><script defer src="../assets/course.js"></script><style>
+.lab{max-width:1080px;margin:auto;padding:35px 20px 90px}.lab h1{font:700 clamp(32px,5vw,54px)/1.12 'Space Grotesk',sans-serif}.lab p,.lab li{line-height:1.65;color:var(--muted)}.lab a{text-decoration:underline}.lead{font-size:18px}.panel{background:var(--surface);border:1px solid var(--line);padding:23px;border-radius:14px;margin:20px 0}.panel h3{margin-top:22px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;margin:14px 0}.field{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:100%}.field label{font-size:13px;color:var(--muted)}
+.controls select,.actions button{border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);padding:9px 10px;font:inherit;max-width:100%}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.actions button{cursor:pointer}.actions button:hover{border-color:var(--mint)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:1px}
+.result{display:block;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;background:var(--surface2);padding:12px 14px;margin:10px 0;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}.stat{background:var(--surface2);border-radius:10px;padding:10px 12px}.stat span{display:block;font-size:12px;color:var(--muted)}.stat output{display:block;color:var(--ink);overflow-wrap:anywhere}
+.fine{font-size:12.5px!important;color:var(--faint)!important}.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto;max-width:100%}.tt{border-collapse:collapse;margin:10px 0;font-variant-numeric:tabular-nums}.tt th,.tt td{border:1px solid var(--line);padding:6px 10px;text-align:center;color:var(--ink)}.tt th[scope=row],.tt td.left{text-align:left}.tt td.yes{color:var(--mint);font-weight:700}.tt td.no{color:var(--warm);font-weight:700}
+.explorer-row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.grid{border-collapse:collapse;margin:6px 0}.grid th{color:var(--muted);font-weight:600;padding:4px 8px}.grid td{padding:3px}
+.grid button{position:relative;width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 16px ui-monospace,SFMono-Regular,Menlo,monospace;cursor:pointer}.grid button[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:var(--bg)}.grid button.diag{border-style:dashed}.grid button[aria-pressed="true"].diag{border-style:solid}
+.figure-wrap{overflow-x:auto;max-width:100%;background:var(--surface2);border-radius:10px;padding:8px}.figure-wrap svg{display:block;max-width:none}.figure-wrap:focus-visible{outline:3px solid var(--mint)}
+svg text{fill:var(--ink);font:600 16px ui-sans-serif,system-ui,sans-serif}svg .node{fill:var(--surface);stroke:var(--faint);stroke-width:2}svg .arc{fill:none;stroke:var(--mint);stroke-width:2}svg .head{fill:var(--mint)}
+details.answer{margin:8px 0 14px}details.answer summary{cursor:pointer;color:var(--ink)}details.answer p{margin:6px 0}
+.callout{border-left:4px solid var(--mint);padding:8px 14px;background:var(--surface2);border-radius:0 10px 10px 0}
+@media(max-width:600px){.lab{padding:26px 14px 65px}.panel{padding:15px}.field{flex:1 1 100%}.field select{width:100%}}
+</style></head><body><a class="skip-link" href="#main">Skip to content</a><!-- site-nav --><header class="site-header"><div class="container nav-row"><div class="brand"><a class="brand-mark" href="https://rhhanson-umd.github.io/" aria-label="RHH. Learning Lab home: all courses">RHH<span>.</span></a><a class="brand-label" href="../index.html"><strong>ENEE 641</strong><small>Learning Lab · RHHanson / UMD</small></a></div><nav class="site-nav" aria-label="Primary"><a href="../index.html#topics">Topics</a><a href="../study-guide.html">Study guide</a><a href="../resources.html">Resources</a><a href="../search.html">Search</a><a href="https://rhhanson-umd.github.io/">All courses</a></nav><div class="nav-actions"><button class="theme-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">☾</button><a class="nav-github" href="https://github.com/RHHanson-UMD/ENEE-641" target="_blank" rel="noopener noreferrer">Source ↗</a></div></div></header><nav class="study-tools container" aria-label="Study tools"><a href="../review.html">Mixed review</a><a href="../reference.html">Reference sheet</a><a href="../mastery.html">Mastery checks</a></nav><!-- /site-nav -->
+<!-- on-this-page --><div class="container"><nav class="on-this-page" aria-label="On this page"><a href="#sets">Sets and set operations</a><a href="#relations">Binary relations</a><a href="#properties">Reflexive, symmetric and transitive</a><a href="#equivalence">Equivalence relations and their classes</a><a href="#explorer">Relation explorer</a><a href="#partial-orders">Antisymmetry and partial orders</a><a href="#functions">Functions: one-to-one, onto and bijective</a><a href="#misconceptions">Common mistakes</a><a href="#practice">Practice</a><a href="#sources">Source and scope</a></nav></div><!-- /on-this-page -->
+<main id="main" class="lab" data-basis="syllabus-open-sources"><div class="course-eyebrow">FOUNDATIONS / SETS, RELATIONS AND FUNCTIONS</div><h1>Sets, relations and functions</h1>
+<p class="lead">Graphs, orders, hash functions and reductions are all built from sets, relations and functions. This page sets up the set operations, then develops binary relations: the reflexive, symmetric and transitive properties, equivalence relations and the classes they create, partial orders, and functions that are one-to-one, onto or both.</p>
+<p class="fine">Original illustration: every set, relation, function, figure and practice question on this page was written for this site, and the explorer's readouts are computed in your browser from the pairs you choose.</p>
+<div class="panel"><h2>Objectives and prerequisites</h2><p>After working through this page you should be able to:</p><ul><li>apply union, intersection, difference and complement, and count A × B and the power set;</li><li>write a binary relation as a set of pairs, a 0/1 matrix or a directed graph;</li><li>test a relation for reflexivity, symmetry and transitivity, and give a counterexample when a property fails;</li><li>list the classes of an equivalence relation and explain why they partition the set;</li><li>recognise a partial order, and tell one-to-one, onto and bijective functions apart.</li></ul><p><strong>Prerequisites:</strong> the quantifiers and implications of <a href="./logic.html#predicates">Logic for algorithms</a>.</p>
+<p class="fine" id="conventions"><strong>Conventions.</strong> A relation R on a set A is a set of ordered pairs from A × A, and R(a, b) means (a, b) ∈ R. ¬R(a, b) means the pair is not in R. A ⊆ B means every element of A is in B; Ā is the complement of A in a stated universe U; ℘(A) is the power set of A; |A| is the number of elements. a ≡ b (mod m) means m divides a − b, and a | b means a divides b. Sets on this page are finite unless a sentence says otherwise.</p></div>
+
+<section class="panel" id="sets"><h2>Sets and set operations</h2>
+<p>A <strong>set</strong> is a collection of distinct elements; order and repetition do not matter, so {3, 1, 3} = {1, 3}. For sets A and B inside a universe U:</p>
+<ul><li><strong>union</strong> A ∪ B = {x : x ∈ A ∨ x ∈ B}, <strong>intersection</strong> A ∩ B = {x : x ∈ A ∧ x ∈ B}, <strong>difference</strong> A − B = {x : x ∈ A ∧ x ∉ B}, <strong>complement</strong> Ā = U − A;</li>
+<li><strong>De Morgan's laws for sets:</strong> the complement of A ∪ B is Ā ∩ B̄, and the complement of A ∩ B is Ā ∪ B̄. They are the logical De Morgan laws applied to the membership test x ∈ A;</li>
+<li><strong>Cartesian product</strong> A × B = {(a, b) : a ∈ A, b ∈ B}, with |A × B| = |A| · |B|;</li>
+<li><strong>power set</strong> ℘(A), the set of all subsets of A, with |℘(A)| = 2<sup>|A|</sup>: each element is either in a subset or not;</li>
+<li><strong>inclusion–exclusion</strong> for two sets: |A ∪ B| = |A| + |B| − |A ∩ B|.</li></ul>
+<p class="callout" id="sets-example"><strong>Worked example.</strong> Let U = {1, …, 10}, A = {2, 4, 6, 8, 10} (the even numbers) and B = {3, 6, 9} (the multiples of 3). Then A ∩ B = {6}, A − B = {2, 4, 8, 10}, and |A ∪ B| = 5 + 3 − 1 = 7. The complement of A ∪ B is {1, 5, 7}, which equals Ā ∩ B̄ = {1, 3, 5, 7, 9} ∩ {1, 2, 4, 5, 7, 8, 10}.</p></section>
+
+<section class="panel" id="relations"><h2>Binary relations</h2>
+<p>A <strong>binary relation on A</strong> is a subset R ⊆ A × A. We write R(a, b) when (a, b) ∈ R; some texts write a R b for the same thing. Because a relation is just a subset of A × A, a set with n elements carries 2<sup>n²</sup> relations; already 65,536 when n = 4.</p>
+<p>Three pictures of the same relation are useful:</p>
+<ul><li>a <strong>list of pairs</strong>, such as R = {(1, 1), (1, 2), (2, 2)};</li>
+<li>a <strong>0/1 matrix</strong> with a 1 in row a, column b exactly when R(a, b). This is the adjacency matrix of <a href="./graph-traversal.html#representations">graph representations</a>;</li>
+<li>a <strong>directed graph</strong> on A with an edge a → b for each pair, and a loop at a when R(a, a).</li></ul>
+<p>Familiar examples: equality on any set; ≤ and &lt; on numbers; “a divides b” on positive integers; “u and v are connected” on the vertices of an undirected graph; and a ≡ b (mod m) on the integers.</p></section>
+
+<section class="panel" id="properties"><h2>Reflexive, symmetric and transitive</h2>
+<p>Each property is a quantified statement over A, so each fails with a concrete counterexample.</p>
+<ul><li><strong>Reflexive:</strong> R(a, a) for all a ∈ A. In the matrix, every diagonal entry is 1; in the graph, every vertex has a loop. A counterexample is one element a with ¬R(a, a).</li>
+<li><strong>Symmetric:</strong> R(a, b) ⇒ R(b, a) for all a, b ∈ A. The matrix equals its transpose; every edge has its reverse. A counterexample is one pair with R(a, b) and ¬R(b, a).</li>
+<li><strong>Transitive:</strong> R(a, b) ∧ R(b, c) ⇒ R(a, c) for all a, b, c ∈ A. Every path of two edges has a shortcut edge. A counterexample is a triple with R(a, b), R(b, c) and ¬R(a, c).</li></ul>
+<p>The three properties are independent: each combination of “holds” and “fails” occurs for some relation. The table below shows five of the eight combinations, and the explorer reaches the rest. A property can also hold <em>vacuously</em>: the empty relation is symmetric and transitive because no pair can break either rule, but it is not reflexive on a nonempty set.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Property check table"><table class="tt" id="property-table"><caption class="fine">✓ means the property holds and ✗ means it fails; the last column gives the first counterexample for each ✗.</caption>
+<thead><tr><th scope="col">Relation</th><th scope="col">Set</th><th scope="col">Reflexive</th><th scope="col">Symmetric</th><th scope="col">Transitive</th><th scope="col">Counterexample</th></tr></thead>
+<tbody>
+<tr data-example="mod3"><th scope="row">a ≡ b (mod 3)</th><td>{0, …, 8}</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="left">none: an equivalence relation</td></tr>
+<tr data-example="divides"><th scope="row">a divides b</th><td>{1, 2, 3, 4, 6, 12}</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td><td class="left">S: 1 divides 2, but 2 does not divide 1</td></tr>
+<tr data-example="near"><th scope="row">|a − b| ≤ 1</th><td>{1, 2, 3, 4}</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td><td class="left">T: R(1, 2) and R(2, 3), but ¬R(1, 3)</td></tr>
+<tr data-example="less"><th scope="row">a &lt; b</th><td>{1, 2, 3, 4}</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="left">R: ¬(1 &lt; 1); S: 1 &lt; 2, but ¬(2 &lt; 1)</td></tr>
+<tr data-example="empty"><th scope="row">the empty relation</th><td>{1, 2, 3}</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td><td class="left">R: ¬R(1, 1)</td></tr>
+</tbody></table></div>
+<p>Two rows deserve a second look. “Divides” is reflexive (a = 1 · a) and transitive (if b = ka and c = lb then c = (lk)a), but symmetry fails as soon as a is a proper divisor of b. The relation |a − b| ≤ 1 is reflexive and symmetric, yet it is not transitive: being one step apart twice can put two elements two steps apart. So a relation can be symmetric without being transitive.</p></section>
+
+<section class="panel" id="equivalence"><h2>Equivalence relations and their classes</h2>
+<p>An <strong>equivalence relation</strong> is a relation that is reflexive, symmetric and transitive. It says when two elements are “the same” for some purpose. The <strong>equivalence class</strong> of a is [a] = {x ∈ A : R(a, x)}.</p>
+<p class="callout"><strong>Theorem.</strong> The equivalence classes of an equivalence relation on A partition A: every class is nonempty, every element of A lies in some class, and two classes are either equal or disjoint.</p>
+<p><strong>Proof sketch.</strong> Reflexivity gives a ∈ [a], so each class is nonempty and the classes cover A. Now suppose [a] and [b] share an element c, so R(a, c) and R(b, c). Symmetry gives R(c, b), and transitivity on R(a, c) and R(c, b) gives R(a, b). Then for any x ∈ [b] we have R(b, x), and transitivity on R(a, b) and R(b, x) gives R(a, x), so [b] ⊆ [a]. The same argument with a and b swapped gives [a] ⊆ [b], so the classes are equal. Hence two classes that meet are the same class. ∎</p>
+<p>The converse also holds: given a partition of A into blocks, “a and b lie in the same block” is an equivalence relation whose classes are exactly the blocks. Equivalence relations and partitions are two descriptions of one idea.</p>
+<p class="callout" id="mod3-example"><strong>Worked example.</strong> On A = {0, 1, …, 8}, congruence mod 3 relates a and b when 3 divides a − b. It is reflexive (3 divides 0), symmetric (3 divides a − b exactly when it divides b − a) and transitive (a − c = (a − b) + (b − c)). Its classes are the remainders on division by 3: [0] = {0, 3, 6}, [1] = {1, 4, 7} and [2] = {2, 5, 8}. There are 3 classes of 3 elements each, and together they cover the 9 elements exactly once.</p>
+<p>Transitivity is what makes the classes disjoint. For |a − b| ≤ 1 on {1, 2, 3, 4}, the sets [2] = {1, 2, 3} and [3] = {2, 3, 4} overlap without being equal, so they do not form a partition.</p></section>
+
+<section class="panel" id="explorer"><h2>Relation explorer</h2>
+<p>Each button in the matrix is one pair (row, column) of A × A for A = {a, b, c, d}. Press a button (or focus it and press Enter or Space) to add or remove the pair. The readouts recheck the three properties, report the first counterexample in row-by-row order, and list the classes when R is an equivalence relation. Diagonal buttons have dashed borders.</p>
+<div class="controls"><div class="field"><label for="rx-preset">Starting relation</label><select id="rx-preset"><option value="default" selected>Original example</option><option value="two-classes">Two classes</option><option value="chain">A chain a, b, c, d</option><option value="empty">Empty relation</option><option value="all">All pairs</option></select></div></div>
+<div class="actions"><button type="button" id="rx-reset">Reset</button></div>
+<div class="explorer-row"><div class="table-wrap"><table class="grid" id="rx-grid" aria-label="Relation matrix: row a, column b is the pair (a, b)"><thead><tr><th scope="col"><span class="fine">row, column</span></th><th scope="col">a</th><th scope="col">b</th><th scope="col">c</th><th scope="col">d</th></tr></thead><tbody></tbody></table></div>
+<div class="figure-wrap" tabindex="0" role="region" aria-label="Directed graph of the relation"><svg id="rx-graph" role="img" aria-labelledby="rx-graph-title" viewBox="0 0 260 220" width="260" height="220"><title id="rx-graph-title">Directed graph of the relation</title></svg></div></div>
+<div class="stats"><div class="stat"><span>Pairs</span><output id="rx-count"></output></div><div class="stat"><span>Reflexive</span><output id="rx-ref"></output></div><div class="stat"><span>Symmetric</span><output id="rx-sym"></output></div><div class="stat"><span>Transitive</span><output id="rx-tra"></output></div><div class="stat"><span>Equivalence relation</span><output id="rx-eq"></output></div></div>
+<p class="result formula" id="rx-pairs" role="status"></p>
+<p class="fine">The original example starts reflexive and symmetric but not transitive. Add (a, c) and (c, a) and it becomes an equivalence relation with the classes {a, b, c} and {d}. The chain preset is the order a ≤ b ≤ c ≤ d: reflexive and transitive, but not symmetric.</p></section>
+
+<section class="panel" id="partial-orders"><h2>Antisymmetry and partial orders</h2>
+<p>A relation is <strong>antisymmetric</strong> when R(a, b) ∧ R(b, a) ⇒ a = b: two different elements are never related in both directions. Antisymmetric is not the opposite of symmetric; equality is both, and {(a, b), (b, a), (b, c)} on {a, b, c} is neither.</p>
+<p>A <strong>partial order</strong> is reflexive, antisymmetric and transitive. “Divides” on {1, 2, 3, 4, 6, 12} is a partial order: if a | b and b | a for positive integers then a = b. It is only partial, because 2 and 3 are <em>incomparable</em>: neither divides the other. A <strong>total order</strong> such as ≤ on numbers also makes every two elements comparable. A <a href="./graph-traversal.html#topological">topological order</a> of a directed acyclic graph lists its vertices in a total order that extends the partial order “u reaches v”.</p></section>
+
+<section class="panel" id="functions"><h2>Functions: one-to-one, onto and bijective</h2>
+<p>A <strong>function</strong> f: A → B is a relation from A to B, a subset of A × B, that pairs each a ∈ A with exactly one f(a) ∈ B. A is the domain and B the codomain; the image is {f(a) : a ∈ A}.</p>
+<ul><li><strong>One-to-one (injective):</strong> f(a) = f(a′) ⇒ a = a′. No two inputs share an output.</li>
+<li><strong>Onto (surjective):</strong> every b ∈ B equals f(a) for some a ∈ A. The image is all of B.</li>
+<li><strong>Bijective:</strong> both one-to-one and onto. A bijection has an inverse f<sup>−1</sup>: B → A, and for finite sets it shows |A| = |B|.</li></ul>
+<p>For finite sets, a one-to-one f needs |A| ≤ |B| (the pigeonhole principle) and an onto f needs |A| ≥ |B|. When |A| = |B|, f is one-to-one exactly when it is onto. There are |B|<sup>|A|</sup> functions from A to B.</p>
+<div class="callout" id="function-examples"><p><strong>Worked examples.</strong></p><ul>
+<li>f: {0, …, 5} → {0, 1, 2}, f(x) = x mod 3, is onto but not one-to-one: f(0) = f(3) = 0.</li>
+<li>g: {0, 1, 2, 3} → {0, …, 7}, g(x) = 2x, is one-to-one but not onto: no input gives 1.</li>
+<li>h: {0, …, 4} → {0, …, 4}, h(x) = 2x mod 5, takes the values 0, 2, 4, 1, 3, so it is a bijection.</li></ul>
+<p>Every function also defines an equivalence relation on its domain: a ~ a′ when f(a) = f(a′). Its classes are the sets of inputs with the same output. For x mod 3 on {0, …, 8} these are the three classes of congruence mod 3 above.</p></div></section>
+
+<section class="panel" id="misconceptions"><h2>Common mistakes</h2><ul>
+<li><strong>Checking a property on one example.</strong> Reflexive, symmetric and transitive are “for all” statements; one pair or triple can refute them, but checking a few cases does not prove them.</li>
+<li><strong>“Symmetric and transitive imply reflexive.”</strong> They do not: the empty relation on {1, 2, 3} is symmetric and transitive but not reflexive. They only force R(a, a) for an a that is related to something.</li>
+<li><strong>Forgetting the triple with a = c.</strong> Transitivity includes R(a, b) ∧ R(b, a) ⇒ R(a, a); a symmetric relation that contains (1, 3) but not (1, 1) is not transitive.</li>
+<li><strong>Treating antisymmetric as “not symmetric”.</strong> Equality is both; many relations are neither.</li>
+<li><strong>Overlapping “classes”.</strong> If the sets [a] overlap without being equal, the relation is not transitive, so it is not an equivalence relation.</li>
+<li><strong>Confusing the codomain with the image.</strong> Onto compares the image with the whole codomain B; changing B can change the answer.</li></ul></section>
+
+<section class="panel" id="practice"><h2>Practice</h2>
+<p>Independent practice: original questions, each with its answer hidden until you open it. You can check the relation questions by entering the pairs in the explorer.</p>
+<ol>
+<li id="practice-1"><p>On A = {a, b, c, d}, let R = {(a, a), (b, b), (c, c), (d, d), (a, c), (c, a), (c, d), (d, c), (a, d), (d, a)}. Which of reflexive, symmetric and transitive hold? If R is an equivalence relation, how many classes does it have?</p>
+<details class="answer"><summary>Show answer</summary><p>All three hold, so R is an equivalence relation. It has <strong>2 classes</strong>: {a, c, d} and {b}. The pairs among a, c and d are all present, and b is related only to itself.</p></details></li>
+<li id="practice-2"><p>On A = {a, b, c, d}, let R = {(a, b), (b, c), (a, c), (d, d)}. Which of reflexive, symmetric, antisymmetric and transitive hold?</p>
+<details class="answer"><summary>Show answer</summary><p>Not reflexive: (a, a) is missing. Not symmetric: (a, b) is in R but (b, a) is not. Antisymmetric: no two different elements are related both ways. Transitive: the only two-step path is (a, b), (b, c), and (a, c) is present; (d, d) followed by (d, d) gives (d, d).</p></details></li>
+<li id="practice-3"><p>On {1, 2, …, 10}, let a ~ b when a and b leave the same remainder on division by 4. How many equivalence classes are there, and what are their sizes?</p>
+<details class="answer"><summary>Show answer</summary><p><strong>4 classes</strong>: {1, 5, 9}, {2, 6, 10}, {3, 7} and {4, 8}, of sizes 3, 3, 2 and 2.</p></details></li>
+<li id="practice-4"><p>Is f: {0, …, 6} → {0, …, 6}, f(x) = 3x mod 7, one-to-one? Onto?</p>
+<details class="answer"><summary>Show answer</summary><p>Both, so f is a bijection: its values for x = 0, …, 6 are 0, 3, 6, 2, 5, 1, 4, each element of the codomain exactly once.</p></details></li></ol></section>
+
+<section class="panel" id="sources"><h2>Source and scope</h2>
+<p><strong>Textbook:</strong> T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein, <em>Introduction to Algorithms</em>, 3rd ed., MIT Press: Appendix B.1–B.3 (sets, relations and functions).</p>
+<p><strong>Free references</strong> (further reading, not required): E. Lehman, F. T. Leighton and A. R. Meyer, <a href="https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/" rel="noopener noreferrer"><em>Mathematics for Computer Science</em>, MIT OpenCourseWare 6.042J</a> (CC BY-NC-SA 4.0); O. Levin, <a href="https://discrete.openmathbooks.org/dmoi4.html" rel="noopener noreferrer"><em>Discrete Mathematics: An Open Introduction</em>, 4th edition</a> (CC BY-SA 4.0).</p>
+<p><strong>Math Concepts refreshers:</strong> <a href="https://rhhanson-umd.github.io/math/set-theory/" rel="noopener noreferrer">Set theory</a>, <a href="https://rhhanson-umd.github.io/math/relations-equivalence-orders/" rel="noopener noreferrer">Relations, equivalence and partial orders</a> and <a href="https://rhhanson-umd.github.io/math/functions-injective-surjective/" rel="noopener noreferrer">Injective and surjective functions</a>.</p>
+<p class="fine">Scope: finite sets and binary relations on one set, with functions between two sets. All explanations, sets, relations, functions, figures and practice questions are original; no text, example or figure is copied from the references.</p></section>
+<!-- lesson-sequence --><nav class="lesson-sequence" aria-label="Lesson sequence"><span>Builds on: <a href="./logic.html" rel="prev">Logic for algorithms</a></span><span>Next: <a href="./foundations.html" rel="next">Foundations and recurrences</a></span></nav><!-- /lesson-sequence -->
+</main><footer><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">RHH<span>.</span></span><span>Independent educational project.<br>Not an official University of Maryland website.</span></div><div class="footer-links"><a href="../">ENEE 641</a><a href="https://rhhanson-umd.github.io/">All courses</a><a href="../resources.html">References</a><a href="https://github.com/RHHanson-UMD/ENEE-641">GitHub</a><a href="https://github.com/RHHanson-UMD/RHHanson-UMD.github.io/blob/main/docs/RIGHTS.md" rel="noopener noreferrer">Rights &amp; takedown</a></div></div></footer><script type="module">
+import {GRID_SET,GRID_PRESETS,DEFAULT_GRID,describe,holder,toggle} from './relations-engine.js';
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const svg=(tag,attrs={},text)=>{const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;return n;};
+const POS={a:[50,50],b:[210,50],c:[210,170],d:[50,170]},RADIUS=18;
+let R=[];
+// Matrix of toggle buttons: row x, column y is the pair (x, y).
+const body=$('rx-grid').querySelector('tbody');
+for(const x of GRID_SET){
+ const tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';th.textContent=x;tr.append(th);
+ for(const y of GRID_SET){const td=document.createElement('td'),b=document.createElement('button');b.type='button';b.dataset.pair=x+y;if(x===y)b.className='diag';const name=document.createElement('span');name.className='sr-only';name.textContent=`R(${x}, ${y}): `;b.append(name,document.createElement('span'));
+  b.addEventListener('click',()=>{R=toggle(R,x,y);draw();});td.append(b);tr.append(td);}
+ body.append(tr);
+}
+function arrow(x1,y1,x2,y2,offset){
+ const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,nx=-uy*offset,ny=ux*offset;
+ const sx=x1+ux*(RADIUS+2)+nx,sy=y1+uy*(RADIUS+2)+ny,ex=x2-ux*(RADIUS+3)+nx,ey=y2-uy*(RADIUS+3)+ny;
+ const hx=ex-ux*9,hy=ey-uy*9;
+ return [svg('line',{class:'arc',x1:sx.toFixed(1),y1:sy.toFixed(1),x2:hx.toFixed(1),y2:hy.toFixed(1)}),
+  svg('polygon',{class:'head',points:[[ex,ey],[hx-uy*5,hy+ux*5],[hx+uy*5,hy-ux*5]].map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')})];
+}
+function loop(x,y){
+ // A small circle on the outer side of the node, away from the centre of the figure.
+ const ox=x<130?-1:1,oy=y<110?-1:1,cx=x+ox*20,cy=y+oy*20;
+ return [svg('circle',{class:'arc',cx,cy,r:11})];
+}
+function draw(){
+ const has=holder(GRID_SET,R),d=describe(R);
+ for(const b of body.querySelectorAll('button')){const on=has(b.dataset.pair[0],b.dataset.pair[1]);b.setAttribute('aria-pressed',String(on));b.lastChild.textContent=on?'1':'0';}
+ $('rx-count').textContent=d.count;$('rx-ref').textContent=d.reflexive;$('rx-sym').textContent=d.symmetric;$('rx-tra').textContent=d.transitive;$('rx-eq').textContent=d.equivalence;$('rx-pairs').textContent=d.pairs;
+ const parts=[svg('title',{id:'rx-graph-title'},`Directed graph of the relation on {a, b, c, d}: ${d.pairs}`)];
+ for(const [x,y] of R){const [x1,y1]=POS[x],[x2,y2]=POS[y];parts.push(...(x===y?loop(x1,y1):arrow(x1,y1,x2,y2,has(y,x)?5:0)));}
+ for(const v of GRID_SET){const [x,y]=POS[v];parts.push(svg('circle',{class:'node',cx:x,cy:y,r:RADIUS}),svg('text',{x,y:y+6,'text-anchor':'middle'},v));}
+ $('rx-graph').replaceChildren(...parts);
+}
+function load(id){R=(GRID_PRESETS.find(p=>p.id===id)??DEFAULT_GRID).pairs.map(p=>[...p]);draw();}
+$('rx-preset').addEventListener('change',()=>load($('rx-preset').value));
+$('rx-reset').addEventListener('click',()=>{$('rx-preset').value=DEFAULT_GRID.id;load(DEFAULT_GRID.id);});
+load(DEFAULT_GRID.id);
+</script></body></html>

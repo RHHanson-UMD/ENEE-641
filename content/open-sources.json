@@ -399,6 +399,26 @@
       "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/",
       "title": "MIT OCW 6.006, Introduction to Algorithms (Fall 2011)",
       "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "url": "https://discrete.openmathbooks.org/dmoi4.html",
+      "title": "O. Levin, Discrete Mathematics: An Open Introduction, 4th edition",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/set-theory/",
+      "title": "Set theory",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/relations-equivalence-orders/",
+      "title": "Relations, equivalence and partial orders",
+      "license": "See source"
+    },
+    {
+      "url": "https://rhhanson-umd.github.io/math/functions-injective-surjective/",
+      "title": "Injective and surjective functions",
+      "license": "See source"
     }
   ]
 }

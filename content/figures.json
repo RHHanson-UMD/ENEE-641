@@ -323,6 +323,16 @@
         "date": "2026-12-07",
         "by": "Claude Code inventory; owner confirmation pending"
       }
+    },
+    {
+      "figure_id": "visualizations-sets-relations-functions-html-svg-id-rx-graph",
+      "page": "visualizations/sets-relations-functions.html",
+      "basis": "original-computed",
+      "generator": "site/visualizations/sets-relations-functions.html; site/visualizations/relations-engine.js",
+      "reviewed": {
+        "date": "2026-12-10",
+        "by": "Claude Code inventory; owner confirmation pending"
+      }
     }
   ]
 }

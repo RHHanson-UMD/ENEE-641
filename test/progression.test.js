@@ -61,7 +61,7 @@ test('index: lead cards of a part come right after its heading, before its chapt
   for(const c of lead(p)){const m=main.slice(at).match(/^\s*<div class="demo-card[^"]*">[\s\S]*?href="\.\/([\w/-]+\.html)"[^>]*>[^<]*<\/a><\/div>/);assert.equal(m?.[1],c,p.id+': '+c);at+=m[0].length;}
   assert.match(main.slice(at),new RegExp(`^\\s*<details class="chapter-group" id="chapter-${chaptersOf(p)[0]}">`),p.id);
  }
- assert.deepEqual(lead(PARTS.find(p=>p.id==='part-foundations')),['visualizations/logic.html','topics/sets-relations-functions.html']);
+ assert.deepEqual(lead(PARTS.find(p=>p.id==='part-foundations')),['visualizations/logic.html','visualizations/sets-relations-functions.html']);
  assert.equal(SEQUENCE[0].page,'logic.html','the logic lesson opens the sequence');
  assert.equal(PATH[0].href,'visualizations/logic.html','the logic lesson opens the reading path');
 });
@@ -115,7 +115,7 @@ test('generated content is up to date (run node scripts/build-sequence.mjs)',()=
 });
 
 test('review topics and the Midterm II explorer list follow the progression',()=>{
- assert.deepEqual(TOPICS.map(t=>t.id),['logic','foundations','summations','probability','sorting','hashing','trees','augmented','dp','greedy','mst','amortized','graphs','paths','np','approx','parallel','prefix']);
+ assert.deepEqual(TOPICS.map(t=>t.id),['logic','relations','foundations','summations','probability','sorting','hashing','trees','augmented','dp','greedy','mst','amortized','graphs','paths','np','approx','parallel','prefix']);
  const e2=read('reviews/exam-2.html'),order=SEQUENCE.map(x=>x.page);
  const links=[...e2.matchAll(/<a href="\.\.\/visualizations\/([\w-]+\.html)">/g)].map(m=>m[1]);
  assert.ok(links.length>=6);
