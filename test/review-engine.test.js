@@ -272,3 +272,43 @@ test('probability: indicator expectations, counts and Bayes checked by enumerati
  const defective=100,flagD=defective*19/20,flagG=(5000-defective)/25;
  assert.equal(item('C4').answer.answer,frac(flagD,flagD+flagG));assert.equal(item('C4').answer.flagged,frac(flagD+flagG,5000));
 });
+
+// Exact expected comparison count of randomized quicksort (random pivot, then a
+// last-element partition that sends keys <= pivot to the left), by enumerating
+// every pivot choice. Written from the definition, without the engine.
+const qsExpected=a=>{
+ if(a.length<2)return 0;
+ let total=0;
+ for(let i=0;i<a.length;i++){
+  const b=[...a];[b[i],b[b.length-1]]=[b[b.length-1],b[i]];
+  const x=b[b.length-1],rest=b.slice(0,-1);
+  const left=rest.filter(v=>v<=x),right=rest.filter(v=>v>x);
+  total+=rest.length+qsExpected(left)+qsExpected(right);
+ }
+ return total/a.length;
+};
+const qsCounts=a=>{ // every possible comparison count over all pivot sequences
+ if(a.length<2)return new Set([0]);
+ const out=new Set();
+ for(let i=0;i<a.length;i++){
+  const b=[...a];[b[i],b[b.length-1]]=[b[b.length-1],b[i]];
+  const x=b[b.length-1],rest=b.slice(0,-1);
+  for(const l of qsCounts(rest.filter(v=>v<=x)))for(const r of qsCounts(rest.filter(v=>v>x)))out.add(rest.length+l+r);
+ }
+ return out;
+};
+test('randomized quicksort entry: distinct keys stated, pair probability and the equal-key cost',()=>{
+ const e=ITEMS.find(x=>x.title==='Randomized quicksort: expected comparisons');
+ assert.ok(e);assert.match(e.body,/^Assume the n keys are distinct/);
+ assert.match(e.body,/2\/\(j − i \+ 1\)/);assert.match(e.body,/n\(n − 1\)\/2/);
+ // three distinct keys: pairs (1,2), (2,3) and (1,3) give 1 + 1 + 2/3
+ assert.ok(Math.abs(qsExpected([3,1,2])-8/3)<1e-12);
+ let sum=0;for(let i=1;i<=3;i++)for(let j=i+1;j<=3;j++)sum+=2/(j-i+1);
+ assert.ok(Math.abs(sum-8/3)<1e-12);
+ // distinct keys agree with the pair formula for larger n
+ for(const n of [4,5,6]){let s=0;for(let i=1;i<=n;i++)for(let j=i+1;j<=n;j++)s+=2/(j-i+1);
+  assert.ok(Math.abs(qsExpected([...Array(n)].map((_,k)=>(k*7)%n))-s)<1e-9,`n=${n}`);}
+ // equal keys: exactly n(n-1)/2 whatever the pivots
+ assert.deepEqual([...qsCounts([5,5,5])],[3]);
+ for(const n of [2,4,5])assert.deepEqual([...qsCounts(Array(n).fill(1))],[n*(n-1)/2]);
+});
