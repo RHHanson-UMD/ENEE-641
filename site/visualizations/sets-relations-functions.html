@@ -10,7 +10,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-
 .table-wrap{overflow-x:auto;max-width:100%}.tt{border-collapse:collapse;margin:10px 0;font-variant-numeric:tabular-nums}.tt th,.tt td{border:1px solid var(--line);padding:6px 10px;text-align:center;color:var(--ink)}.tt th[scope=row],.tt td.left{text-align:left}.tt td.yes{color:var(--mint);font-weight:700}.tt td.no{color:var(--warm);font-weight:700}
 .explorer-row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
 .grid{border-collapse:collapse;margin:6px 0}.grid th{color:var(--muted);font-weight:600;padding:4px 8px}.grid td{padding:3px}
-.grid button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 16px ui-monospace,SFMono-Regular,Menlo,monospace;cursor:pointer}.grid button[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:var(--bg)}.grid button.diag{border-style:dashed}.grid button[aria-pressed="true"].diag{border-style:solid}
+.grid button{position:relative;width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 16px ui-monospace,SFMono-Regular,Menlo,monospace;cursor:pointer}.grid button[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:var(--bg)}.grid button.diag{border-style:dashed}.grid button[aria-pressed="true"].diag{border-style:solid}
 .figure-wrap{overflow-x:auto;max-width:100%;background:var(--surface2);border-radius:10px;padding:8px}.figure-wrap svg{display:block;max-width:none}.figure-wrap:focus-visible{outline:3px solid var(--mint)}
 svg text{fill:var(--ink);font:600 16px ui-sans-serif,system-ui,sans-serif}svg .node{fill:var(--surface);stroke:var(--faint);stroke-width:2}svg .arc{fill:none;stroke:var(--mint);stroke-width:2}svg .head{fill:var(--mint)}
 details.answer{margin:8px 0 14px}details.answer summary{cursor:pointer;color:var(--ink)}details.answer p{margin:6px 0}
@@ -129,7 +129,7 @@ let R=[];
 const body=$('rx-grid').querySelector('tbody');
 for(const x of GRID_SET){
  const tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';th.textContent=x;tr.append(th);
- for(const y of GRID_SET){const td=document.createElement('td'),b=document.createElement('button');b.type='button';b.dataset.pair=x+y;b.setAttribute('aria-label',`R(${x}, ${y})`);if(x===y)b.className='diag';
+ for(const y of GRID_SET){const td=document.createElement('td'),b=document.createElement('button');b.type='button';b.dataset.pair=x+y;if(x===y)b.className='diag';const name=document.createElement('span');name.className='sr-only';name.textContent=`R(${x}, ${y}): `;b.append(name,document.createElement('span'));
   b.addEventListener('click',()=>{R=toggle(R,x,y);draw();});td.append(b);tr.append(td);}
  body.append(tr);
 }
@@ -147,7 +147,7 @@ function loop(x,y){
 }
 function draw(){
  const has=holder(GRID_SET,R),d=describe(R);
- for(const b of body.querySelectorAll('button')){const on=has(b.dataset.pair[0],b.dataset.pair[1]);b.setAttribute('aria-pressed',String(on));b.textContent=on?'1':'0';}
+ for(const b of body.querySelectorAll('button')){const on=has(b.dataset.pair[0],b.dataset.pair[1]);b.setAttribute('aria-pressed',String(on));b.lastChild.textContent=on?'1':'0';}
  $('rx-count').textContent=d.count;$('rx-ref').textContent=d.reflexive;$('rx-sym').textContent=d.symmetric;$('rx-tra').textContent=d.transitive;$('rx-eq').textContent=d.equivalence;$('rx-pairs').textContent=d.pairs;
  const parts=[svg('title',{id:'rx-graph-title'},`Directed graph of the relation on {a, b, c, d}: ${d.pairs}`)];
  for(const [x,y] of R){const [x1,y1]=POS[x],[x2,y2]=POS[y];parts.push(...(x===y?loop(x1,y1):arrow(x1,y1,x2,y2,has(y,x)?5:0)));}
