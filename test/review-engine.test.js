@@ -83,6 +83,13 @@ test('sorting, heaps and selection against direct checks',()=>{
  const b=[11,26,8,30,19,4,21,15];for(let i=(b.length>>1)-1;i>=0;i--)heapify(b,i);assert.deepEqual(s2,b);
  const s3=item('S3').answer;assert.deepEqual(s3.extracted,sortNum(b).reverse().slice(0,2));assert.ok(heapOk(s3.heap));assert.deepEqual(sortNum(s3.heap),sortNum(b).slice(0,6));
  const s4=item('S4').answer,inp=[14,3,27,9,20,6,17];assert.equal(s4.index,inp.slice(0,-1).filter(x=>x<=17).length);assert.ok(s4.array.slice(0,s4.index).every(x=>x<=17)&&s4.array.slice(s4.index+1).every(x=>x>17));
+ // Independent Lomuto PARTITION (CLRS indices p..r, zero-based here): the pivot's final index, the count of other keys <= pivot,
+ // and the one-based position named in the answer and the explanation.
+ {const a=[14,3,27,9,20,6,17],r=a.length-1,x=a[r];let i=-1;for(let j=0;j<r;j++)if(a[j]<=x){i+=1;const t=a[i];a[i]=a[j];a[j]=t;}const t=a[i+1];a[i+1]=a[r];a[r]=t;const q=i+1;
+  const count=[14,3,27,9,20,6].filter(k=>k<=x).length,ord=['first','second','third','fourth','fifth','sixth','seventh'][q];
+  assert.equal(x,17);assert.equal(q,4);assert.equal(count,4);assert.equal(a[q],17);
+  const it=item('S4');assert.equal(it.answer.index,q);assert.equal(it.answer.pivot,x);assert.deepEqual(it.answer.array,a);assert.equal(it.answer.position,ord);
+  assert.match(it.prompt,/zero-based index/);assert.ok(it.explain.includes('index '+q+' ('+ord+' position)'),it.explain);assert.ok(it.explain.includes('four keys'));}
  const c=[3,1,4,1,0,4,2],s6=item('S6').answer;assert.deepEqual(s6.output,sortNum(c));assert.deepEqual(s6.cumulative,[0,1,2,3,4].map(k=>c.filter(x=>x<=k).length));
  let x=[512,204,733,128,671,340];const passes=[];for(const p of [1,10,100]){x=[...x].sort((a,b)=>Math.floor(a/p)%10-Math.floor(b/p)%10);passes.push(x);}assert.deepEqual(item('S7').answer,passes);
  assert.equal(item('S9').answer.value,sortNum([41,7,29,13,35,2,22])[2]);
